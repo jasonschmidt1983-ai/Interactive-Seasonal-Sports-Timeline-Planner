@@ -302,6 +302,7 @@ const counts = {
 const manifest = {
   schema_version:'1.0.0',
   generated_at:new Date().toISOString(),
+  source_commit:process.env.GITHUB_SHA || null,
   source_snapshot_date:nsw.checked || null,
   source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js'],
   counts,
