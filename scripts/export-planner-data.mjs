@@ -50,7 +50,7 @@ function slug(value) {
   return String(value ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 function write(name, rows) {
-  fs.writeFileSync(path.join(outDir, name), JSON.stringify(rows, null, 2) + '\\n');
+  fs.writeFileSync(path.join(outDir, name), JSON.stringify(rows, null, 2) + '\n');
   return rows.length;
 }
 
@@ -271,5 +271,5 @@ const manifest = {
     'Programme and opportunity availability must be confirmed with the original source.'
   ]
 };
-fs.writeFileSync(path.join(outDir,'manifest.json'),JSON.stringify(manifest,null,2)+'\\n');
+fs.writeFileSync(path.join(outDir,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 console.log(JSON.stringify(manifest,null,2));
