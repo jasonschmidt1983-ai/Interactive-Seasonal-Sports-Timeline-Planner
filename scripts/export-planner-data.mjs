@@ -70,6 +70,15 @@ for (const sport of allSports) {
   });
 }
 
+for (const item of [...(nsw.clubDirectory || []), ...(nsw.competitionCalendar || [])]) {
+  if (!item.sport) continue;
+  const key = slug(item.sport);
+  if (!sportsBySlug.has(key)) sportsBySlug.set(key, {
+    id:stableId('sport',key), slug:key, name:item.sport,
+    category:'community-programme', description:null, is_active:true
+  });
+}
+
 const regions = (nsw.regions || []).map(region => ({
   id: stableId('region', `NSW:${region.name}`),
   jurisdiction_code: 'NSW', name: region.name,
