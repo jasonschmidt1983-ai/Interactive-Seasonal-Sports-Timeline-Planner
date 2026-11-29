@@ -194,6 +194,29 @@
     </div>
     <p class="engagement-caveat">Engagement guidance is a planning prompt, not a measure of an individual club’s capacity. Check in with the club and respect its own calendar, volunteer availability and local circumstances.</p>
   </section>
+
+  <section class="compare-panel" aria-labelledby="practice-notes-title">
+    <h3 id="practice-notes-title">Coordinator practice notes</h3>
+    <p id="comb-target">Use a small, specific behaviour target that is realistic for the club and its current season.</p>
+    <details><summary>Recommendation rationale (behaviour change)</summary>
+      <p><strong>Capability:</strong> <span id="comb-capability"></span></p>
+      <p><strong>Opportunity:</strong> <span id="comb-opportunity"></span></p>
+      <p><strong>Motivation:</strong> <span id="comb-motivation"></span></p>
+      <p><strong>Design response:</strong> <span id="comb-design"></span></p>
+      <p class="engagement-caveat">This uses the COM-B model as a practical design lens. It is a prompt for diagnosis, not a score or an assumption about a club.</p>
+    </details>
+  </section>
+  <section class="compare-panel" aria-labelledby="partnership-title">
+    <h3 id="partnership-title">Healthier partnerships in sport</h3>
+    <p id="partnership-prompt">Consider whether sponsors and partners align with the club’s values and the environment it wants to create.</p>
+    <details><summary>Conversation prompts and practical checks</summary>
+      <p><strong>Start the conversation:</strong> <span id="partnership-conversation"></span></p>
+      <p><strong>Potential risks:</strong> <span id="partnership-risks"></span></p>
+      <p><strong>Healthier partner categories:</strong> <span id="partnership-alternatives"></span></p>
+      <p><strong>Practical next step:</strong> <span id="partnership-practical"></span></p>
+      <p><a href="https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport" target="_blank" rel="noopener">VicHealth: Healthier Partnerships in Sport</a> · <a href="https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide" target="_blank" rel="noopener">Common Cause message guide access</a></p>
+    </details>
+  </section>
   <section class="strategy-dashboard" id="coordinator-dashboard" aria-labelledby="strategy-current-focus">
   <div class="strategy-header">
     <div><p class="strategy-kicker">Coordinator Strategy</p><h3 id="strategy-current-focus">Current Focus: January Planning</h3><p class="strategy-filter-note" id="strategy-filter-note" hidden>Sport-specific lists are filtered to this code; general month guidance and risks remain visible.</p></div>
@@ -238,6 +261,7 @@
   </section>
   <div class="report-actions"><button type="button" id="export-csv">Export annual season data (CSV)</button><button type="button" id="print-report">Print / save coordinator report</button></div><p class="data-quality-note">Season phases are indicative planning patterns, not official competition calendars. Each code has different formats and local variations; read the sport-specific season note and confirm dates with the relevant state sporting organisation, local association or club. Dates vary by association, competition level, region and year; confirm with the relevant state sporting organisation, local association or club before scheduling outreach.</p><section class="matrix"><details><summary>Strategic Engagement Matrix</summary><table><thead><tr><th>Friction window / overlap zone</th><th>Peak vulnerability</th><th>Coordination directive</th></tr></thead><tbody><tr><td><strong>September winter finals logjam</strong></td><td>Winter finals campaigns overlap summer-field pre-season ramps.</td><td>Prioritise incoming Cricket and Touch committees; minimise non-essential contact with clubs in active finals.</td></tr><tr><td><strong>January &amp; July indoor transitions</strong></td><td>Grading, registration and court re-allocation periods.</td><td>Use self-paced digital resources and avoid major rollout events during transition weeks.</td></tr><tr><td><strong>August aquatic pre-season</strong></td><td>Safety certification, compliance audits and roster setup.</td><td>Share child-safe and administrative guidance before aquatic activities peak.</td></tr></tbody></table></details></section>
 </main>
+<script src="data/coordinator-intelligence.js"></script>
 <script>
 const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const defaultPhaseSettings={pre:{label:'Pre-Season',color:'#f2a047',enabled:true},mid:{label:'Mid-Season',color:'#3188e5',enabled:true},post:{label:'Post-Season',color:'#2ea66a',enabled:true},finals:{label:'Finals',color:'#dc2626',enabled:true},off:{label:'Off-Season',color:'#8b57d1',enabled:true}};
@@ -267,7 +291,8 @@ const sports=[
  {code:'Hockey',category:'field-winter',spans:[['off',0,1],['pre',1,3],['mid',3,8],['finals',8,9],['post',9,12]]},
  {code:'Golf',category:'specialty',spans:[['mid',0,3],['off',3,5],['mid',5,8],['pre',8,10],['mid',10,12]]},
  {code:'Tennis',category:'specialty',spans:[['mid',0,3],['off',3,5],['mid',5,8],['pre',8,10],['mid',10,12]]}
-];
+ ];
+sports.push(...(window.GS_ADDITIONAL_SPORTS||[]));
 const sportSeasonContext={
  'AFL':'Community season timing differs by state league, local association, age group and school competition. Confirm local fixture and finals dates.',
  'Rugby League':'Community calendars vary between district competitions, age groups and regional carnivals. Representative pathways may extend beyond local finals.',
@@ -283,7 +308,8 @@ const sportSeasonContext={
  'Volleyball':'Indoor, beach, school and club competitions have different calendars; the broad phase shown is a prompt to check the relevant local format.',
  'Hockey':'Field hockey is commonly organised around a winter competition in many regions, but indoor, masters, school and representative calendars differ.',
  'Golf':'Club competitions generally operate year-round, with local pennants, course conditions, daylight and major events shaping volunteer workload.',
- 'Tennis':'Tennis is commonly played year-round, but pennant, school, social and tournament calendars vary by region and facility.'
+ 'Tennis':'Tennis is commonly played year-round, but pennant, school, social and tournament calendars vary by region and facility.',
+ ...(window.GS_SPORT_SEASON_CONTEXT||{})
 };
 sports.forEach(sport=>{sport.seasonContext=sportSeasonContext[sport.code]||'Confirm local association and competition dates.'});
 const phaseDetails={pre:'Pre-season is the preparation ramp: registrations, trials or gradings, facilities and council allocations, safety checks, and volunteer/committee setup.',mid:'Mid-season is the active delivery and competition period. Clubs are focused on fixtures, participation, coaching, volunteers, and keeping weekly operations running.',post:'Post-season is the wrap-up and transition window: review participation, close out administration, return facilities or equipment, thank volunteers, and plan the next cycle.',finals:'Finals are the high-intensity end-of-season series. Club workloads, volunteer demand, player focus, and communications pressure are especially high.',off:'Off-season is the quieter gap between cycles. It is suited to rest, governance reviews, strategic planning, facility work, and low-pressure capacity building.'};
@@ -1193,7 +1219,8 @@ const regionGuidance={
  SA:'South Australia: Check heat-related training changes, local council ground access and travel distances for regional clubs.',
  WA:'Western Australia: Account for significant travel distances, regional competition calendars and heat-related changes to outdoor activity.',
  TAS:'Tasmania: Confirm local ground conditions, shorter daylight and regional travel requirements when scheduling winter engagement.',
- NT:'Northern Territory: Check wet-season access and scheduling in the Top End, dry-season competition patterns and long regional travel distances.'
+ NT:'Northern Territory: Check wet-season access and scheduling in the Top End, dry-season competition patterns and long regional travel distances.',
+ ...(window.GS_REGIONAL_GUIDANCE||{})
 };
 const phaseEngagement={
  pre:{activity:'Committees may be organising registrations, trials, grading, facilities, policies and volunteer roles.',opportunity:'Offer a short Good Sports check-in, support new committee members and identify one practical improvement before competition begins.',approach:'Make contact ahead of the busiest weeks. Ask what is already on the club’s list and offer one relevant resource rather than a broad information dump.'},
@@ -1202,8 +1229,15 @@ const phaseEngagement={
  post:{activity:'Clubs may be wrapping up competitions, returning equipment, holding presentations, reviewing the season and preparing committee handovers.',opportunity:'Support reflection, volunteer recognition, policy review and planning for the next season while experience is fresh.',approach:'Arrange a short debrief and ask what the club wants to improve next season. Confirm the best time to reconnect.'},
  off:{activity:'There may be more room for committee planning, governance, facility work and volunteer renewal, although some clubs remain active year-round.',opportunity:'Progress accreditation actions, committee induction, policy updates and longer-term wellbeing planning at a pace the club can manage.',approach:'Agree a realistic next step and timeline with the club. Do not assume off-season means volunteers are available.'}
 };
-function renderRegionGuidance(){const region=document.getElementById('region-select').value;document.getElementById('region-guidance').textContent=regionGuidance[region]||regionGuidance.NSW;renderCampaignCalendar(months[selectedMonth])}
-function renderEngagementLayer(){const activeSport=sports.find(s=>s.code===selectedSport);const phase=activeSport?getPhase(activeSport,selectedMonth):null;const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];document.getElementById('engagement-subtitle').textContent=selectedSport?monthName+' · '+selectedSport+' · '+phaseLabel(phase):monthName+' · cross-code coordinator view';const defaultGuide={activity:'Different sports may be at different points in their annual cycle. Use the wheel and compare view to identify which clubs are preparing, competing or winding down.',opportunity:'Prioritise clubs whose season is approaching or recently finished. Match Good Sports support to their immediate needs and existing plans.',approach:'Segment outreach by sporting phase. Ask clubs about their current workload before proposing a meeting, workshop or action.'};const g=guide||defaultGuide;document.getElementById('engagement-activity').textContent=g.activity;document.getElementById('engagement-opportunity').textContent=g.opportunity;document.getElementById('engagement-approach').textContent=g.approach}
+function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');document.getElementById('region-guidance').title=extra?.source||'';renderCampaignCalendar(months[selectedMonth])}
+function renderEngagementLayer(){
+ const activeSport=sports.find(s=>s.code===selectedSport);const phase=activeSport?getPhase(activeSport,selectedMonth):'pre';const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];
+ document.getElementById('engagement-subtitle').textContent=selectedSport?monthName+' · '+selectedSport+' · '+phaseLabel(phase):monthName+' · cross-code coordinator view';
+ const fallback={activity:'Different sports may be at different points in their annual cycle. Use the wheel and compare view to identify which clubs are preparing, competing or winding down.',opportunity:'Prioritise clubs whose season is approaching or recently finished. Match Good Sports support to their immediate needs and existing plans.',approach:'Segment outreach by sporting phase. Ask clubs about their current workload before proposing a meeting, workshop or action.'};
+ const g=guide||fallback;document.getElementById('engagement-activity').textContent=g.activity;document.getElementById('engagement-opportunity').textContent=g.opportunity;document.getElementById('engagement-approach').textContent=g.approach;
+ const cb=window.GS_COMB_GUIDANCE?.[phase];if(cb){document.getElementById('comb-target').textContent=cb.target;document.getElementById('comb-capability').textContent=cb.capability;document.getElementById('comb-opportunity').textContent=cb.opportunity;document.getElementById('comb-motivation').textContent=cb.motivation;document.getElementById('comb-design').textContent=cb.design}
+ const hp=window.GS_HEALTHIER_PARTNERSHIPS;if(hp){document.getElementById('partnership-prompt').textContent=hp.prompt;document.getElementById('partnership-conversation').textContent=hp.conversation;document.getElementById('partnership-practical').textContent=hp.practical;document.getElementById('partnership-risks').textContent=hp.risks.join(' · ');document.getElementById('partnership-alternatives').textContent=hp.alternatives.join(' · ')}
+}
 function renderCompare(){const selected=[...document.getElementById('compare-sports').selectedOptions].map(o=>o.value);const out=document.getElementById('compare-output');if(!selected.length){out.replaceChildren();return}const table=document.createElement('table');table.className='compare-table';const head=document.createElement('tr');['Sport','Category','Indicative phase','Season variation / local check','Coordinator lens'].forEach(t=>{const th=document.createElement('th');th.textContent=t;head.appendChild(th)});const thead=document.createElement('thead');thead.appendChild(head);table.appendChild(thead);const body=document.createElement('tbody');selected.forEach(code=>{const sport=sports.find(x=>x.code===code);if(!sport)return;const phase=getPhase(sport,selectedMonth);const row=document.createElement('tr');[sport.code,sport.category.replaceAll('-',' '),phaseLabel(phase),sport.seasonContext,phaseEngagement[phase].approach].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.appendChild(td)});body.appendChild(row)});table.appendChild(body);out.replaceChildren(table)}
 function exportSeasonCsv(){const region=document.getElementById('region-select').value;const year=document.getElementById('planning-year').value;const rows=[['Planning year','Region','Sport','Category','Month','Indicative phase','Season variation / local check','Coordinator guidance']];sports.forEach(sport=>months.forEach((month,index)=>{const phase=getPhase(sport,index);rows.push([year,region,sport.code,sport.category,month,phase,sport.seasonContext,phaseEngagement[phase].approach])}));const csv=rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='good-sports-season-intelligence-'+region+'-'+year+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url)}
 function populateCompare(){const select=document.getElementById('compare-sports');sports.forEach(sport=>{const option=document.createElement('option');option.value=sport.code;option.textContent=sport.code;select.appendChild(option)})}
