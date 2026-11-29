@@ -319,7 +319,12 @@ const manifest = {
     council_pathways_unmatched:opportunities.filter(item => !item.council_id).length,
     programmes_with_source:programmes.filter(item => item.source_id).length,
     organisations_with_source:organisations.filter(item => item.source_id).length,
-    state_body_records:stateBodies.length
+    state_body_records:stateBodies.length,
+    council_match_diagnostics:(nsw.councilIntelligence || []).slice(0,5).map(item => ({
+      pathway_council:item.council,
+      pathway_key:councilMatchKey(item.council),
+      matched_councils:(nsw.councils || []).filter(c => councilMatchKey(c.name) === councilMatchKey(item.council)).map(c => c.name)
+    }))
   },
   notes:[
     'Generated from version-controlled source datasets; do not edit generated JSON by hand.',
