@@ -177,7 +177,7 @@
     <label for="planning-year">CSV export year
       <select id="planning-year"><option>2027</option><option>2026</option><option>2028</option></select>
     </label>
-    <p class="region-guidance" id="region-guidance" role="status">NSW: Confirm association calendars, council ground allocations and local school-holiday impacts before setting club engagement dates.</p>
+    <div class="region-guidance" role="status"><span id="region-guidance">NSW: Confirm association calendars, council ground allocations and local school-holiday impacts before setting club engagement dates.</span> <a id="region-source" hidden target="_blank" rel="noopener">Regional season source</a></div>
   </section>
   <section class="wheel-layout" aria-label="Annual sport season wheel">
     <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="0 0 500 500" role="img" aria-label="Circular calendar wheel showing season phases; drag the blue month arm to change months, or focus it and use arrow keys. Focus a segment for details or click to pin a sport."></svg><div class="wheel-tooltip" id="wheel-tooltip" role="tooltip" aria-live="polite"></div></div>
@@ -1229,7 +1229,7 @@ const phaseEngagement={
  post:{activity:'Clubs may be wrapping up competitions, returning equipment, holding presentations, reviewing the season and preparing committee handovers.',opportunity:'Support reflection, volunteer recognition, policy review and planning for the next season while experience is fresh.',approach:'Arrange a short debrief and ask what the club wants to improve next season. Confirm the best time to reconnect.'},
  off:{activity:'There may be more room for committee planning, governance, facility work and volunteer renewal, although some clubs remain active year-round.',opportunity:'Progress accreditation actions, committee induction, policy updates and longer-term wellbeing planning at a pace the club can manage.',approach:'Agree a realistic next step and timeline with the club. Do not assume off-season means volunteers are available.'}
 };
-function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');document.getElementById('region-guidance').title=extra?.source||'';renderCampaignCalendar(months[selectedMonth])}
+function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');const link=document.getElementById('region-source');if(extra?.source){link.href=extra.source;link.hidden=false;link.textContent='Source'}else{link.hidden=true;link.removeAttribute('href')}renderCampaignCalendar(months[selectedMonth])}
 function renderEngagementLayer(){
  const activeSport=sports.find(s=>s.code===selectedSport);const phase=activeSport?getPhase(activeSport,selectedMonth):'pre';const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];
  document.getElementById('engagement-subtitle').textContent=selectedSport?monthName+' · '+selectedSport+' · '+phaseLabel(phase):monthName+' · cross-code coordinator view';
