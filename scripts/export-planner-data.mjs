@@ -53,10 +53,10 @@ function slug(value) {
 }
 function councilMatchKey(value) {
   return String(value ?? '').toLowerCase()
-    .replace(/\\b(city of|city|shire of|shire|regional|council|municipality|the)\\b/g, ' ')
+    .replace(/\b(city of|city|shire of|shire|regional|council|municipality|the)\b/g, ' ')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
-    .replace(/\\s+/g, ' ');
+    .replace(/\s+/g, ' ');
 }
 function write(name, rows) {
   fs.writeFileSync(path.join(outDir, name), JSON.stringify(rows, null, 2) + '\n');
