@@ -306,6 +306,13 @@ const manifest = {
   source_snapshot_date:nsw.checked || null,
   source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js'],
   counts,
+  relationship_coverage:{
+    council_pathways_linked_to_council:opportunities.filter(item => item.council_id).length,
+    council_pathways_unmatched:opportunities.filter(item => !item.council_id).length,
+    programmes_with_source:programmes.filter(item => item.source_id).length,
+    organisations_with_source:organisations.filter(item => item.source_id).length,
+    state_body_records:stateBodies.length
+  },
   notes:[
     'Generated from version-controlled source datasets; do not edit generated JSON by hand.',
     'Season patterns are indicative planning guidance, not official fixtures.',
