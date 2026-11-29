@@ -139,6 +139,7 @@ const organisations = councils.map(c => ({
   checked_at:nsw.checked || null, notes:c.notes
 }));
 const programmes = [];
+const sportOrganisationRows = [];
 for (const club of nsw.clubDirectory || []) {
   const orgId = stableId('organisation', `NSW:${club.name}`);
   const regionId = stableId('region', `NSW:${club.region}`);
@@ -153,6 +154,10 @@ for (const club of nsw.clubDirectory || []) {
     source_id:sourceId,
     verification_status: club.contactName || club.contactEmail || club.contactPhone ? 'partially_verified' : 'unverified',
     checked_at:club.lastChecked || null, notes:club.verification || null
+  });
+  sportOrganisationRows.push({
+    sport_id:stableId('sport', slug(club.sport)),
+    organisation_id:orgId, relationship_type:'delivers'
   });
   programmes.push({
     id:stableId('programme', `NSW:${club.name}:${club.program || club.sport}`),
@@ -247,6 +252,7 @@ const counts = {
   sources:write('sources.json',[...sourceMap.values()]),
   councils:write('councils.json',councils),
   organisations:write('organisations.json',organisations),
+  sport_organisations:write('sport-organisations.json',sportOrganisationRows),
   programmes:write('programmes.json',programmes),
   season_patterns:write('season-patterns.json',seasonPatterns),
   opportunities:write('opportunities.json',opportunities),
