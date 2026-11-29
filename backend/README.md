@@ -21,9 +21,10 @@ This folder defines the target backend model. The SQL is a **reviewable schema d
 
 1. **Reference** — sports, regions, sources and season patterns.
 2. **Organisations** — councils, state and regional sporting bodies, associations, clubs and providers.
-3. **Participation** — programmes, inclusion focus, delivery details and verification.
-4. **Opportunities** — grants, sponsorship, events, facilities and ground bookings, with status and review dates.
-5. **Coordinator workspaces** — coordinator profiles, portfolios, assignments and engagement records.
+3. **Sporting system** — recognised NSW state sporting bodies and curated sport-to-body relationships, with regional associations and local associations as the next research layer.
+4. **Participation** — programmes, inclusion focus, delivery details and verification.
+5. **Opportunities** — grants, sponsorship, events, facilities and ground bookings, with status and review dates.
+6. **Coordinator workspaces** — coordinator profiles, portfolios, assignments and engagement records.
 
 ## Coordinator-specific responsibility model
 
@@ -41,9 +42,9 @@ Shared intelligence is stored once. A coordinator's assigned responsibilities ar
 
 ## Repeatable data export pipeline
 
-The repository now contains a version-controlled export and validation pipeline:
+The repository now contains a version-controlled export and validation pipeline. The recognised NSW state-body seed is based on the NSW Government's current recognised SSO/SSOD directory; it is a starting point for entity resolution, not a full association map.
 
-- `scripts/export-planner-data.mjs` reads the current wheel catalogue and the NSW/coordinator source datasets.
+- `scripts/export-planner-data.mjs` reads the current wheel catalogue, NSW/coordinator datasets and recognised NSW state sporting body seed.
 - It creates deterministic UUIDs from stable entity keys, so repeated exports preserve record identifiers while the source key remains stable.
 - It writes normalized JSON files to `backend/generated/` for sports, regions, sources, councils, organisations, sport-to-organisation links, programmes, season patterns, council opportunities and competitions.
 - `scripts/validate-planner-export.mjs` checks record counts, duplicate IDs, required fields and relationships between generated entities.
