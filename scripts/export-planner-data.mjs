@@ -169,7 +169,7 @@ for (const sport of allSports) {
     seasonPatterns.push({
       id:stableId('season-pattern', `NSW:${sport.code}:${phase}:${start}:${end}`),
       sport_id:stableId('sport', slug(sport.code)),
-      jurisdiction_code:'NSW', region_id:null, phase,
+      jurisdiction_code:'AU', region_id:null, phase,
       start_month:start, end_month:end, confidence:'indicative',
       season_year:null, source_id:null,
       notes:'Indicative planning pattern only; validate against local association fixtures.',
@@ -207,13 +207,28 @@ for (const item of nsw.councilIntelligence || []) {
   });
 }
 
+function isoDate(value) {
+  if (!value) return null;
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.valueOf()) ? null : parsed.toISOString().slice(0,10);
+}
+function competitionStatus(value) {
+  const text = String(value || '').toLowerCase();
+  if (text.includes('in season')) return 'in_season';
+  if (text.includes('upcoming')) return 'upcoming';
+  if (text.includes('complete') || text.includes('finished')) return 'completed';
+  if (text.includes('year-round') || text.includes('ongoing')) return 'ongoing';
+  return 'needs_review';
+}
 const competitions = (nsw.competitionCalendar || []).map(item => ({
   id:stableId('competition', `NSW:${item.sport}:${item.competition}`),
   sport_id:stableId('sport', slug(item.sport)),
   name:item.competition, region_id:null, locality:item.area || null,
-  starts_text:item.start || null, ends_text:item.end || null,
-  status:item.status || 'needs_review', official_url:item.url || null,
-  source_id:sourceIdForUrl(item.url), notes:item.detail || null
+  starts_on:isoDate(item.start), ends_on:isoDate(item.end),
+  date_label:[item.start,item.end].filter(Boolean).join(' to ') || null,
+  status:competitionStatus(item.status), official_url:item.url || null,
+  source_id:sourceIdForUrl(item.url), notes:item.detail || null,
+  checked_at:nsw.checked || null
 }));
 
 fs.mkdirSync(outDir, {recursive:true});
