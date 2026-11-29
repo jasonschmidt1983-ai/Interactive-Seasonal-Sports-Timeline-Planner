@@ -131,3 +131,12 @@ A first batch of thirteen council-level records has been added with direct offic
 
 
 The council pathway dataset has subsequently been refreshed against current official pages. Parramatta's 2026/27 quarterly assessment dates, Wollongong's December 2026 outcome timing, Singleton's 2027 round dates and Muswellbrook's 30 November 2026 closing date are recorded. Four additional councils were added: Central Coast, Sutherland Shire, Inner West and Hunters Hill. Sutherland's listed ClubGRANTS Category 3 opportunity is explicitly identified as an external program surfaced by Council, not a Council-funded grant.
+
+
+### NSW club directories and competition calendar signals (30 November 2026)
+
+The NSW source directory now links to verified official discovery services for Football NSW's club directory and player hub, Cricket NSW's Play Cricket club finder and all-abilities pathways, and NSW Athletics' location-based club finder. These are discovery tools rather than a complete static export of every grassroots club; club existence, affiliation, contact details and current registration status must be checked at source.
+
+The first competition calendar records are Cricket NSW's Sydney Women's Competition spring season (18 October–6 December 2026) and summer season (31 January–21 March 2027), plus the statewide senior community cricket pathway. The Cricket NSW source confirms senior competitions operate in more than 100 locations and are administered through different bodies including Country Cricket NSW, Sydney Cricket Association and Veterans Cricket NSW. Local draws, venues and match dates must be confirmed from the relevant association or live fixtures page.
+
+The NSW council pathway batch now contains 13 council records. This remains a staged sample, not full coverage of all 128 councils. The interface keeps council grant intelligence, competition calendar signals and statewide club-discovery sources as separate layers so users can distinguish verified local funding from broad discovery links.
