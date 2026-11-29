@@ -303,3 +303,15 @@ create table if not exists planner.competition_calendar (
 
 create index if not exists competition_calendar_sport_dates_idx
   on planner.competition_calendar (sport_id, starts_on, ends_on);
+
+create table if not exists planner.sport_sources (
+  sport_id uuid not null references planner.sports(id) on delete cascade,
+  source_id uuid not null references planner.sources(id) on delete cascade,
+  relationship_type text not null
+    check (relationship_type in ('official_directory','club_finder','competition_calendar','recognition_directory','guidance')),
+  notes text,
+  primary key (sport_id, source_id, relationship_type)
+);
+
+create index if not exists sport_sources_source_idx
+  on planner.sport_sources (source_id);
