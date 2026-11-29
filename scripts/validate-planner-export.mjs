@@ -22,7 +22,8 @@ const files = {
 const ids = rows => new Set(rows.map(row => row.id));
 for (const [name, rows] of Object.entries(files)) {
   assert.ok(Array.isArray(rows), `${name} must be an array`);
-  assert.equal(new Set(rows.map(row => row.id)).size, rows.length, `${name} contains duplicate IDs`);
+  const keys = rows.map(row => row.id ?? `${row.sport_id}:${row.organisation_id}:${row.relationship_type}`);
+  assert.equal(new Set(keys).size, rows.length, `${name} contains duplicate keys`);
   assert.equal(manifest.counts[name], rows.length, `${name} manifest count mismatch`);
 }
 const sportIds=ids(files.sports), regionIds=ids(files.regions), sourceIds=ids(files.sources);
