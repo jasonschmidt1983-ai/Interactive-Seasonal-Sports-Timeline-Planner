@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
       - name: Check coordinator data JavaScript
-        run: node --check data/coordinator-intelligence.js
+        run: node --check data/coordinator-intelligence.js\n      - name: Check NSW statewide intelligence data\n        run: node --check data/nsw-statewide-intelligence.js
       - name: Extract and check inline app JavaScript
         run: |
           python3 - <<'PY'
