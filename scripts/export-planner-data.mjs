@@ -51,6 +51,13 @@ function stableId(namespace, key) {
 function slug(value) {
   return String(value ?? '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
+function councilMatchKey(value) {
+  return String(value ?? '').toLowerCase()
+    .replace(/\\b(city of|city|shire of|shire|regional|council|municipality|the)\\b/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\\s+/g, ' ');
+}
 function write(name, rows) {
   fs.writeFileSync(path.join(outDir, name), JSON.stringify(rows, null, 2) + '\n');
   return rows.length;
@@ -234,7 +241,8 @@ for (const sport of allSports) {
 
 const opportunities = [];
 for (const item of nsw.councilIntelligence || []) {
-  const council = (nsw.councils || []).find(c => c.name.toLowerCase() === String(item.council).toLowerCase());
+  const councilMatches = (nsw.councils || []).filter(c => councilMatchKey(c.name) === councilMatchKey(item.council));
+  const council = councilMatches.length === 1 ? councilMatches[0] : null;
   const textStatus = String(item.status || '');
   const status = /closed/i.test(textStatus) ? 'closed' :
     /open/i.test(textStatus) ? 'open' :
