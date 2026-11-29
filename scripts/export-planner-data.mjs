@@ -127,6 +127,24 @@ for (const guidance of Object.values(coord.GS_REGIONAL_GUIDANCE || {})) addSourc
 });
 
 const sourceIdForUrl = url => sourceMap.get(url)?.id || null;
+const sourceSportMap = new Map();
+function linkSourceToSport(sportName, sourceUrl, relationshipType, notes=null) {
+  const sourceId = sourceIdForUrl(sourceUrl);
+  const sportId = stableId('sport', slug(sportName));
+  if (!sourceId || !sportsBySlug.has(slug(sportName))) return;
+  const key = `${sportId}:${sourceId}:${relationshipType}`;
+  sourceSportMap.set(key, {sport_id:sportId, source_id:sourceId, relationship_type:relationshipType, notes});
+}
+for (const source of nsw.sources || []) {
+  const label = String(source.name || '');
+  if (/football.*clubs directory|football.*player hub/i.test(label)) linkSourceToSport('Soccer',source.url,'club_finder',source.detail || null);
+  if (/cricket.*play cricket|cricket.*all abilities/i.test(label)) linkSourceToSport('Cricket',source.url,'club_finder',source.detail || null);
+  if (/athletics.*find a club|athletics.*event calendar/i.test(label)) linkSourceToSport('Athletics',source.url,/calendar/i.test(label)?'competition_calendar':'club_finder',source.detail || null);
+}
+for (const body of stateBodies) for (const sportName of body.sports || []) {
+  linkSourceToSport(sportName,stateBodiesSource?.url,'recognition_directory','NSW Government recognised state sporting body listing.');
+}
+
 const councils = (nsw.councils || []).map(c => ({
   id: stableId('council', `NSW:${c.name}`),
   jurisdiction_code:'NSW', name:c.name,
@@ -275,6 +293,7 @@ const counts = {
   councils:write('councils.json',councils),
   organisations:write('organisations.json',organisations),
   sport_organisations:write('sport-organisations.json',sportOrganisationRows),
+  sport_sources:write('sport-sources.json',[...sourceSportMap.values()]),
   programmes:write('programmes.json',programmes),
   season_patterns:write('season-patterns.json',seasonPatterns),
   opportunities:write('opportunities.json',opportunities),
