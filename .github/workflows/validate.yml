@@ -18,6 +18,8 @@ jobs:
         run: node --check data/coordinator-intelligence.js
       - name: Check NSW statewide intelligence data
         run: node --check data/nsw-statewide-intelligence.js
+      - name: Audit NSW intelligence data relationships and provenance
+        run: node scripts/audit-nsw-data.mjs
       - name: Extract and check inline app JavaScript
         run: |
           python3 - <<'PY'
