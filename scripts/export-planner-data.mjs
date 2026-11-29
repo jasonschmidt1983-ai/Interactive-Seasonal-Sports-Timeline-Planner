@@ -127,35 +127,6 @@ for (const council of nsw.councils || []) addSource({
   url: council.url, type: 'government', authority: 'primary',
   notes: council.recordStatus || null
 });
-const associationSourceBySport = new Map(associationSources.map(source => [source.sport,source]));
-for (const association of associations) {
-  const orgId = stableId('organisation', `NSW:${association.name}`);
-  const source = associationSourceBySport.get(association.sport);
-  const sourceId = sourceIdForUrl(source?.url);
-  const regionId = association.region ? stableId('region', `NSW:${association.region}`) : null;
-  organisations.push({
-    id:orgId, name:association.name, organisation_type:association.organisation_type,
-    jurisdiction_code:'NSW', region_id:regionId, council_id:null,
-    locality:null, postcode:null, website_url:null,
-    public_contact_name:null, public_contact_email:null, public_contact_phone:null,
-    source_id:sourceId, verification_status:'partially_verified',
-    checked_at:source?.checked || nsw.checked || null,
-    notes:'Listed by the state sporting body. Planner region is indicative; association boundaries and club coverage require direct confirmation.'
-  });
-  sportOrganisationRows.push({
-    sport_id:stableId('sport',slug(association.sport)),
-    organisation_id:orgId, relationship_type:'coordinates'
-  });
-  const parentId = stableId('organisation', `NSW:${association.parent}`);
-  organisationRelationshipRows.push({
-    parent_organisation_id:parentId,
-    child_organisation_id:orgId,
-    relationship_type:'listed_under',
-    source_id:sourceId,
-    checked_at:source?.checked || nsw.checked || null,
-    notes:'Parent relationship inferred from the official state-body association directory; confirm formal affiliation and governance structure.'
-  });
-}
 for (const club of nsw.clubDirectory || []) {
   addSource({name:club.contactSource || club.source || club.name,url:club.contactSourceUrl || club.url,type:'club',authority:'secondary',checked:club.lastChecked,notes:club.verification || null});
 }
@@ -220,6 +191,35 @@ for (const body of stateBodies) {
   for (const sportName of body.sports || []) sportOrganisationRows.push({
     sport_id:stableId('sport',slug(sportName)),
     organisation_id:orgId, relationship_type:'coordinates'
+  });
+}
+const associationSourceBySport = new Map(associationSources.map(source => [source.sport,source]));
+for (const association of associations) {
+  const orgId = stableId('organisation', `NSW:${association.name}`);
+  const source = associationSourceBySport.get(association.sport);
+  const sourceId = sourceIdForUrl(source?.url);
+  const regionId = association.region ? stableId('region', `NSW:${association.region}`) : null;
+  organisations.push({
+    id:orgId, name:association.name, organisation_type:association.organisation_type,
+    jurisdiction_code:'NSW', region_id:regionId, council_id:null,
+    locality:null, postcode:null, website_url:null,
+    public_contact_name:null, public_contact_email:null, public_contact_phone:null,
+    source_id:sourceId, verification_status:'partially_verified',
+    checked_at:source?.checked || nsw.checked || null,
+    notes:'Listed by the state sporting body. Planner region is indicative; association boundaries and club coverage require direct confirmation.'
+  });
+  sportOrganisationRows.push({
+    sport_id:stableId('sport',slug(association.sport)),
+    organisation_id:orgId, relationship_type:'coordinates'
+  });
+  const parentId = stableId('organisation', `NSW:${association.parent}`);
+  organisationRelationshipRows.push({
+    parent_organisation_id:parentId,
+    child_organisation_id:orgId,
+    relationship_type:'listed_under',
+    source_id:sourceId,
+    checked_at:source?.checked || nsw.checked || null,
+    notes:'Parent relationship inferred from the official state-body association directory; confirm formal affiliation and governance structure.'
   });
 }
 for (const club of nsw.clubDirectory || []) {
