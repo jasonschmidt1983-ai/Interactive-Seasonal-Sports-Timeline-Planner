@@ -38,10 +38,12 @@ assert.ok(Array.isArray(associationSources) && associationSources.length >= 2, '
 const associationKeys = associations.map(row => `${row.sport}:${row.name.toLowerCase().trim()}`);
 assert.equal(new Set(associationKeys).size, associationKeys.length, 'Association names must be unique within each sport');
 const regionNames = new Set(sandbox.window.GS_NSW_STATEWIDE.regions.map(region => region.name));
+const recognisedBodyNames = new Set(bodies.map(body => body.name));
 for (const association of associations) {
   assert.ok(association.name && association.parent && association.sport, 'Association identity and parent are required');
   assert.ok(['regional_association','local_association'].includes(association.organisation_type), `Invalid association type: ${association.name}`);
   assert.ok(regionNames.has(association.region), `Unknown planning region: ${association.name} / ${association.region}`);
+  assert.ok(recognisedBodyNames.has(association.parent), `Unknown state sporting body parent: ${association.name} / ${association.parent}`);
 }
 const data = sandbox.window.GS_NSW_STATEWIDE;
 assert.ok(data, 'GS_NSW_STATEWIDE must be defined');
