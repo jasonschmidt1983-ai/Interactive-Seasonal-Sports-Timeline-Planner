@@ -106,6 +106,24 @@ create table if not exists planner.organisations (
 create index if not exists organisations_council_idx on planner.organisations (council_id);
 create index if not exists organisations_region_type_idx on planner.organisations (region_id, organisation_type);
 
+create table if not exists planner.organisation_relationships (
+  parent_organisation_id uuid not null references planner.organisations(id) on delete cascade,
+  child_organisation_id uuid not null references planner.organisations(id) on delete cascade,
+  relationship_type text not null
+    check (relationship_type in ('listed_under','governs','coordinates','affiliates','administers','supports')),
+  source_id uuid references planner.sources(id) on delete set null,
+  checked_at date,
+  notes text,
+  created_at timestamptz not null default now(),
+  primary key (parent_organisation_id, child_organisation_id, relationship_type),
+  check (parent_organisation_id <> child_organisation_id)
+);
+
+create index if not exists organisation_relationships_child_idx
+  on planner.organisation_relationships (child_organisation_id);
+create index if not exists organisation_relationships_parent_idx
+  on planner.organisation_relationships (parent_organisation_id);
+
 create table if not exists planner.sport_organisations (
   sport_id uuid not null references planner.sports(id) on delete cascade,
   organisation_id uuid not null references planner.organisations(id) on delete cascade,
