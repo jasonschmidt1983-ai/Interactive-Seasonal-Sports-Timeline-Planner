@@ -41,7 +41,7 @@ function inlineValue(name, opener) {
 }
 function stableId(namespace, key) {
   const hex = crypto.createHash('sha256').update(`${namespace}:${String(key).trim().toLowerCase()}`).digest('hex').slice(0, 32).split('');
-  hex[12] = '5';
+  hex[12] = '8'; // UUIDv8: deterministic application-defined identifier.
   hex[16] = ((parseInt(hex[16], 16) & 3) | 8).toString(16);
   const h = hex.join('');
   return `${h.slice(0,8)}-${h.slice(8,12)}-${h.slice(12,16)}-${h.slice(16,20)}-${h.slice(20)}`;
