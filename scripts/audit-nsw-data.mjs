@@ -25,6 +25,24 @@ for (const body of bodies) {
   assert.ok(body.name, 'State body name is required');
   assert.ok(Array.isArray(body.sports), `State body sport mapping must be an array: ${body.name}`);
 }
+const associationSandbox = { window: {} };
+vm.runInNewContext(
+  fs.readFileSync(new URL('../data/nsw-regional-associations.js', import.meta.url), 'utf8'),
+  associationSandbox,
+  { filename: 'data/nsw-regional-associations.js' }
+);
+const associations = associationSandbox.window.GS_NSW_ASSOCIATIONS;
+const associationSources = associationSandbox.window.GS_NSW_ASSOCIATION_SOURCES;
+assert.ok(Array.isArray(associations) && associations.length >= 60, 'Regional association seed is incomplete');
+assert.ok(Array.isArray(associationSources) && associationSources.length >= 2, 'Association source records are required');
+const associationKeys = associations.map(row => `${row.sport}:${row.name.toLowerCase().trim()}`);
+assert.equal(new Set(associationKeys).size, associationKeys.length, 'Association names must be unique within each sport');
+const regionNames = new Set(sandbox.window.GS_NSW_STATEWIDE.regions.map(region => region.name));
+for (const association of associations) {
+  assert.ok(association.name && association.parent && association.sport, 'Association identity and parent are required');
+  assert.ok(['regional_association','local_association'].includes(association.organisation_type), `Invalid association type: ${association.name}`);
+  assert.ok(regionNames.has(association.region), `Unknown planning region: ${association.name} / ${association.region}`);
+}
 const data = sandbox.window.GS_NSW_STATEWIDE;
 assert.ok(data, 'GS_NSW_STATEWIDE must be defined');
 assert.equal(data.councilCount, 128, 'Declared NSW council count should remain 128');
@@ -75,5 +93,7 @@ console.log(JSON.stringify({
   inclusiveProgrammes: data.clubDirectory?.length ?? 0,
   competitionSignals: data.competitionCalendar?.length ?? 0,
   sourceLinks: data.sources?.length ?? 0,
-  recognisedStateBodies: bodies.length
+  recognisedStateBodies: bodies.length,
+  regionalAssociations: associations.length,
+  associationSources: associationSources.length
 }, null, 2));
