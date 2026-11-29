@@ -263,3 +263,41 @@ create table if not exists planner.external_references (
 
 create index if not exists external_references_entity_idx
   on planner.external_references (entity_table, entity_id);
+
+
+-- Versioned import batches make each future ingestion run auditable and repeatable.
+create table if not exists planner.import_batches (
+  id uuid primary key default gen_random_uuid(),
+  source_snapshot_date date,
+  schema_version text not null,
+  source_commit text,
+  status text not null default 'prepared'
+    check (status in ('prepared','validated','importing','completed','failed')),
+  record_counts jsonb not null default '{}'::jsonb,
+  error_summary text,
+  started_at timestamptz not null default now(),
+  completed_at timestamptz
+);
+
+create table if not exists planner.competition_calendar (
+  id uuid primary key default gen_random_uuid(),
+  sport_id uuid not null references planner.sports(id) on delete cascade,
+  name text not null,
+  region_id uuid references planner.regions(id) on delete set null,
+  locality text,
+  starts_on date,
+  ends_on date,
+  date_label text,
+  status text not null default 'needs_review'
+    check (status in ('upcoming','in_season','completed','ongoing','needs_review')),
+  official_url text,
+  source_id uuid references planner.sources(id) on delete set null,
+  notes text,
+  checked_at date,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  check (ends_on is null or starts_on is null or ends_on >= starts_on)
+);
+
+create index if not exists competition_calendar_sport_dates_idx
+  on planner.competition_calendar (sport_id, starts_on, ends_on);
