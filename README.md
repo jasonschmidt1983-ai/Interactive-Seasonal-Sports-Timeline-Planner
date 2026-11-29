@@ -295,3 +295,8 @@ The final three councils have been individually researched: Weddin Shire (Commun
 ### Current statewide position
 
 As at 30 November 2026, all **128 NSW councils** have an individually researched council intelligence record. The directory and intelligence arrays contain 128 unique, matching council names, with no unresearched default-status entries. The records are source-linked and distinguish open opportunities from closed rounds, recurring programmes, facility pathways and discovery tools. They are council-level intelligence, not a claim that every local club or every grant has been captured.
+
+
+### Inclusive club and programme directory — first NSW sample (30 November 2026)
+
+Added an initial source-checked sample of 18 inclusive football and cricket club/programme pathways to the NSW intelligence dataset. Entries include location, sport, programme name, participant age information where published, inclusion focus, organisation link and source attribution. Football entries are sourced from Sport Inclusion NSW & ACT's Disability Sport Directory; cricket entries are sourced from Cricket NSW's All Abilities page. This is explicitly a sample, not a complete club register. Current delivery, age groups, capacity, venues and support arrangements must be confirmed with each organisation. The interface supports search across club, sport, suburb, programme and inclusion focus and uses the selected NSW planning region.
