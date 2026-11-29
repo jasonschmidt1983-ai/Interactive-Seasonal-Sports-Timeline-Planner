@@ -48,7 +48,6 @@ assert.ok(data, 'GS_NSW_STATEWIDE must be defined');
 assert.equal(data.councilCount, 128, 'Declared NSW council count should remain 128');
 assert.equal(data.councils.length, data.councilCount, 'Council records must reconcile to declared count');
 
-const regionNames = new Set(data.regions.map(region => region.name));
 assert.ok(regionNames.size > 0, 'At least one NSW planning region is required');
 for (const council of data.councils) {
   assert.ok(council.name, 'Every council needs a name');
