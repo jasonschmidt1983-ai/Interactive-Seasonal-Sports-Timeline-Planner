@@ -1347,7 +1347,7 @@ function renderOpportunityIntelligence(){
  const tab=document.querySelector('[data-op-tab].active')?.dataset.opTab||'grants';
  const grants=db.grants.filter(x=>x.region===region);
  const events=db.events.filter(x=>x.region===region);
- const now=new Date('2026-11-29T00:00:00');const limit=document.getElementById('opportunity-window').value;
+ const now=new Date();const limit=document.getElementById('opportunity-window').value;
  const visibleEvents=events.filter(e=>{const d=new Date(e.date+'T00:00:00');return limit==='all'||(d>=now&&d<=new Date(now.getTime()+Number(limit)*86400000))});
  const open=grants.filter(x=>x.statusType==='open').length,watch=grants.filter(x=>x.statusType==='watch').length;
  document.getElementById('opportunity-stats').innerHTML='<div class="opportunity-stat"><strong>'+grants.length+'</strong><span>Grant records</span></div><div class="opportunity-stat"><strong>'+open+'</strong><span>Listed open rounds</span></div><div class="opportunity-stat"><strong>'+visibleEvents.length+'</strong><span>Upcoming event records</span></div>';
