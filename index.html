@@ -205,6 +205,45 @@
 .phase-indicator .legend{display:flex;gap:16px;flex-wrap:wrap;color:#526172;font-size:12px}
 .phase-indicator .legend span{white-space:nowrap}
 @media(max-width:760px){.phase-indicator{margin:0 16px 16px;padding:11px 12px;gap:8px}.phase-indicator .legend{gap:8px 13px}}
+
+/* Season wheel remains the primary planning surface as the intelligence library grows */
+.app{max-width:1440px}
+.wheel-layout{
+  grid-template-columns:minmax(0,1.7fr) minmax(290px,.8fr);
+  gap:28px;
+  align-items:start;
+  padding:4px 32px 24px;
+}
+.wheel-wrap{
+  min-height:660px;
+  align-content:start;
+  padding:4px 0;
+}
+.wheel{width:min(100%,650px)}
+.sidecard{
+  min-height:0;
+  max-height:660px;
+  overflow-y:auto;
+  position:sticky;
+  top:16px;
+  align-self:start;
+  scrollbar-gutter:stable;
+}
+.sidecard .code-list{padding-right:3px}
+@media(max-width:900px){
+  .app{max-width:100%}
+  .wheel-layout{grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:16px;padding-left:20px;padding-right:20px}
+  .wheel-wrap{min-height:540px}
+  .wheel{width:min(100%,560px)}
+  .sidecard{max-height:540px}
+}
+@media(max-width:680px){
+  .wheel-layout{grid-template-columns:1fr;padding:0 16px 18px;gap:12px}
+  .wheel-wrap{min-height:0;padding:0}
+  .wheel{width:min(100%,560px)}
+  .sidecard{position:static;max-height:340px;min-height:0}
+}
+
 </style>
 </head>
 <body>
