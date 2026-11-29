@@ -9,6 +9,22 @@ vm.runInNewContext(
   { filename: 'data/nsw-statewide-intelligence.js' }
 );
 
+const bodySandbox = { window: {} };
+vm.runInNewContext(
+  fs.readFileSync(new URL('../data/nsw-state-sporting-organisations.js', import.meta.url), 'utf8'),
+  bodySandbox,
+  { filename: 'data/nsw-state-sporting-organisations.js' }
+);
+const bodies = bodySandbox.window.GS_NSW_STATE_BODIES;
+const bodiesSource = bodySandbox.window.GS_NSW_STATE_BODIES_SOURCE;
+assert.ok(Array.isArray(bodies) && bodies.length > 0, 'Recognised NSW state body seed is required');
+assert.ok(bodiesSource?.url && /^https?:\/\//.test(bodiesSource.url), 'State body source URL is required');
+const bodyNames = bodies.map(body => body.name.toLowerCase().trim());
+assert.equal(new Set(bodyNames).size, bodyNames.length, 'State body names must be unique');
+for (const body of bodies) {
+  assert.ok(body.name, 'State body name is required');
+  assert.ok(Array.isArray(body.sports), `State body sport mapping must be an array: ${body.name}`);
+}
 const data = sandbox.window.GS_NSW_STATEWIDE;
 assert.ok(data, 'GS_NSW_STATEWIDE must be defined');
 assert.equal(data.councilCount, 128, 'Declared NSW council count should remain 128');
@@ -58,5 +74,6 @@ console.log(JSON.stringify({
   councilPathways: data.councilIntelligence?.length ?? 0,
   inclusiveProgrammes: data.clubDirectory?.length ?? 0,
   competitionSignals: data.competitionCalendar?.length ?? 0,
-  sourceLinks: data.sources?.length ?? 0
+  sourceLinks: data.sources?.length ?? 0,
+  recognisedStateBodies: bodies.length
 }, null, 2));
