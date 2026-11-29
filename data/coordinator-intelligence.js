@@ -1,0 +1,70 @@
+/* Additional sport catalogue and coordinator decision-support guidance.
+   Season spans are planning hypotheses only. Validate locally before publishing dates. */
+window.GS_ADDITIONAL_SPORTS = [
+ {code:'Athletics',category:'specialty',spans:[['mid',0,2],['finals',2,3],['post',3,5],['pre',5,7],['mid',7,10],['finals',10,11],['post',11,12]]},
+ {code:'Baseball',category:'field-summer',spans:[['mid',0,2],['finals',2,3],['post',3,7],['pre',7,9],['mid',9,12]]},
+ {code:'Water Polo',category:'aquatic',spans:[['mid',0,3],['post',3,5],['pre',5,7],['mid',7,11],['finals',11,12]]},
+ {code:'Futsal',category:'indoor-court',spans:[['mid',0,2],['post',2,3],['pre',3,4],['mid',4,8],['finals',8,9],['pre',9,10],['mid',10,12]]},
+ {code:'Badminton',category:'indoor-court',spans:[['mid',0,12]]},
+ {code:'Table Tennis',category:'indoor-court',spans:[['mid',0,12]]},
+ {code:'Squash',category:'indoor-court',spans:[['mid',0,12]]},
+ {code:'Bowls',category:'specialty',spans:[['mid',0,3],['post',3,4],['pre',4,5],['mid',5,9],['finals',9,10],['mid',10,12]]},
+ {code:'Cycling',category:'specialty',spans:[['mid',0,12]]},
+ {code:'Triathlon',category:'specialty',spans:[['mid',0,3],['post',3,5],['pre',5,7],['mid',7,10],['finals',10,11],['post',11,12]]},
+ {code:'Rowing',category:'specialty',spans:[['mid',0,3],['post',3,5],['pre',5,7],['mid',7,10],['finals',10,11],['post',11,12]]},
+ {code:'Sailing',category:'specialty',spans:[['mid',0,3],['post',3,5],['pre',5,7],['mid',7,11],['finals',11,12]]},
+ {code:'Archery',category:'specialty',spans:[['mid',0,12]]},
+ {code:'Gymnastics',category:'indoor-court',spans:[['mid',0,5],['finals',5,6],['post',6,7],['pre',7,8],['mid',8,11],['finals',11,12]]},
+ {code:'Lacrosse',category:'field-winter',spans:[['off',0,1],['pre',1,3],['mid',3,8],['finals',8,9],['post',9,12]]},
+ {code:'Dragon Boat',category:'aquatic',spans:[['mid',0,3],['post',3,5],['pre',5,7],['mid',7,11],['finals',11,12]]},
+ {code:'Orienteering',category:'specialty',spans:[['mid',0,12]]},
+ {code:'Equestrian',category:'specialty',spans:[['mid',0,12]]},
+ {code:'Judo',category:'specialty',spans:[['mid',0,12]]},
+ {code:'Surfing',category:'aquatic',spans:[['mid',0,12]]},
+ {code:'Paddling',category:'aquatic',spans:[['mid',0,12]]},
+ {code:'Flying Disc',category:'field-winter',spans:[['off',0,1],['pre',1,3],['mid',3,8],['finals',8,9],['post',9,12]]}
+];
+window.GS_SPORT_SEASON_CONTEXT = {
+ 'Athletics':'Track and field, road running, cross-country and school athletics have distinct calendars; events and club training can operate year-round.',
+ 'Baseball':'Summer is a common community pattern in several states, but local leagues, school competitions and representative pathways vary.',
+ 'Water Polo':'Indoor and outdoor competitions, age groups and state pathways can run across different parts of the year; check local association fixtures.',
+ 'Futsal':'Often runs in multiple indoor competition blocks, including winter or summer formats. Venue availability and association calendars drive timing.',
+ 'Badminton':'Typically an indoor, year-round participation sport with local pennant, social and tournament peaks.',
+ 'Table Tennis':'Typically an indoor, year-round sport; association pennants, school competitions and tournaments create local peaks.',
+ 'Squash':'Generally available year-round. Club pennants, social competitions and facility programming determine local activity.',
+ 'Bowls':'Many clubs operate year-round, with pennant, championship and social calendars varying by state and climate.',
+ 'Cycling':'Road, track, mountain bike, BMX and recreational riding have different event calendars; weather and daylight affect local peaks.',
+ 'Triathlon':'Event calendars are seasonal but training is year-round. Heat, water conditions and event location influence timing.',
+ 'Rowing':'Regattas and school/club seasons vary by state, school term and waterway conditions; winter training may continue outside regatta peaks.',
+ 'Sailing':'Seasonality varies by location, class and conditions. Some clubs operate year-round with stronger event periods in warmer months.',
+ 'Archery':'Often a year-round club sport with outdoor, indoor and target disciplines creating different competition calendars.',
+ 'Gymnastics':'Clubs generally operate across the year, with competition, grading, display and school holiday schedules varying by program.',
+ 'Lacrosse':'A winter competition pattern is common in some southern jurisdictions; local associations and formats must be checked.',
+ 'Dragon Boat':'Training can be year-round, while regatta timing varies by state, water conditions and local paddling calendars.',
+ 'Orienteering':'Events may run throughout the year; terrain, daylight, weather and state series calendars shape local activity.',
+ 'Equestrian':'Competition and club activity vary substantially by discipline, venue, weather and biosecurity conditions; no single national season applies.',
+ 'Judo':'Typically year-round club training, with grading, tournaments and state/national events creating local peaks.',
+ 'Surfing':'Conditions and competition schedules vary by coastline, season and discipline; club activity may be year-round.',
+ 'Paddling':'Canoe, kayak and other paddle disciplines have different event calendars; water and weather conditions matter.',
+ 'Flying Disc':'Ultimate and disc golf have different formats and seasonal patterns; local leagues and venue access determine timing.'
+};
+window.GS_REGIONAL_GUIDANCE = {
+ ACT:{summary:'ACT Government sportsgrounds use defined winter and summer allocation seasons. Natural turf maintenance closures occur around the changeovers; synthetic venues and indoor sports may differ.',source:'https://actsportsgrounds.act.gov.au/information/booking-and-information'},
+ NSW:{summary:'NSW Government describes common winter (April–August) and summer (September–March) patterns, but local associations set competition days, times and venues. Year-round sports and regional exceptions are common.',source:'https://www.nsw.gov.au/sport-and-recreation/running-your-club-or-organisation/recognised-sso-nsw'}
+};
+window.GS_COMB_GUIDANCE = {
+ pre:{target:'Support a club to plan one realistic Good Sports action before its next competition period.',capability:'Does the committee know what the next step is and how to complete it?',opportunity:'Can the club find time, people and practical resources to do it?',motivation:'Does the action connect with something the club already values or wants to improve?',design:'Break the action into a small step, provide a ready-to-use resource and agree who will help.'},
+ mid:{target:'Make one positive practice easier to repeat during the active season.',capability:'Do volunteers know what to do in the moment?',opportunity:'Can the action fit an existing training, match-day or committee routine?',motivation:'Will the club see an immediate benefit for members, families or volunteers?',design:'Use prompts, role modelling and simple environmental changes rather than extra meetings.'},
+ finals:{target:'Support safer, healthier end-of-season events and celebrations.',capability:'Do event organisers know the practical options and expectations?',opportunity:'Are alcohol-free, inclusive and healthy options easy to access and promote?',motivation:'Can the approach be framed around a great experience for players, families and supporters?',design:'Provide a short event checklist and make the healthier option the easy default.'},
+ post:{target:'Turn the season reflection into one agreed improvement for next season.',capability:'Can the club identify what worked and what needs attention?',opportunity:'Is there a handover, debrief or committee planning moment to use?',motivation:'Can the improvement be linked to club identity, member feedback and shared priorities?',design:'Use reflective questions, recognise progress and document one small next step.'},
+ off:{target:'Build confidence and systems that make healthier club practices sustainable.',capability:'Does the club have the knowledge, skills and templates it needs?',opportunity:'Are policies, roles, facilities and partnerships supportive of the desired practice?',motivation:'Do leaders see the change as part of the club they want to be?',design:'Offer tailored training, peer examples and practical support to embed the change in normal club systems.'}
+};
+window.GS_HEALTHIER_PARTNERSHIPS = {
+ prompt:'Does this sponsor or partner align with the club’s values and the environment it wants to create for members, children and families?',
+ risks:['Gambling products and services','Alcohol products and promotion','Unhealthy food and drink marketing','Sponsor access to member contact lists or direct marketing'],
+ conversation:'Start with the club’s values and the benefits it wants to create. Explore what the partner is asking for in return, who will see the promotion and whether the arrangement fits the club’s responsibilities to members and young people.',
+ alternatives:['Local trades and professional services','Health and wellbeing providers','Sport and recreation businesses','Education, community and local employers'],
+ practical:'Map the club’s assets and what it can offer, agree mutual value, check brand activation and data access, and consider a staged transition where an existing agreement cannot end immediately.',
+ source:'https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport',
+ messageGuide:'https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide'
+};
