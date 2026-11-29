@@ -82,3 +82,9 @@ The coordinator dashboard includes a curated, source-linked ACT and NSW opportun
 - Official live-calendar links for NSW Office of Sport events, NSW Athletics and School Sport ACT.
 
 **Important:** this is a manually curated intelligence snapshot, not a live grant API or automated feed. Statuses, eligibility and event details must be rechecked at the official source before a coordinator recommends or shares an opportunity. Unknown future grant dates are labelled as unannounced; they are not guessed. The event date filter uses the visitor's current date, but the underlying event and grant records still require periodic refresh.
+
+Additional ACT/NSW grant records include:
+- **2027 ACT Club Enhancement Program:** closed 18 November 2026; $500–$20,000 per application. Eligible ACT clubs and district associations can use the published guidelines to prepare for the next round.
+- **ACT State Organisation Support Program:** Category 3 ACT state organisations; up to $35,000 per year. Confirm the current round status directly with Sport and Recreation.
+- **ACT Industry Partnership Program:** Category 1 and 2 ACT state organisations; published funding bands and a 25% co-investment requirement. Confirm current round status directly with Sport and Recreation.
+- **NSW Office of Sport grant pipeline:** the Office of Sport grants page listed no open grants when checked on 29 November 2026; this is a monitoring prompt, not a claim that no council or other NSW agency funding exists.
