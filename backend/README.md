@@ -39,6 +39,25 @@ Shared intelligence is stored once. A coordinator's assigned responsibilities ar
 - Preserve historical records; mark inactive rather than deleting useful provenance.
 - Review dates should drive future refresh queues.
 
+## Repeatable data export pipeline
+
+The repository now contains a version-controlled export and validation pipeline:
+
+- `scripts/export-planner-data.mjs` reads the current wheel catalogue and the NSW/coordinator source datasets.
+- It creates deterministic UUIDs from stable entity keys, so repeated exports preserve record identifiers while the source key remains stable.
+- It writes normalized JSON files to `backend/generated/` for sports, regions, sources, councils, organisations, sport-to-organisation links, programmes, season patterns, council opportunities and competitions.
+- `scripts/validate-planner-export.mjs` checks record counts, duplicate IDs, required fields and relationships between generated entities.
+- GitHub Actions runs the export and relational validation on each push. Generated files are build artefacts and are not committed as hand-maintained source data.
+
+The export is a preparation step only. It does not connect to or write to Supabase. Season wheel spans are exported as indicative national patterns (`AU`); NSW programme, council and competition records retain their NSW jurisdiction. Dates and programme availability remain subject to source confirmation.
+
+## Import safety
+
+- The first database import should be a dry-run report, not an automatic write.
+- Import batches must record source snapshot date, schema version, source commit, counts and outcome.
+- Stable source URLs and deterministic IDs support repeatability, but uncertain organisation matches must remain unresolved rather than being merged.
+- Coordinator engagement notes and assignments are not part of the public intelligence export.
+
 ## Safe implementation sequence
 
 1. Provision a dedicated Supabase project for this planner, separate from the existing club-intelligence and Boundary projects.
