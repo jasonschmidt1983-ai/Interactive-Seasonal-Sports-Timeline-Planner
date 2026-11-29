@@ -9,9 +9,11 @@ const outDir = path.join(root, 'backend', 'generated');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const nswSandbox = { window: {} };
 const coordSandbox = { window: {} };
+const bodySandbox = { window: {} };
 
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-statewide-intelligence.js'), 'utf8'), nswSandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/coordinator-intelligence.js'), 'utf8'), coordSandbox);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-state-sporting-organisations.js'), 'utf8'), bodySandbox);
 
 function assignedExpression(source, assignment, opening) {
   const start = source.indexOf(assignment);
@@ -56,9 +58,12 @@ function write(name, rows) {
 
 const nsw = nswSandbox.window.GS_NSW_STATEWIDE;
 const coord = coordSandbox.window;
+const stateBodies = bodySandbox.window.GS_NSW_STATE_BODIES || [];
+const stateBodiesSource = bodySandbox.window.GS_NSW_STATE_BODIES_SOURCE;
 const coreSports = inlineValue('sports', '[');
 const seasonContext = inlineValue('sportSeasonContext', '{');
 const allSports = [...coreSports, ...(coord.GS_ADDITIONAL_SPORTS || [])];
+for (const body of stateBodies) for (const sportName of body.sports || []) allSports.push({code:sportName,category:'state-body-sport',spans:[]});
 const sportsBySlug = new Map();
 for (const sport of allSports) {
   const key = slug(sport.code);
@@ -98,6 +103,7 @@ function addSource({name, url, type='community_directory', jurisdiction='NSW', a
   return sourceMap.get(key).id;
 }
 
+addSource({name:stateBodiesSource?.name,url:stateBodiesSource?.url,type:'state_sporting_organisation',authority:'primary',checked:stateBodiesSource?.checked,notes:'Official NSW recognised state sporting body list.'});
 for (const source of nsw.sources || []) addSource({
   name: source.name, url: source.url,
   type: /government|council|school sport/i.test(source.type || '') ? 'government' : 'community_directory',
@@ -140,6 +146,22 @@ const organisations = councils.map(c => ({
 }));
 const programmes = [];
 const sportOrganisationRows = [];
+const stateBodySourceId = sourceIdForUrl(stateBodiesSource?.url);
+for (const body of stateBodies) {
+  const orgId = stableId('organisation', `NSW:${body.name}`);
+  organisations.push({
+    id:orgId, name:body.name, organisation_type:'state_body',
+    jurisdiction_code:'NSW', region_id:null, council_id:null,
+    locality:null, postcode:null, website_url:null,
+    public_contact_name:null, public_contact_email:null, public_contact_phone:null,
+    source_id:stateBodySourceId, verification_status:'partially_verified',
+    checked_at:stateBodiesSource?.checked || null, notes:body.recognition || null
+  });
+  for (const sportName of body.sports || []) sportOrganisationRows.push({
+    sport_id:stableId('sport',slug(sportName)),
+    organisation_id:orgId, relationship_type:'coordinates'
+  });
+}
 for (const club of nsw.clubDirectory || []) {
   const orgId = stableId('organisation', `NSW:${club.name}`);
   const regionId = stableId('region', `NSW:${club.region}`);
