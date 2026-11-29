@@ -185,6 +185,16 @@
 .persuasion-principles article{padding:9px;border:1px solid #e0e6eb;border-radius:6px;font-size:12px;line-height:1.45}
 .persuasion-principles strong{display:block;margin-bottom:4px;color:#003a70}
 @media(max-width:680px){.persuasion-story,.persuasion-principles{grid-template-columns:1fr}}
+
+/* Contextual coordinator engagement plan */
+.engagement-action-plan{margin:12px 0 4px;padding:13px;border:1px solid #cbd8e3;border-radius:8px;background:#f8fafc}
+.engagement-action-plan h4{margin:0 0 10px;color:#003a70;font-size:14px}
+.engagement-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.engagement-action-grid article{padding:9px 10px;border:1px solid #e0e7ed;border-radius:6px;background:#fff}
+.engagement-action-grid strong{display:block;margin-bottom:4px;color:#31516b;font-size:11px}
+.engagement-action-grid p{margin:0;font-size:12px;line-height:1.5}
+.engagement-action-plan>p{font-size:12px;line-height:1.5}
+@media(max-width:680px){.engagement-action-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -220,6 +230,18 @@
       <article class="engagement-cell"><h4>What clubs may be focused on</h4><p id="engagement-activity">Use the season wheel to identify the current sporting phase.</p></article>
       <article class="engagement-cell"><h4>Good Sports opportunity</h4><p id="engagement-opportunity">Match support to the club’s current priorities.</p></article>
       <article class="engagement-cell"><h4>Suggested coordinator approach</h4><p id="engagement-approach">Keep the first contact relevant, practical and easy to action.</p></article>
+    </div>
+
+    <div class="engagement-action-plan" aria-labelledby="engagement-action-title">
+      <h4 id="engagement-action-title">Who to engage and what to offer</h4>
+      <div class="engagement-action-grid">
+        <article><strong>Who to speak with</strong><p id="engagement-audience"></p></article>
+        <article><strong>Why now</strong><p id="engagement-why"></p></article>
+        <article><strong>Suggested opening question</strong><p id="engagement-ask"></p></article>
+        <article><strong>Practical Good Sports offer</strong><p id="engagement-action"></p></article>
+      </div>
+      <p><strong>Next step:</strong> <span id="engagement-followup"></span></p>
+      <p class="engagement-caveat" id="engagement-context-note"></p>
     </div>
     <p class="engagement-caveat">Engagement guidance is a planning prompt, not a measure of an individual club’s capacity. Check in with the club and respect its own calendar, volunteer availability and local circumstances.</p>
   </section>
@@ -1292,10 +1314,11 @@ const phaseEngagement={
 };
 function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');const link=document.getElementById('region-source');if(extra?.source){link.href=extra.source;link.hidden=false;link.textContent='Source'}else{link.hidden=true;link.removeAttribute('href')}renderCampaignCalendar(months[selectedMonth])}
 function renderEngagementLayer(){
- const activeSport=sports.find(s=>s.code===selectedSport);const phase=activeSport?getPhase(activeSport,selectedMonth):'pre';const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];
+ const activeSport=sports.find(s=>s.code===selectedSport);const phaseCounts={pre:0,mid:0,finals:0,post:0,off:0};(activeSport?[activeSport]:sports.filter(s=>selectedCategory==='all'||s.category===selectedCategory)).forEach(s=>phaseCounts[getPhase(s,selectedMonth)]++);const phase=activeSport?getPhase(activeSport,selectedMonth):Object.entries(phaseCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'pre';const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];
  document.getElementById('engagement-subtitle').textContent=selectedSport?monthName+' · '+selectedSport+' · '+phaseLabel(phase):monthName+' · cross-code coordinator view';
  const fallback={activity:'Different sports may be at different points in their annual cycle. Use the wheel and compare view to identify which clubs are preparing, competing or winding down.',opportunity:'Prioritise clubs whose season is approaching or recently finished. Match Good Sports support to their immediate needs and existing plans.',approach:'Segment outreach by sporting phase. Ask clubs about their current workload before proposing a meeting, workshop or action.'};
  const g=guide||fallback;document.getElementById('engagement-activity').textContent=g.activity;document.getElementById('engagement-opportunity').textContent=g.opportunity;document.getElementById('engagement-approach').textContent=g.approach;
+ const playbook=window.GS_ENGAGEMENT_PLAYBOOK;if(playbook){const topic=document.getElementById('persuasion-topic')?.value||'general';const plan=playbook.phases[phase]||playbook.phases.pre;const topicPlan=playbook.topics[topic]||playbook.topics.general;const region=document.getElementById('region-select')?.value||'NSW';document.getElementById('engagement-audience').textContent=plan.audience;document.getElementById('engagement-why').textContent=plan.why;document.getElementById('engagement-ask').textContent=plan.ask;document.getElementById('engagement-action').textContent=topicPlan.action+' '+plan.action;document.getElementById('engagement-followup').textContent=plan.followup;document.getElementById('engagement-context-note').textContent=(activeSport?playbook.adapt.sport:playbook.adapt.crossCode)+' '+playbook.adapt.regional+' Region: '+region+'. '+playbook.note;}
  const cb=window.GS_COMB_GUIDANCE?.[phase];if(cb){document.getElementById('comb-target').textContent=cb.target;document.getElementById('comb-capability').textContent=cb.capability;document.getElementById('comb-opportunity').textContent=cb.opportunity;document.getElementById('comb-motivation').textContent=cb.motivation;document.getElementById('comb-design').textContent=cb.design}
  const persuasion=window.GS_HEALTHY_PERSUASIONS;if(persuasion){const topic=document.getElementById('persuasion-topic')?.value||'general';const item=persuasion.topics?.[topic]||persuasion.topics?.general;document.getElementById('persuasion-vision').textContent=item.vision;document.getElementById('persuasion-barrier').textContent=item.barrier;document.getElementById('persuasion-action').textContent=item.action;document.getElementById('persuasion-phase').textContent=(persuasion.phaseLens?.[phase]||'Ask the club what matters most right now.')+' Focus: '+(selectedSport||'community sport')+'.';document.getElementById('persuasion-message').textContent=item.message+(selectedSport?' Consider the local '+selectedSport+' calendar and the club’s own priorities when using this wording.':'');document.getElementById('persuasion-source-note').textContent=persuasion.note;document.getElementById('persuasion-language-prefer').textContent=persuasion.language.prefer.join(' · ');document.getElementById('persuasion-language-avoid').textContent=persuasion.language.avoid.join(' · ');const principles=document.getElementById('persuasion-principles');principles.replaceChildren(...persuasion.principles.map(rule=>{const article=document.createElement('article');const strong=document.createElement('strong');strong.textContent=rule.title;const span=document.createElement('span');span.textContent=rule.detail;article.append(strong,span);return article}))}
  const hp=window.GS_HEALTHIER_PARTNERSHIPS;if(hp){const f=hp.framework||{};document.getElementById('partnership-prompt').textContent=hp.prompt;document.getElementById('partnership-vision').textContent=f.vision||'';document.getElementById('partnership-barrier').textContent=f.barrier||'';document.getElementById('partnership-action').textContent=f.action||'';document.getElementById('partnership-practical').textContent=hp.practical;document.getElementById('partnership-alternatives').textContent=(f.fundingAlternatives||hp.alternatives||[]).join(' · ');document.getElementById('partnership-child-focus').textContent=f.childFocus||'';document.getElementById('partnership-language-prefer').textContent=(f.language?.prefer||[]).join(' · ');document.getElementById('partnership-language-avoid').textContent=(f.language?.avoid||[]).join(' · ');document.getElementById('partnership-source-note').textContent=f.sourceNote||'';const steps=document.getElementById('partnership-steps');steps.replaceChildren(...(f.conversationSteps||[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));const order=document.getElementById('partnership-order');order.replaceChildren(...(f.discussionOrder||[]).map(item=>{const div=document.createElement('div');div.className='partnership-topic';const strong=document.createElement('strong');strong.textContent=item.topic;const span=document.createElement('span');span.textContent=item.prompt;div.append(strong,span);return div}));const safeguards=document.getElementById('partnership-safeguards');safeguards.replaceChildren(...(f.safeguards||[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}))}
