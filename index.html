@@ -156,6 +156,19 @@
 .data-quality-note{margin:0 28px 18px;padding:10px 13px;border-left:4px solid #ac8400;background:#fff8e8;color:#5e512f;font-size:11px;line-height:1.5}
 @media(max-width:680px){.intelligence-tools{grid-template-columns:1fr;margin:0 16px 16px}.engagement-layer{margin:0 16px 18px}.engagement-grid{grid-template-columns:1fr}.compare-panel{margin:0 16px 18px}.report-actions{margin:0 16px 16px}.data-quality-note{margin:0 16px 16px}}
 
+
+/* Values-aligned partnership conversation framework */
+.partnership-framework .partnership-message{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;padding:12px;background:#f2f6f9;border-left:4px solid #7fa9ae}
+.partnership-framework .partnership-message p{margin:0;font-size:12px;line-height:1.5}
+.partnership-framework h4{margin:14px 0 7px;color:#003a70;font-size:13px}
+.partnership-framework details{margin-top:10px;padding:10px 12px;border:1px solid #d8e0e8;border-radius:7px}
+.partnership-framework summary{font-weight:700;color:#28445f;cursor:pointer}
+.partnership-framework ol,.partnership-framework ul{padding-left:22px;font-size:12px;line-height:1.55}
+.partnership-framework li+li{margin-top:6px}
+.partnership-topic-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.partnership-topic{padding:9px;border:1px solid #d8e0e8;border-radius:6px;background:#fbfcfd;font-size:12px}
+.partnership-topic strong{display:block;margin-bottom:4px;color:#003a70}
+@media(max-width:680px){.partnership-framework .partnership-message,.partnership-topic-list{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -206,16 +219,31 @@
       <p class="engagement-caveat">This uses the COM-B model as a practical design lens. It is a prompt for diagnosis, not a score or an assumption about a club.</p>
     </details>
   </section>
-  <section class="compare-panel" aria-labelledby="partnership-title">
+  <section class="compare-panel partnership-framework" aria-labelledby="partnership-title">
     <h3 id="partnership-title">Healthier partnerships in sport</h3>
-    <p id="partnership-prompt">Consider whether sponsors and partners align with the club’s values and the environment it wants to create.</p>
-    <details><summary>Conversation prompts and practical checks</summary>
-      <p><strong>Start the conversation:</strong> <span id="partnership-conversation"></span></p>
-      <p><strong>Potential risks:</strong> <span id="partnership-risks"></span></p>
-      <p><strong>Healthier partner categories:</strong> <span id="partnership-alternatives"></span></p>
-      <p><strong>Practical next step:</strong> <span id="partnership-practical"></span></p>
-      <p><a href="https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport" target="_blank" rel="noopener">VicHealth: Healthier Partnerships in Sport</a> · <a href="https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide" target="_blank" rel="noopener">Common Cause message guide access</a></p>
+    <p id="partnership-prompt"></p>
+    <div class="partnership-message">
+      <p><strong>Vision</strong><br><span id="partnership-vision"></span></p>
+      <p><strong>The challenge</strong><br><span id="partnership-barrier"></span></p>
+      <p><strong>Good Sports’ role</strong><br><span id="partnership-action"></span></p>
+    </div>
+    <details open><summary>How to have the conversation</summary>
+      <ol id="partnership-steps"></ol>
+      <h4>Suggested discussion sequence</h4>
+      <div id="partnership-order" class="partnership-topic-list"></div>
+      <p><strong>When discussing potential harms:</strong> <span id="partnership-child-focus"></span></p>
     </details>
+    <details><summary>Practical partnership development and safeguards</summary>
+      <p><strong>Potential partner pathways:</strong> <span id="partnership-alternatives"></span></p>
+      <ul id="partnership-safeguards"></ul>
+      <p><strong>Practical next step:</strong> <span id="partnership-practical"></span></p>
+    </details>
+    <details><summary>Language that keeps the conversation constructive</summary>
+      <p><strong>Prefer:</strong> <span id="partnership-language-prefer"></span></p>
+      <p><strong>Avoid:</strong> <span id="partnership-language-avoid"></span></p>
+    </details>
+    <p class="engagement-caveat" id="partnership-source-note"></p>
+    <p><a href="https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport" target="_blank" rel="noopener">VicHealth: Healthier Partnerships in Sport</a> · <a href="https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide" target="_blank" rel="noopener">Common Cause message guide access</a></p>
   </section>
   <section class="strategy-dashboard" id="coordinator-dashboard" aria-labelledby="strategy-current-focus">
   <div class="strategy-header">
@@ -1236,7 +1264,7 @@ function renderEngagementLayer(){
  const fallback={activity:'Different sports may be at different points in their annual cycle. Use the wheel and compare view to identify which clubs are preparing, competing or winding down.',opportunity:'Prioritise clubs whose season is approaching or recently finished. Match Good Sports support to their immediate needs and existing plans.',approach:'Segment outreach by sporting phase. Ask clubs about their current workload before proposing a meeting, workshop or action.'};
  const g=guide||fallback;document.getElementById('engagement-activity').textContent=g.activity;document.getElementById('engagement-opportunity').textContent=g.opportunity;document.getElementById('engagement-approach').textContent=g.approach;
  const cb=window.GS_COMB_GUIDANCE?.[phase];if(cb){document.getElementById('comb-target').textContent=cb.target;document.getElementById('comb-capability').textContent=cb.capability;document.getElementById('comb-opportunity').textContent=cb.opportunity;document.getElementById('comb-motivation').textContent=cb.motivation;document.getElementById('comb-design').textContent=cb.design}
- const hp=window.GS_HEALTHIER_PARTNERSHIPS;if(hp){document.getElementById('partnership-prompt').textContent=hp.prompt;document.getElementById('partnership-conversation').textContent=hp.conversation;document.getElementById('partnership-practical').textContent=hp.practical;document.getElementById('partnership-risks').textContent=hp.risks.join(' · ');document.getElementById('partnership-alternatives').textContent=hp.alternatives.join(' · ')}
+ const hp=window.GS_HEALTHIER_PARTNERSHIPS;if(hp){const f=hp.framework||{};document.getElementById('partnership-prompt').textContent=hp.prompt;document.getElementById('partnership-vision').textContent=f.vision||'';document.getElementById('partnership-barrier').textContent=f.barrier||'';document.getElementById('partnership-action').textContent=f.action||'';document.getElementById('partnership-practical').textContent=hp.practical;document.getElementById('partnership-alternatives').textContent=(f.fundingAlternatives||hp.alternatives||[]).join(' · ');document.getElementById('partnership-child-focus').textContent=f.childFocus||'';document.getElementById('partnership-language-prefer').textContent=(f.language?.prefer||[]).join(' · ');document.getElementById('partnership-language-avoid').textContent=(f.language?.avoid||[]).join(' · ');document.getElementById('partnership-source-note').textContent=f.sourceNote||'';const steps=document.getElementById('partnership-steps');steps.replaceChildren(...(f.conversationSteps||[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));const order=document.getElementById('partnership-order');order.replaceChildren(...(f.discussionOrder||[]).map(item=>{const div=document.createElement('div');div.className='partnership-topic';const strong=document.createElement('strong');strong.textContent=item.topic;const span=document.createElement('span');span.textContent=item.prompt;div.append(strong,span);return div}));const safeguards=document.getElementById('partnership-safeguards');safeguards.replaceChildren(...(f.safeguards||[]).map(t=>{const li=document.createElement('li');li.textContent=t;return li}))}
 }
 function renderCompare(){const selected=[...document.getElementById('compare-sports').selectedOptions].map(o=>o.value);const out=document.getElementById('compare-output');if(!selected.length){out.replaceChildren();return}const table=document.createElement('table');table.className='compare-table';const head=document.createElement('tr');['Sport','Category','Indicative phase','Season variation / local check','Coordinator lens'].forEach(t=>{const th=document.createElement('th');th.textContent=t;head.appendChild(th)});const thead=document.createElement('thead');thead.appendChild(head);table.appendChild(thead);const body=document.createElement('tbody');selected.forEach(code=>{const sport=sports.find(x=>x.code===code);if(!sport)return;const phase=getPhase(sport,selectedMonth);const row=document.createElement('tr');[sport.code,sport.category.replaceAll('-',' '),phaseLabel(phase),sport.seasonContext,phaseEngagement[phase].approach].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.appendChild(td)});body.appendChild(row)});table.appendChild(body);out.replaceChildren(table)}
 function exportSeasonCsv(){const region=document.getElementById('region-select').value;const year=document.getElementById('planning-year').value;const rows=[['Planning year','Region','Sport','Category','Month','Indicative phase','Season variation / local check','Coordinator guidance']];sports.forEach(sport=>months.forEach((month,index)=>{const phase=getPhase(sport,index);rows.push([year,region,sport.code,sport.category,month,phase,sport.seasonContext,phaseEngagement[phase].approach])}));const csv=rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='good-sports-season-intelligence-'+region+'-'+year+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url)}
