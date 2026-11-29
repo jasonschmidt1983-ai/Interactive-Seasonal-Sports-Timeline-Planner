@@ -105,3 +105,21 @@ The framework links to:
 This is a statewide source-discovery layer, not a claim that all 128 councils' individual grant rounds, local fixtures, clubs or contacts have already been individually verified. Council opportunities must be tied to the correct LGA. The next data-enrichment work is to harvest and verify each council's grants/events pages and relevant regional association and club sources. The regional labels are practical planning groupings, not statutory boundaries.
 
 The phase indicator is positioned directly below the season wheel and above the summary metrics.
+
+
+## NSW statewide council and sport discovery (30 November 2026)
+
+The NSW intelligence layer now includes a searchable directory of **128 local councils**, sourced from the NSW Office of Local Government's official Local Government Directory. Each council is linked to its official website and assigned to one of the platform's 13 practical planning regions. Regional assignment is a planning aid and should be checked for boundary-sensitive decisions.
+
+The directory is searchable by council name and filterable by planning region. Each council record is explicitly labelled as identified in the official directory; its individual community grants, sport and recreation pages, event calendar, facility booking information and local club contacts are not represented as verified until separately checked.
+
+Additional statewide discovery sources now include:
+- NSW recognised State Sporting Organisations and disability sport bodies.
+- NSW Government's sport-by-sport club contact directory.
+- NSW School Sport Unit representative sport calendar, events, results and regional school associations.
+- NSW Office of Sport searchable events directory.
+- NSW Joint Organisations network and Local Government NSW.
+
+NSW Government sport guidance notes that local associations set competition dates, times and venues; registration periods and season patterns are indicative only. The platform therefore treats SSO calendars, regional association draws and local club information as the next verification layer rather than inferring fixtures from broad seasonal patterns.
+
+The 13 regional groupings are planning categories, not official NSW administrative regions. The council source is the Office of Local Government directory: https://www.olg.nsw.gov.au/public/local-government-directory. The source snapshot was checked 30 November 2026.
