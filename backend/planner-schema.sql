@@ -242,3 +242,24 @@ create table if not exists planner.data_change_log (
 
 -- Private schema: no direct client grants or exposed API policies are created here.
 -- Access should be provided through a reviewed server-side API after auth/RLS design.
+
+
+-- Future interoperability only: stable mapping references to external systems.
+-- This table does not connect databases or trigger synchronisation. It records
+-- identifiers only if/when a deliberate export/import agreement is introduced.
+create table if not exists planner.external_references (
+  id uuid primary key default gen_random_uuid(),
+  entity_table text not null,
+  entity_id uuid not null,
+  external_system text not null,
+  external_id text not null,
+  external_url text,
+  last_matched_at timestamptz,
+  notes text,
+  created_at timestamptz not null default now(),
+  unique (entity_table, entity_id, external_system),
+  unique (external_system, external_id)
+);
+
+create index if not exists external_references_entity_idx
+  on planner.external_references (entity_table, entity_id);
