@@ -37,7 +37,7 @@ function assignedExpression(source, assignment, opening) {
 
 function inlineValue(name, opener) {
   const expr = assignedExpression(html, `const ${name}`, opener);
-  return vm.runInNewContext(`(${expr})`);
+  return vm.runInNewContext(`(${expr})`, { window: coordSandbox.window });
 }
 function stableId(namespace, key) {
   const hex = crypto.createHash('sha256').update(`${namespace}:${String(key).trim().toLowerCase()}`).digest('hex').slice(0, 32).split('');
