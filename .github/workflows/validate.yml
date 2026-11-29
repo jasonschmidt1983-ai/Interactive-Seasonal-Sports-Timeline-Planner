@@ -26,6 +26,13 @@ jobs:
         run: node scripts/export-planner-data.mjs
       - name: Validate normalized backend relationships
         run: node scripts/validate-planner-export.mjs
+      - name: Upload normalized backend export artefacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: planner-backend-export
+          path: backend/generated/*.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Extract and check inline app JavaScript
         run: |
           python3 - <<'PY'
