@@ -13,6 +13,7 @@ const files = {
   sources:load('sources.json'),
   councils:load('councils.json'),
   organisations:load('organisations.json'),
+  sport_organisations:load('sport-organisations.json'),
   programmes:load('programmes.json'),
   season_patterns:load('season-patterns.json'),
   opportunities:load('opportunities.json'),
@@ -38,6 +39,11 @@ for (const org of files.organisations) {
   if (org.region_id) assert.ok(regionIds.has(org.region_id), `Organisation region missing: ${org.name}`);
   if (org.council_id) assert.ok(councilIds.has(org.council_id), `Organisation council missing: ${org.name}`);
   if (org.source_id) assert.ok(sourceIds.has(org.source_id), `Organisation source missing: ${org.name}`);
+}
+for (const link of files.sport_organisations) {
+  assert.ok(sportIds.has(link.sport_id), 'Sport-organisation sport missing');
+  assert.ok(organisationIds.has(link.organisation_id), 'Sport-organisation record missing');
+  assert.ok(['governs','coordinates','affiliates','delivers','supports','funds'].includes(link.relationship_type), 'Invalid sport-organisation relationship');
 }
 for (const programme of files.programmes) {
   assert.ok(organisationIds.has(programme.organisation_id), `Programme organisation missing: ${programme.name}`);
