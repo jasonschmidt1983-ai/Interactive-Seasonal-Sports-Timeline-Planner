@@ -46,7 +46,9 @@ The repository now contains a version-controlled export and validation pipeline.
 
 - `scripts/export-planner-data.mjs` reads the current wheel catalogue, NSW/coordinator datasets and recognised NSW state sporting body seed.
 - It creates deterministic UUIDs from stable entity keys, so repeated exports preserve record identifiers while the source key remains stable.
-- It writes normalized JSON files to `backend/generated/` for sports, regions, sources, councils, organisations, sport-to-organisation links, programmes, season patterns, council opportunities and competitions.
+- It writes normalized JSON files to `backend/generated/` for sports, regions, sources, councils, organisations, sport-to-organisation links, sport-to-discovery-source links, programmes, season patterns, council opportunities and competitions.
+- The current recognised state-body seed includes 99 NSW organisation entries from the official recognition directory. Their public website/contact fields are left blank unless directly verified; sport links are curated discovery relationships, not a claim of exclusive governing authority.
+- The first versioned SQL migration is stored in `supabase/migrations/20261130000000_initial_planner_schema.sql` and mirrors the reviewable schema draft.
 - `scripts/validate-planner-export.mjs` checks record counts, duplicate IDs, required fields and relationships between generated entities.
 - GitHub Actions runs the export and relational validation on each push. Generated files are build artefacts and are not committed as hand-maintained source data.
 
