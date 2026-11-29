@@ -20,6 +20,10 @@ jobs:
         run: node --check data/nsw-statewide-intelligence.js
       - name: Audit NSW intelligence data relationships and provenance
         run: node scripts/audit-nsw-data.mjs
+      - name: Generate normalized backend import files
+        run: node scripts/export-planner-data.mjs
+      - name: Validate normalized backend relationships
+        run: node scripts/validate-planner-export.mjs
       - name: Extract and check inline app JavaScript
         run: |
           python3 - <<'PY'
