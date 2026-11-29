@@ -458,3 +458,354 @@ window.GS_NSW_ASSOCIATION_SOURCES = [
   {name:"Football NSW — Associations directory",url:"https://footballnsw.com.au/associations/",sport:"Soccer",parent:"Football NSW",checked:"30 November 2026",authority:"primary"},
   {name:"Cricket NSW — 2026-27 competitions and partner associations",url:"https://www.cricketnsw.com.au/code-of-conduct",sport:"Cricket",parent:"Cricket NSW",checked:"30 November 2026",authority:"primary"}
 ];
+
+// NSWRL district and competition group records from official current directories.
+window.GS_NSW_ASSOCIATIONS.push(...[
+  {
+    "name": "Balmain JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Canterbury-Bankstown JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Cronulla-Sutherland JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Manly JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "North Sydney JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Parramatta JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Penrith and Districts JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "South Sydney JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "St George JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Sydney Roosters JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Wests Tigers Macarthur District JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Parramatta District Convents Rugby League Association",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Greater Sydney",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Newcastle Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 1 Junior Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 2 RL - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 2 RL - Juniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 3 RL - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 3 RL - Juniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Northern Rivers Regional Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "North Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 21 JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "New England and North West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Hunter Valley Group 21 RL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "North West Group 4 JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "New England and North West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 19 Junior Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "New England and North West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 9 Rugby League Inc",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Riverina",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 9 JRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Riverina",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 20 Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Riverina",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Western Riverina Community Cup",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Riverina",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Murray Cup",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Murray",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Outback Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Woodbridge Cup",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 10 - Juniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Central West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 10 - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Central West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 11 - Juniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 11 - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Castlereagh League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Tooheys Group 11 - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 14 Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Orana and Far West",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Illawarra DRL",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Illawarra and Shoalhaven",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 6 - Juniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Illawarra and Shoalhaven",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Group 6 - Seniors",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Illawarra and Shoalhaven",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "South Coast Group 7 Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "South Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Newcastle Hunter Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Maitland and District Junior Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Central Coast Division Junior Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Central Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Central Coast Division Rugby League",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Central Coast",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Newcastle JRL Association Inc.",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  },
+  {
+    "name": "Hunter Valley Combined Competitions",
+    "sport": "Rugby League",
+    "organisation_type": "local_association",
+    "region": "Hunter",
+    "parent": "NSW Rugby League"
+  }
+]);
+window.GS_NSW_ASSOCIATION_SOURCES.push(...[
+  {
+    "name": "NSWRL — Junior Rugby League districts and regions",
+    "url": "https://www.nswrl.com.au/junior-rugby-league/junior-league-districts/",
+    "sport": "Rugby League",
+    "parent": "NSW Rugby League",
+    "checked": "30 November 2026",
+    "authority": "primary"
+  },
+  {
+    "name": "NSWRL — NSW competitions, districts and regional competitions",
+    "url": "https://www.nswrl.com.au/about/nsw-competitions---fixtures-and-results/",
+    "sport": "Rugby League",
+    "parent": "NSW Rugby League",
+    "checked": "30 November 2026",
+    "authority": "primary"
+  }
+]);
