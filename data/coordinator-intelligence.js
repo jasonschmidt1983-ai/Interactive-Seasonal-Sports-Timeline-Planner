@@ -66,5 +66,41 @@ window.GS_HEALTHIER_PARTNERSHIPS = {
  alternatives:['Local trades and professional services','Health and wellbeing providers','Sport and recreation businesses','Education, community and local employers'],
  practical:'Map the club’s assets and what it can offer, agree mutual value, check brand activation and data access, and consider a staged transition where an existing agreement cannot end immediately.',
  source:'https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport',
- messageGuide:'https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide'
+ messageGuide:'https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide',
+ framework:{
+  vision:'Values-aligned partnerships help community sport thrive.',
+  barrier:'Finding and maintaining values-aligned partnerships takes time, expertise and resources that many clubs and associations do not have.',
+  action:'Offer practical support and pathways to identify, approach and retain partners whose values fit the club and its community.',
+  conversationSteps:[
+   'Acknowledge the club’s need for reliable funding and the real work involved in finding partners.',
+   'Start with the club’s values, its local community and the environment it wants for members, children and families.',
+   'Explore the benefits and obligations in the current arrangement without judging past decisions.',
+   'Offer practical help to map club assets, identify prospective partners and shape a mutually beneficial proposal.',
+   'Agree one realistic next step and offer follow-up support.'
+  ],
+  discussionOrder:[
+   {topic:'Gambling',prompt:'Explore whether gambling-related promotion fits the club’s values and the environment it wants for children and families.'},
+   {topic:'Alcohol',prompt:'Discuss how alcohol-related promotion appears around junior participation, family events and club activities.'},
+   {topic:'Unhealthy food and drinks',prompt:'Consider what food and drink marketing members and young people see, and what healthier options could be promoted.'}
+  ],
+  childFocus:'When a club wants to discuss potential harms, focus on children’s exposure to marketing and how repeated promotion can shape what becomes familiar or normal. Keep the conversation specific and avoid broad attacks on industries.',
+  language:{
+   avoid:['Sponsorship','Harmful industries don’t belong in sport','Junk food','Stop / avoid','Lucrative / profitable','Necessary','Win-win'],
+   prefer:['Partnership','Values-aligned','Unhealthy food and drinks','Support','Sustainable funding','Important / valuable','Mutual benefit']
+  },
+  fundingAlternatives:[
+   'Local trades and professional services',
+   'Health and wellbeing providers',
+   'Sport and recreation businesses',
+   'Education providers and community employers',
+   'Local businesses with a genuine connection to the club or its members'
+  ],
+  safeguards:[
+   'Check what brand activation, signage, uniforms, events and digital promotion the partner expects.',
+   'Check whether the partner can access member details, contact lists or direct-marketing channels.',
+   'Consider who will see the promotion, particularly children and young people.',
+   'Review agreement terms, renewal dates and exit clauses; where an agreement cannot change immediately, plan a supported transition.'
+  ],
+  sourceNote:'Messaging principles supplied by the user from the Healthier Partnerships in Sport Message Guide by Kate May and Mark Chenery. Use as a conversation approach, not a compliance test or a judgement of clubs.'
+ }
 };
