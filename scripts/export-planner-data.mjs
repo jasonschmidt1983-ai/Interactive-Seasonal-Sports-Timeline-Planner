@@ -242,7 +242,8 @@ for (const sport of allSports) {
 const opportunities = [];
 for (const item of nsw.councilIntelligence || []) {
   const councilMatches = (nsw.councils || []).filter(c => councilMatchKey(c.name) === councilMatchKey(item.council));
-  const council = councilMatches.length === 1 ? councilMatches[0] : null;
+  const councilSource = councilMatches.length === 1 ? councilMatches[0] : null;
+  const council = councilSource ? councils.find(c => c.name === councilSource.name) : null;
   const textStatus = String(item.status || '');
   const status = /closed/i.test(textStatus) ? 'closed' :
     /open/i.test(textStatus) ? 'open' :
@@ -319,12 +320,7 @@ const manifest = {
     council_pathways_unmatched:opportunities.filter(item => !item.council_id).length,
     programmes_with_source:programmes.filter(item => item.source_id).length,
     organisations_with_source:organisations.filter(item => item.source_id).length,
-    state_body_records:stateBodies.length,
-    council_match_diagnostics:(nsw.councilIntelligence || []).slice(0,5).map(item => ({
-      pathway_council:item.council,
-      pathway_key:councilMatchKey(item.council),
-      matched_councils:(nsw.councils || []).filter(c => councilMatchKey(c.name) === councilMatchKey(item.council)).map(c => c.name)
-    }))
+    state_body_records:stateBodies.length
   },
   notes:[
     'Generated from version-controlled source datasets; do not edit generated JSON by hand.',
