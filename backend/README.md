@@ -8,6 +8,9 @@ This folder defines the target backend model. The SQL is a **reviewable schema d
 
 ## Architecture direction
 
+- **Independent product boundary (current decision)**: this planner has its own database, schema, authentication and deployment lifecycle. It will not connect to the existing sporting club intelligence database or Boundary at this stage. Those projects remain untouched.
+- **Future interoperability**: retain stable slugs, source provenance and external-reference mappings so selected records can be reconciled or exchanged later. This is a future option, not a current dependency.
+
 - **Supabase Postgres**: authoritative store for structured intelligence and coordinator-specific work.
 - **Private `planner` schema**: shared reference data and coordinator records are not exposed directly to the browser.
 - **GitHub repository**: versioned source definitions, migrations, validation and import tooling.
@@ -38,9 +41,9 @@ Shared intelligence is stored once. A coordinator's assigned responsibilities ar
 
 ## Safe implementation sequence
 
-1. Confirm which existing Supabase project is intended for this planner. Do not assume the existing club-intelligence or Boundary projects are the same product.
+1. Provision a dedicated Supabase project for this planner, separate from the existing club-intelligence and Boundary projects.
 2. Review the draft schema and coordinator access model.
-3. Apply the schema to the confirmed project, enable and test RLS, and run Supabase security/performance advisors.
+3. Apply the schema to the dedicated project, enable and test RLS, and run Supabase security/performance advisors.
 4. Build repeatable import/normalisation from the current JavaScript datasets.
 5. Reconcile imported counts and source provenance against the live planner.
 6. Add authenticated API endpoints and test role-based access.
