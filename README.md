@@ -299,13 +299,13 @@ As at 30 November 2026, all **128 NSW councils** have an individually researched
 
 ### Inclusive club and programme directory (30 November 2026)
 
-The NSW inclusive directory now contains **56 source-checked club, hub and programme pathways** across football, cricket, wheelchair sport, wheelchair AFL, wheelchair basketball, wheelchair rugby, para-athletics and frame running. It draws on Sport Inclusion NSW & ACT's Disability Sport Directory, Football NSW's football4all programme listings and Cricket NSW's All Abilities pathways.
+The NSW inclusive directory now contains **68 source-checked club, hub and programme pathways** across football, cricket, wheelchair sport, wheelchair AFL, wheelchair basketball, wheelchair rugby, wheelchair tennis, para-athletics and frame running. It draws on Sport Inclusion NSW & ACT's Disability Sport Directory, Football NSW's football4all programme listings and Cricket NSW's All Abilities pathways.
 
 Eight football4all records now include published contact names, email addresses, phone numbers where supplied, venue, session time and cost. The published 2026 season dates for North Sydney United have passed; the interface explicitly prompts coordinators to contact clubs for 2027 dates rather than presenting historic sessions as current. Other records retain a contact-confirmation note where the source does not publish a complete timetable.
 
 The directory supports search across organisation, sport, suburb, programme and inclusion focus, and filters by the selected NSW planning region. Every entry has a source and review date. These are discovery leads, not confirmation that a programme is currently recruiting, has capacity or can meet an individual's support requirements. Confirm current delivery, age groups, venue accessibility, costs, support arrangements and contact details directly with each organisation.
 
 Sources:
-- Sport Inclusion NSW & ACT, [Disability Sport Directory](https://www.sportinclusionnsw.com.au/events), [wheelchair sport and physical disability programmes](https://www.sportinclusionnsw.com.au/events/wheelchair-sport), and [football programmes](https://www.sportinclusionnsw.com.au/events/football).
+- Sport Inclusion NSW & ACT, [Disability Sport Directory](https://www.sportinclusionnsw.com.au/events), [wheelchair sport and physical disability programmes](https://www.sportinclusionnsw.com.au/events/wheelchair-sport), including [wheelchair tennis pathways](https://www.sportinclusionnsw.com.au/events/disability/physical-disability), and [football programmes](https://www.sportinclusionnsw.com.au/events/football).
 - Football NSW, [football4all programme details and club contacts](https://footballnsw.com.au/player-hub/inclusion-football/football4all-programs/).
 - Cricket NSW, [All Abilities Cricket](https://www.cricketnsw.com.au/all-abilities).
