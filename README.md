@@ -69,3 +69,16 @@ Open `index.html` in a modern web browser. The data file `data/coordinator-intel
 ## Current scope
 
 The tool supports coordinator planning and conversations. It is not a club-management system, a live competition fixture service or a definitive national sporting calendar.
+
+## ACT and NSW opportunity intelligence
+
+The coordinator dashboard includes a curated, source-linked ACT and NSW opportunity snapshot checked on **29 November 2026**:
+
+- ACT Community Sport Facilities Program 2027 (closed 18 November 2026), with project-value bands, eligible organisation types and preparation actions.
+- ACT Club Enhancement Program and Women's Coaching and Officiating Support Program as monitored opportunities where the next round dates are not yet published.
+- NSW Local Sport Grant Program 2026/27 (closed 24 August 2026; $2,000–$20,000) and Organisation Support Program 2026/27 (closed 7 September 2026; $10 million total program).
+- City of Parramatta Sports & Recreation Grant (up to $2,500; next listed assessment 1 February 2027), explicitly flagged as LGA-specific rather than NSW-wide.
+- Dated ACT summer fixtures and selected NSW Athletics championships, displayed in a Leaflet/OpenStreetMap event map with source and directions links.
+- Official live-calendar links for NSW Office of Sport events, NSW Athletics and School Sport ACT.
+
+**Important:** this is a manually curated intelligence snapshot, not a live grant API or automated feed. Statuses, eligibility and event details must be rechecked at the official source before a coordinator recommends or shares an opportunity. Unknown future grant dates are labelled as unannounced; they are not guessed. The event date filter uses the visitor's current date, but the underlying event and grant records still require periodic refresh.
