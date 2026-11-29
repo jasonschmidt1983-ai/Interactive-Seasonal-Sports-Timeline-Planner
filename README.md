@@ -123,3 +123,8 @@ Additional statewide discovery sources now include:
 NSW Government sport guidance notes that local associations set competition dates, times and venues; registration periods and season patterns are indicative only. The platform therefore treats SSO calendars, regional association draws and local club information as the next verification layer rather than inferring fixtures from broad seasonal patterns.
 
 The 13 regional groupings are planning categories, not official NSW administrative regions. The council source is the Office of Local Government directory: https://www.olg.nsw.gov.au/public/local-government-directory. The source snapshot was checked 30 November 2026.
+
+
+### Verified council-level sport and grant pathways
+
+A first batch of six council-level records has been added with direct official sources and a 30 November 2026 review date: City of Parramatta, Northern Beaches, Wollongong City, Newcastle City, Port Stephens and City of Ryde. Records distinguish open annual/quarterly opportunities from rounds that have closed, and retain LGA eligibility notes. The interface displays these separately from the 128-council discovery directory and filters them by planning region. This is an initial verified batch, not a claim that all 128 councils have been individually researched.
