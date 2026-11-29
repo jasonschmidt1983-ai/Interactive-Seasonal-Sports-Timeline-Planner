@@ -10,10 +10,12 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const nswSandbox = { window: {} };
 const coordSandbox = { window: {} };
 const bodySandbox = { window: {} };
+const associationSandbox = { window: {} };
 
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-statewide-intelligence.js'), 'utf8'), nswSandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/coordinator-intelligence.js'), 'utf8'), coordSandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-state-sporting-organisations.js'), 'utf8'), bodySandbox);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-regional-associations.js'), 'utf8'), associationSandbox);
 
 function assignedExpression(source, assignment, opening) {
   const start = source.indexOf(assignment);
@@ -67,6 +69,8 @@ const nsw = nswSandbox.window.GS_NSW_STATEWIDE;
 const coord = coordSandbox.window;
 const stateBodies = bodySandbox.window.GS_NSW_STATE_BODIES || [];
 const stateBodiesSource = bodySandbox.window.GS_NSW_STATE_BODIES_SOURCE;
+const associations = associationSandbox.window.GS_NSW_ASSOCIATIONS || [];
+const associationSources = associationSandbox.window.GS_NSW_ASSOCIATION_SOURCES || [];
 const coreSports = inlineValue('sports', '[');
 const seasonContext = inlineValue('sportSeasonContext', '{');
 const allSports = [...coreSports, ...(coord.GS_ADDITIONAL_SPORTS || [])];
@@ -111,6 +115,7 @@ function addSource({name, url, type='community_directory', jurisdiction='NSW', a
 }
 
 addSource({name:stateBodiesSource?.name,url:stateBodiesSource?.url,type:'state_sporting_organisation',authority:'primary',checked:stateBodiesSource?.checked,notes:'Official NSW recognised state sporting body list.'});
+for (const source of associationSources) addSource({name:source.name,url:source.url,type:'association',authority:'primary',checked:source.checked,notes:'Official state-body association listing; local coverage and affiliation should be reconfirmed.'});
 for (const source of nsw.sources || []) addSource({
   name: source.name, url: source.url,
   type: /government|council|school sport/i.test(source.type || '') ? 'government' : 'community_directory',
@@ -122,6 +127,35 @@ for (const council of nsw.councils || []) addSource({
   url: council.url, type: 'government', authority: 'primary',
   notes: council.recordStatus || null
 });
+const associationSourceBySport = new Map(associationSources.map(source => [source.sport,source]));
+for (const association of associations) {
+  const orgId = stableId('organisation', `NSW:${association.name}`);
+  const source = associationSourceBySport.get(association.sport);
+  const sourceId = sourceIdForUrl(source?.url);
+  const regionId = association.region ? stableId('region', `NSW:${association.region}`) : null;
+  organisations.push({
+    id:orgId, name:association.name, organisation_type:association.organisation_type,
+    jurisdiction_code:'NSW', region_id:regionId, council_id:null,
+    locality:null, postcode:null, website_url:null,
+    public_contact_name:null, public_contact_email:null, public_contact_phone:null,
+    source_id:sourceId, verification_status:'partially_verified',
+    checked_at:source?.checked || nsw.checked || null,
+    notes:'Listed by the state sporting body. Planner region is indicative; association boundaries and club coverage require direct confirmation.'
+  });
+  sportOrganisationRows.push({
+    sport_id:stableId('sport',slug(association.sport)),
+    organisation_id:orgId, relationship_type:'coordinates'
+  });
+  const parentId = stableId('organisation', `NSW:${association.parent}`);
+  organisationRelationshipRows.push({
+    parent_organisation_id:parentId,
+    child_organisation_id:orgId,
+    relationship_type:'listed_under',
+    source_id:sourceId,
+    checked_at:source?.checked || nsw.checked || null,
+    notes:'Parent relationship inferred from the official state-body association directory; confirm formal affiliation and governance structure.'
+  });
+}
 for (const club of nsw.clubDirectory || []) {
   addSource({name:club.contactSource || club.source || club.name,url:club.contactSourceUrl || club.url,type:'club',authority:'secondary',checked:club.lastChecked,notes:club.verification || null});
 }
@@ -171,6 +205,7 @@ const organisations = councils.map(c => ({
 }));
 const programmes = [];
 const sportOrganisationRows = [];
+const organisationRelationshipRows = [];
 const stateBodySourceId = sourceIdForUrl(stateBodiesSource?.url);
 for (const body of stateBodies) {
   const orgId = stableId('organisation', `NSW:${body.name}`);
@@ -302,6 +337,7 @@ const counts = {
   councils:write('councils.json',councils),
   organisations:write('organisations.json',organisations),
   sport_organisations:write('sport-organisations.json',sportOrganisationRows),
+  organisation_relationships:write('organisation-relationships.json',organisationRelationshipRows),
   sport_sources:write('sport-sources.json',[...sourceSportMap.values()]),
   programmes:write('programmes.json',programmes),
   season_patterns:write('season-patterns.json',seasonPatterns),
@@ -313,14 +349,16 @@ const manifest = {
   generated_at:new Date().toISOString(),
   source_commit:process.env.GITHUB_SHA || null,
   source_snapshot_date:nsw.checked || null,
-  source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js'],
+  source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js','data/nsw-regional-associations.js'],
   counts,
   relationship_coverage:{
     council_pathways_linked_to_council:opportunities.filter(item => item.council_id).length,
     council_pathways_unmatched:opportunities.filter(item => !item.council_id).length,
     programmes_with_source:programmes.filter(item => item.source_id).length,
     organisations_with_source:organisations.filter(item => item.source_id).length,
-    state_body_records:stateBodies.length
+    state_body_records:stateBodies.length,
+    regional_association_records:associations.length,
+    parent_links:organisationRelationshipRows.length
   },
   notes:[
     'Generated from version-controlled source datasets; do not edit generated JSON by hand.',
