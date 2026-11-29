@@ -18,6 +18,8 @@ jobs:
         run: node --check data/coordinator-intelligence.js
       - name: Check NSW statewide intelligence data
         run: node --check data/nsw-statewide-intelligence.js
+      - name: Check NSW state sporting organisation data
+        run: node --check data/nsw-state-sporting-organisations.js
       - name: Audit NSW intelligence data relationships and provenance
         run: node scripts/audit-nsw-data.mjs
       - name: Generate normalized backend import files
