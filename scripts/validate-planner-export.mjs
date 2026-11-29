@@ -14,6 +14,7 @@ const files = {
   councils:load('councils.json'),
   organisations:load('organisations.json'),
   sport_organisations:load('sport-organisations.json'),
+  organisation_relationships:load('organisation-relationships.json'),
   sport_sources:load('sport-sources.json'),
   programmes:load('programmes.json'),
   season_patterns:load('season-patterns.json'),
@@ -23,7 +24,7 @@ const files = {
 const ids = rows => new Set(rows.map(row => row.id));
 for (const [name, rows] of Object.entries(files)) {
   assert.ok(Array.isArray(rows), `${name} must be an array`);
-  const keys = rows.map(row => row.id ?? `${row.sport_id}:${row.organisation_id ?? row.source_id}:${row.relationship_type}`);
+  const keys = rows.map(row => row.id ?? `${row.sport_id ?? row.parent_organisation_id}:${row.organisation_id ?? row.child_organisation_id ?? row.source_id}:${row.relationship_type}`);
   assert.equal(new Set(keys).size, rows.length, `${name} contains duplicate keys`);
   assert.equal(manifest.counts[name], rows.length, `${name} manifest count mismatch`);
 }
@@ -46,6 +47,13 @@ for (const link of files.sport_sources) {
   assert.ok(sportIds.has(link.sport_id), 'Sport-source sport missing');
   assert.ok(sourceIds.has(link.source_id), 'Sport-source source missing');
   assert.ok(['official_directory','club_finder','competition_calendar','recognition_directory','guidance'].includes(link.relationship_type), 'Invalid sport-source relationship');
+}
+for (const relationship of files.organisation_relationships) {
+  assert.ok(organisationIds.has(relationship.parent_organisation_id), 'Organisation hierarchy parent missing');
+  assert.ok(organisationIds.has(relationship.child_organisation_id), 'Organisation hierarchy child missing');
+  assert.notEqual(relationship.parent_organisation_id, relationship.child_organisation_id, 'Organisation cannot parent itself');
+  if (relationship.source_id) assert.ok(sourceIds.has(relationship.source_id), 'Organisation hierarchy source missing');
+  assert.ok(['listed_under','governs','coordinates','affiliates','administers','supports'].includes(relationship.relationship_type), 'Invalid organisation hierarchy relationship');
 }
 for (const link of files.sport_organisations) {
   assert.ok(sportIds.has(link.sport_id), 'Sport-organisation sport missing');
