@@ -87,7 +87,7 @@ const regions = (nsw.regions || []).map(region => ({
 
 const sourceMap = new Map();
 function addSource({name, url, type='community_directory', jurisdiction='NSW', authority='secondary', checked=null, notes=null}) {
-  if (!url || !/^https?:\\/\\//i.test(url)) return null;
+  if (!url || !/^https?:\/\//i.test(url)) return null;
   const key = url.trim();
   if (!sourceMap.has(key)) sourceMap.set(key, {
     id: stableId('source', key), source_name: name || key,
