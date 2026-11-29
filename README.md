@@ -88,3 +88,20 @@ Additional ACT/NSW grant records include:
 - **ACT State Organisation Support Program:** Category 3 ACT state organisations; up to $35,000 per year. Confirm the current round status directly with Sport and Recreation.
 - **ACT Industry Partnership Program:** Category 1 and 2 ACT state organisations; published funding bands and a 25% co-investment requirement. Confirm current round status directly with Sport and Recreation.
 - **NSW Office of Sport grant pipeline:** the Office of Sport grants page listed no open grants when checked on 29 November 2026; this is a monitoring prompt, not a claim that no council or other NSW agency funding exists.
+
+
+## NSW statewide expansion (30 November 2026)
+
+The development branch now includes a statewide NSW discovery framework covering 13 planning regions: Greater Sydney, Central Coast, Hunter, North Coast, New England and North West, Central West, Orana and Far West, Riverina, Murray, South West NSW, Illawarra and Shoalhaven, South Coast, and Southern Tablelands and Snowy.
+
+The framework links to:
+- NSW Office of Local Government council lookup and local government directory (the state has 128 councils).
+- NSW Grant Finder and the Office of Sport grants pipeline.
+- The Active Regional Communities Package, with a warning that eligibility is restricted to its published regional LGA list.
+- Regional Sports Infrastructure Fund information.
+- NSW Office of Sport events directory.
+- Recognised NSW State Sporting Organisation directory and sport-specific calendars.
+
+This is a statewide source-discovery layer, not a claim that all 128 councils' individual grant rounds, local fixtures, clubs or contacts have already been individually verified. Council opportunities must be tied to the correct LGA. The next data-enrichment work is to harvest and verify each council's grants/events pages and relevant regional association and club sources. The regional labels are practical planning groupings, not statutory boundaries.
+
+The phase indicator is positioned directly below the season wheel and above the summary metrics.
