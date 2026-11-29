@@ -14,6 +14,7 @@ const files = {
   councils:load('councils.json'),
   organisations:load('organisations.json'),
   sport_organisations:load('sport-organisations.json'),
+  sport_sources:load('sport-sources.json'),
   programmes:load('programmes.json'),
   season_patterns:load('season-patterns.json'),
   opportunities:load('opportunities.json'),
@@ -22,7 +23,7 @@ const files = {
 const ids = rows => new Set(rows.map(row => row.id));
 for (const [name, rows] of Object.entries(files)) {
   assert.ok(Array.isArray(rows), `${name} must be an array`);
-  const keys = rows.map(row => row.id ?? `${row.sport_id}:${row.organisation_id}:${row.relationship_type}`);
+  const keys = rows.map(row => row.id ?? `${row.sport_id}:${row.organisation_id ?? row.source_id}:${row.relationship_type}`);
   assert.equal(new Set(keys).size, rows.length, `${name} contains duplicate keys`);
   assert.equal(manifest.counts[name], rows.length, `${name} manifest count mismatch`);
 }
@@ -40,6 +41,11 @@ for (const org of files.organisations) {
   if (org.region_id) assert.ok(regionIds.has(org.region_id), `Organisation region missing: ${org.name}`);
   if (org.council_id) assert.ok(councilIds.has(org.council_id), `Organisation council missing: ${org.name}`);
   if (org.source_id) assert.ok(sourceIds.has(org.source_id), `Organisation source missing: ${org.name}`);
+}
+for (const link of files.sport_sources) {
+  assert.ok(sportIds.has(link.sport_id), 'Sport-source sport missing');
+  assert.ok(sourceIds.has(link.source_id), 'Sport-source source missing');
+  assert.ok(['official_directory','club_finder','competition_calendar','recognition_directory','guidance'].includes(link.relationship_type), 'Invalid sport-source relationship');
 }
 for (const link of files.sport_organisations) {
   assert.ok(sportIds.has(link.sport_id), 'Sport-organisation sport missing');
