@@ -26,15 +26,25 @@ for (const body of bodies) {
   assert.ok(Array.isArray(body.sports), `State body sport mapping must be an array: ${body.name}`);
 }
 const associationSandbox = { window: {} };
+const clubSeedSandbox = { window: {} };
 vm.runInNewContext(
   fs.readFileSync(new URL('../data/nsw-regional-associations.js', import.meta.url), 'utf8'),
   associationSandbox,
   { filename: 'data/nsw-regional-associations.js' }
 );
+vm.runInNewContext(
+  fs.readFileSync(new URL('../data/nsw-club-directory-seed.js', import.meta.url), 'utf8'),
+  clubSeedSandbox,
+  { filename: 'data/nsw-club-directory-seed.js' }
+);
+const clubSeed = clubSeedSandbox.window.GS_NSW_CLUB_SEED;
 const associations = associationSandbox.window.GS_NSW_ASSOCIATIONS;
 const associationSources = associationSandbox.window.GS_NSW_ASSOCIATION_SOURCES;
 assert.ok(Array.isArray(associations) && associations.length >= 60, 'Regional association seed is incomplete');
 assert.ok(Array.isArray(associationSources) && associationSources.length >= 2, 'Association source records are required');
+assert.ok(Array.isArray(clubSeed) && clubSeed.length >= 30, 'Club directory seed is incomplete');
+assert.ok(clubSeed.every(club => club.source && club.parent && club.region && club.sport === 'Soccer'), 'Club seed records need source, parent, region and sport');
+assert.equal(new Set(clubSeed.map(club => club.name.toLowerCase())).size, clubSeed.length, 'Club seed names must be unique');
 const associationKeys = associations.map(row => `${row.sport}:${row.name.toLowerCase().trim()}`);
 assert.equal(new Set(associationKeys).size, associationKeys.length, 'Association names must be unique within each sport');
 const regionNames = new Set(sandbox.window.GS_NSW_STATEWIDE.regions.map(region => region.name));
@@ -96,5 +106,6 @@ console.log(JSON.stringify({
   sourceLinks: data.sources?.length ?? 0,
   recognisedStateBodies: bodies.length,
   regionalAssociations: associations.length,
+  clubDirectorySeed: clubSeed.length,
   associationSources: associationSources.length
 }, null, 2));
