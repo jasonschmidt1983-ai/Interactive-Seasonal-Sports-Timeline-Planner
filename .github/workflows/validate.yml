@@ -22,6 +22,8 @@ jobs:
         run: node --check data/nsw-state-sporting-organisations.js
       - name: Check NSW regional association data
         run: node --check data/nsw-regional-associations.js
+      - name: Check NSW club directory seed
+        run: node --check data/nsw-club-directory-seed.js
       - name: Audit NSW intelligence data relationships and provenance
         run: node scripts/audit-nsw-data.mjs
       - name: Generate normalized backend import files
