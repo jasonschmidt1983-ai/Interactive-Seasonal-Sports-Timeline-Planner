@@ -1,0 +1,425 @@
+/* Initial club-level seed from Football NSW's public clubs directory.
+   Checked 30 November 2026. One record per distinct club, not per team or grade.
+   Competition labels summarise directory entries. Association affiliation, home
+   ground, council and community registration options require separate checking. */
+window.GS_NSW_CLUB_SEED = [
+  {
+    "name": "APIA Leichhardt FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League / youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Bankstown United FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW junior development and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Blacktown City FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Bonnyrigg White Eagles FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Bulls FC Academy",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Camden Tigers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League and junior development",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Canterbury Bankstown FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Central Coast Mariners FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Central Coast",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Central Coast United FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Central Coast",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Central West FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Central West",
+    "competition": "Football NSW junior development and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Dulwich Hill FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Dunbar Rovers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Gladesville Ravens",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues Women and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Gladesville Ryde Magic",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Granville Rage",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Hawkesbury City FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Hills United FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Illawarra Stingrays",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Illawarra and Shoalhaven",
+    "competition": "National Premier Leagues Women and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Inner West Hawks FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Inter Lions FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Macarthur Rams FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Manly United FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Marconi Stallions FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One and National Premier Leagues",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Mounties Wanderers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Nepean FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One and Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Newcastle Jets",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Hunter",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Northern Tigers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Parramatta FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Rockdale Ilinden FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Rydalmere Lions FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "SD Raiders FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "St George City FA",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Sydney FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Sydney Olympic FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League One and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "UNSW FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Western City Rangers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "Football NSW League Two",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Western Sydney Wanderers FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Greater Sydney",
+    "competition": "National Premier Leagues and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  },
+  {
+    "name": "Wollongong Wolves FC",
+    "sport": "Soccer",
+    "organisation_type": "club",
+    "region": "Illawarra and Shoalhaven",
+    "competition": "National Premier Leagues and youth competitions",
+    "parent": "Football NSW",
+    "source": "https://footballnsw.com.au/clubs-directory/",
+    "verification_status": "directory_listed",
+    "notes": "Listed in Football NSW's current clubs directory. Competition listing does not establish all community participation pathways, home ground or local association affiliation."
+  }
+];
+window.GS_NSW_CLUB_SOURCES = [{name:"Football NSW — Clubs directory",url:"https://footballnsw.com.au/clubs-directory/",sport:"Soccer",checked:"30 November 2026",authority:"primary"}];
