@@ -74,3 +74,10 @@ The export is a preparation step only. It does not connect to or write to Supaba
 ## Current schema file
 
 - `planner-schema.sql` — initial relational model draft. It deliberately does not create public grants or RLS policies; those depend on the confirmed authentication and access model.
+
+
+## NSW club directory seed
+
+- An initial 38 distinct soccer clubs have been seeded from the Football NSW public clubs directory. This is a state-competition directory sample, not a complete grassroots club register.
+- Each club is linked to Football NSW as a directory-listed parent only. Local association affiliation, council area, home ground, community registration pathways and club contacts are intentionally not inferred.
+- The exporter emits the club records as organisations, sport links and sourced hierarchy relationships. Future enrichment should use local association finders and verify community participation details before expanding the directory.
