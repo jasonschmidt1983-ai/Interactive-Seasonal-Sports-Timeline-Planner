@@ -11,11 +11,13 @@ const nswSandbox = { window: {} };
 const coordSandbox = { window: {} };
 const bodySandbox = { window: {} };
 const associationSandbox = { window: {} };
+const clubSeedSandbox = { window: {} };
 
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-statewide-intelligence.js'), 'utf8'), nswSandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/coordinator-intelligence.js'), 'utf8'), coordSandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-state-sporting-organisations.js'), 'utf8'), bodySandbox);
 vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-regional-associations.js'), 'utf8'), associationSandbox);
+vm.runInNewContext(fs.readFileSync(path.join(root, 'data/nsw-club-directory-seed.js'), 'utf8'), clubSeedSandbox);
 
 function assignedExpression(source, assignment, opening) {
   const start = source.indexOf(assignment);
@@ -71,6 +73,8 @@ const stateBodies = bodySandbox.window.GS_NSW_STATE_BODIES || [];
 const stateBodiesSource = bodySandbox.window.GS_NSW_STATE_BODIES_SOURCE;
 const associations = associationSandbox.window.GS_NSW_ASSOCIATIONS || [];
 const associationSources = associationSandbox.window.GS_NSW_ASSOCIATION_SOURCES || [];
+const clubSeed = clubSeedSandbox.window.GS_NSW_CLUB_SEED || [];
+const clubSeedSources = clubSeedSandbox.window.GS_NSW_CLUB_SOURCES || [];
 const coreSports = inlineValue('sports', '[');
 const seasonContext = inlineValue('sportSeasonContext', '{');
 const allSports = [...coreSports, ...(coord.GS_ADDITIONAL_SPORTS || [])];
@@ -127,6 +131,7 @@ for (const council of nsw.councils || []) addSource({
   url: council.url, type: 'government', authority: 'primary',
   notes: council.recordStatus || null
 });
+for (const source of clubSeedSources) addSource({name:source.name,url:source.url,type:'club_directory',authority:'primary',checked:source.checked,notes:'State sporting body club directory; directory listing is not evidence of community registration availability.'});
 for (const club of nsw.clubDirectory || []) {
   addSource({name:club.contactSource || club.source || club.name,url:club.contactSourceUrl || club.url,type:'club',authority:'secondary',checked:club.lastChecked,notes:club.verification || null});
 }
@@ -174,6 +179,28 @@ const organisations = councils.map(c => ({
   source_id:c.source_id, verification_status:'partially_verified',
   checked_at:nsw.checked || null, notes:c.notes
 }));
+const clubDirectorySourceId = sourceIdForUrl(clubSeedSources[0]?.url);
+for (const club of clubSeed) {
+  const orgId = stableId('organisation', `NSW:${club.name}`);
+  const regionId = stableId('region', `NSW:${club.region}`);
+  organisations.push({
+    id:orgId,name:club.name,organisation_type:'club',jurisdiction_code:'NSW',
+    region_id:regionId,council_id:null,locality:null,postcode:null,website_url:null,
+    public_contact_name:null,public_contact_email:null,public_contact_phone:null,
+    source_id:clubDirectorySourceId,verification_status:'directory_listed',
+    checked_at:'2026-11-30',notes:club.notes
+  });
+  sportOrganisationRows.push({
+    sport_id:stableId('sport',slug(club.sport)),organisation_id:orgId,
+    relationship_type:'participates'
+  });
+  organisationRelationshipRows.push({
+    parent_organisation_id:stableId('organisation',`NSW:${club.parent}`),
+    child_organisation_id:orgId,relationship_type:'listed_under',
+    source_id:clubDirectorySourceId,checked_at:'2026-11-30',
+    notes:'Listed in the state body club directory. Formal local association affiliation has not been verified.'
+  });
+}
 const programmes = [];
 const sportOrganisationRows = [];
 const organisationRelationshipRows = [];
@@ -349,7 +376,7 @@ const manifest = {
   generated_at:new Date().toISOString(),
   source_commit:process.env.GITHUB_SHA || null,
   source_snapshot_date:nsw.checked || null,
-  source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js','data/nsw-regional-associations.js'],
+  source_files:['index.html','data/coordinator-intelligence.js','data/nsw-statewide-intelligence.js','data/nsw-state-sporting-organisations.js','data/nsw-regional-associations.js','data/nsw-club-directory-seed.js'],
   counts,
   relationship_coverage:{
     council_pathways_linked_to_council:opportunities.filter(item => item.council_id).length,
@@ -358,6 +385,7 @@ const manifest = {
     organisations_with_source:organisations.filter(item => item.source_id).length,
     state_body_records:stateBodies.length,
     regional_association_records:associations.length,
+    club_directory_seed_records:clubSeed.length,
     parent_links:organisationRelationshipRows.length
   },
   notes:[
