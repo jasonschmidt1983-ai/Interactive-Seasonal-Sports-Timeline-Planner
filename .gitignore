@@ -1,0 +1,3 @@
+# lead-finder output: names, profile links and quotes from real people. Keep it out of git.
+/lead-finder/
+__pycache__/
