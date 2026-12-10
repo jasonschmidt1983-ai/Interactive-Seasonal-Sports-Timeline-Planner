@@ -6,48 +6,48 @@
 <title>Grassroots Sporting Codes — Season Wheel</title>
 <style>
 :root{--ink:#18324b;--blue:#2788df;--pre:#f2a047;--mid:#3188e5;--post:#2ea66a;--finals:#dc2626;--off:#8b57d1;--line:#d9e0e8;--paper:#fff;--canvas:#f3f5f8;--muted:#687586}
-*{box-sizing:border-box}body{margin:0;padding:28px 20px;background:var(--canvas);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.app{max-width:1100px;margin:auto;background:var(--paper);border:1px solid #e4e8ed;border-radius:22px;box-shadow:0 12px 38px #23384d12;overflow:hidden}.topline{padding:16px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;flex-wrap:wrap}.brand{font-weight:700;white-space:nowrap}.legend{display:flex;gap:20px;flex-wrap:wrap;color:#526172;font-size:13px}.legend span{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}.pre{background:var(--pre)}.mid{background:var(--mid)}.post{background:var(--post)}.finals{background:var(--finals)}.off{background:var(--off)}header{padding:23px 28px 5px}h1{font-size:24px;margin:0 0 4px;color:var(--ink)}header p{margin:0;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:14px 28px 18px}.pill{border:1px solid var(--line);background:#fff;color:#495769;border-radius:20px;padding:8px 13px;font-weight:600;cursor:pointer}.pill:hover{border-color:#91b8e5}.pill.active{background:var(--mid);border-color:var(--mid);color:#fff}.wheel-layout{display:grid;grid-template-columns:minmax(380px,1.35fr) minmax(250px,.65fr);gap:24px;padding:0 28px 22px;align-items:center}.wheel-wrap{min-height:400px;display:grid;place-items:center;position:relative}.wheel{width:min(100%,470px);height:auto;overflow:visible}.month-label{font-size:12px;fill:#647184}.track{fill:none;stroke-width:var(--track-width,12px);stroke-linecap:round;opacity:.97;cursor:pointer;transition:opacity .16s,filter .16s}.track:hover,.track:focus{opacity:1;outline:none;filter:drop-shadow(0 0 1px #18324b)}.track.dimmed{opacity:.13}.track.focused{opacity:1;filter:drop-shadow(0 0 1.5px #18324b)}.wheel-tooltip{display:none;position:absolute;z-index:5;width:min(290px,82%);padding:11px 13px;background:#172b40;color:white;border:1px solid #ffffff35;border-radius:10px;box-shadow:0 8px 24px #15283f38;font-size:12px;line-height:1.45;pointer-events:none}.wheel-tooltip strong{display:block;font-size:13px;margin-bottom:3px}.wheel-tooltip .tip-phase{font-weight:700;color:#ffd477;margin-bottom:5px}.wheel-tooltip .tip-period{color:#d7e5f4;margin-bottom:5px}.wheel-tooltip .tip-focus{color:#bbd5f3;font-size:11px;margin-top:6px}.month-line{stroke:#2463d8;stroke-width:2;opacity:.9;pointer-events:none}.month-dot{fill:#2463d8;pointer-events:none}.center-month{font-size:13px;fill:#667386;text-anchor:middle}.center-value{font-size:23px;font-weight:700;fill:#20364d;text-anchor:middle}.sidecard{background:#f7f8fa;border:1px solid #e0e4ea;border-radius:15px;padding:16px;min-height:285px;align-self:stretch}.sidecard h2{font-size:16px;margin:0 0 4px}.hint{font-size:12px;color:var(--muted);margin:0 0 13px}.code-list{display:grid;gap:7px}.code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;border:1px solid #ebedf0;border-radius:8px;padding:8px 9px;font-size:13px;width:100%;font-family:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s}.code-row:hover{background:#f7fbff;border-color:#94bce5}.code-row:focus-visible{outline:3px solid #79aef1;outline-offset:1px}.code-row[aria-pressed=true]{background:#eff6ff;border-color:#2788df;box-shadow:0 0 0 1px #2788df33}.badge{font-size:11px;font-weight:700;color:white;padding:3px 8px;border-radius:6px;white-space:nowrap}.badge.pre{background:var(--pre)}.badge.mid{background:var(--mid)}.badge.post{background:var(--post)}.badge.off{background:var(--off)}.empty{color:var(--muted);font-size:13px}.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:15px 28px;gap:12px;text-align:center}.metric-label{color:var(--muted);font-size:13px}.metric-value{font-size:18px;font-weight:650;margin-top:2px}.metric-value.accent{color:#d39212}.metric-value.green{color:#238754}.controls{padding:20px 28px 25px}.controls h2{font-size:16px;margin:0 0 12px}.slider-row{display:grid;grid-template-columns:1fr 92px;gap:14px;align-items:center;margin-bottom:22px}input[type=range]{width:100%;accent-color:#286de0}.month-box{text-align:right;border:1px solid #e4e7eb;background:#f6f7f9;border-radius:8px;padding:6px 10px;font-weight:700}.phase-tabs{display:grid;grid-template-columns:repeat(6,1fr);background:#eef0f3;border-radius:24px;padding:4px;gap:4px}.phase-tabs button{background:transparent;border:0;border-radius:20px;padding:8px 5px;color:#536174;font-weight:600;cursor:pointer} .phase-tabs button.active{background:#286de0;color:white;box-shadow:0 2px 7px #1e4b8c35}.phase-custom{margin-top:14px;border:1px solid #e2e7ed;border-radius:10px;padding:11px 13px;background:#fbfcfd}.phase-custom summary{font-weight:650;font-size:13px;cursor:pointer}.custom-grid{display:grid;grid-template-columns:minmax(90px,1fr) 1.15fr 90px 70px;gap:8px 12px;align-items:center;margin-top:12px;font-size:12px;color:#536174}.custom-grid .head{font-weight:700;color:#788493}.custom-grid input[type=text]{min-width:0;width:100%;border:1px solid #dce2e9;border-radius:6px;padding:6px 7px;font:inherit;color:#34465a}.custom-grid input[type=color]{width:40px;height:29px;border:1px solid #dce2e9;border-radius:6px;padding:2px;background:white;cursor:pointer}.custom-grid input[type=checkbox]{width:17px;height:17px;accent-color:#286de0}.reset-custom{margin-top:12px;background:#fff;border:1px solid #dce2e9;border-radius:7px;padding:6px 10px;color:#40546a;cursor:pointer;font-size:12px}.reset-custom:hover{background:#f1f4f8}.recommendation{margin-top:17px;border-radius:11px;background:#f0f2f5;padding:13px 15px;display:flex;gap:12px;color:#425164;font-size:13px}.info{color:#286de0;font-size:18px;font-weight:800}.recommendation strong{color:#25384e}.matrix{padding:2px 28px 26px}.matrix summary{font-size:15px;font-weight:700;cursor:pointer;color:#28445f}.matrix table{border-collapse:collapse;width:100%;margin-top:12px;font-size:13px}.matrix th,.matrix td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}.matrix th{background:#f3f6f9;color:#334b64}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:760px){body{padding:10px}.topline{gap:10px;padding:14px}.legend{gap:9px 14px}.wheel-layout{grid-template-columns:1fr;padding:0 16px 18px;gap:12px}.wheel-wrap{min-height:320px}.sidecard{min-height:auto}.metrics{padding:13px 10px}.metric-value{font-size:15px}.metric-label{font-size:11px}header{padding:20px 18px 5px}.filters{padding:12px 18px 16px}.controls{padding:18px}.matrix{padding:0 18px 20px}.matrix table{font-size:12px}.matrix th,.matrix td{padding:7px}}@media(max-width:430px){.wheel-wrap{min-height:280px}.wheel{width:100%}.phase-tabs{grid-template-columns:repeat(3,1fr)}.phase-tabs button{font-size:12px}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}}
+*{box-sizing:border-box}body{margin:0;padding:28px 20px;background:var(--canvas);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}.app{max-width:1100px;margin:auto;background:var(--paper);border:1px solid #e4e8ed;border-radius:22px;box-shadow:0 12px 38px #23384d12;overflow:hidden}.topline{padding:16px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:24px;flex-wrap:wrap}.brand{font-weight:600;white-space:nowrap}.legend{display:flex;gap:20px;flex-wrap:wrap;color:#526172;font-size:14px}.legend span{white-space:nowrap}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}.pre{background:var(--pre)}.mid{background:var(--mid)}.post{background:var(--post)}.finals{background:var(--finals)}.off{background:var(--off)}header{padding:24px 28px 4px}h1{font-size:24px;margin:0 0 4px;color:var(--ink)}header p{margin:0;color:var(--muted)}.filters{display:flex;gap:8px;flex-wrap:wrap;padding:16px 28px 20px}.pill{border:1px solid var(--line);background:#fff;color:#495769;border-radius:20px;padding:8px 12px;font-weight:600;cursor:pointer}.pill:hover{border-color:#91b8e5}.pill.active{background:var(--mid);border-color:var(--mid);color:#fff}.wheel-layout{display:grid;grid-template-columns:minmax(380px,1.35fr) minmax(250px,.65fr);gap:24px;padding:0 28px 24px;align-items:center}.wheel-wrap{min-height:400px;display:grid;place-items:center;position:relative}.wheel{width:min(100%,470px);height:auto;overflow:visible}.month-label{font-size:14px;fill:#647184}.track{fill:none;stroke-width:var(--track-width,12px);stroke-linecap:round;opacity:.85;cursor:pointer;transition:opacity 150ms ease-out}.track:hover,.track:focus{opacity:1;outline:none}.track.dimmed{opacity:.13}.track.focused{opacity:1}.track-focus-ring{fill:none;stroke:#002855;stroke-width:var(--ring-width,14px);stroke-linecap:round;pointer-events:none}.wheel-hub{fill:#fff;stroke:#e7ebf0;pointer-events:none}.wheel-tooltip{display:none;position:absolute;z-index:5;width:min(290px,82%);padding:12px 12px;background:#172b40;color:white;border:1px solid #ffffff35;border-radius:10px;box-shadow:0 8px 24px #15283f14;font-size:14px;line-height:1.45;pointer-events:none}.wheel-tooltip strong{display:block;font-size:14px;margin-bottom:4px}.wheel-tooltip .tip-phase{font-weight:600;color:#ffd477;margin-bottom:4px}.wheel-tooltip .tip-period{color:#d7e5f4;margin-bottom:4px}.wheel-tooltip .tip-focus{color:#bbd5f3;font-size:12px;margin-top:8px}.month-line{stroke:#2463d8;stroke-width:2;opacity:.9;pointer-events:none}.month-dot{fill:#2463d8;pointer-events:none}.center-month{font-size:14px;fill:#667386;text-anchor:middle}.center-value{font-size:24px;font-weight:600;fill:#20364d;text-anchor:middle}.sidecard{background:#f7f8fa;border:1px solid #e0e4ea;border-radius:15px;padding:16px;min-height:285px;align-self:stretch}.sidecard h2{font-size:16px;margin:0 0 4px}.hint{font-size:14px;color:var(--muted);margin:0 0 12px}.code-list{display:grid;gap:8px}.code-row{display:flex;align-items:center;justify-content:space-between;gap:8px;background:white;border:1px solid #ebedf0;border-radius:8px;padding:8px 8px;font-size:14px;width:100%;font-family:inherit;color:inherit;text-align:left;cursor:pointer;transition:none}.code-row:hover{background:#f7fbff;border-color:#94bce5}.code-row:focus-visible{outline:3px solid #79aef1;outline-offset:1px}.code-row[aria-pressed=true]{background:#eff6ff;border-color:#2788df;box-shadow:0 0 0 1px #2788df33}.badge{font-size:12px;font-weight:600;color:white;padding:4px 8px;border-radius:6px;white-space:nowrap}.badge.pre{background:var(--pre)}.badge.mid{background:var(--mid)}.badge.post{background:var(--post)}.badge.off{background:var(--off)}.empty{color:var(--muted);font-size:14px}.metrics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding:16px 28px;gap:12px;text-align:center}.metric-label{color:var(--muted);font-size:14px}.metric-value{font-size:20px;font-weight:600;margin-top:2px}.metric-value.accent{color:#d39212}.metric-value.green{color:#238754}.controls{padding:20px 28px 24px}.controls h2{font-size:16px;margin:0 0 12px}.slider-row{display:grid;grid-template-columns:1fr 92px;gap:16px;align-items:center;margin-bottom:24px}input[type=range]{width:100%;accent-color:#286de0}.month-box{text-align:right;border:1px solid #e4e7eb;background:#f6f7f9;border-radius:8px;padding:8px 12px;font-weight:600}.phase-tabs{display:grid;grid-template-columns:repeat(6,1fr);background:#eef0f3;border-radius:24px;padding:4px;gap:4px}.phase-tabs button{background:transparent;border:0;border-radius:20px;padding:8px 4px;color:#536174;font-weight:600;cursor:pointer} .phase-tabs button.active{background:#286de0;color:white;box-shadow:0 2px 7px #1e4b8c14}.phase-custom{margin-top:16px;border:1px solid #e2e7ed;border-radius:10px;padding:12px 12px;background:#fbfcfd}.phase-custom summary{font-weight:600;font-size:14px;cursor:pointer}.custom-grid{display:grid;grid-template-columns:minmax(90px,1fr) 1.15fr 90px 70px;gap:8px 12px;align-items:center;margin-top:12px;font-size:14px;color:#536174}.custom-grid .head{font-weight:600;color:#788493}.custom-grid input[type=text]{min-width:0;width:100%;border:1px solid #dce2e9;border-radius:6px;padding:8px 8px;font:inherit;color:#34465a}.custom-grid input[type=color]{width:40px;height:29px;border:1px solid #dce2e9;border-radius:6px;padding:2px;background:white;cursor:pointer}.custom-grid input[type=checkbox]{width:17px;height:17px;accent-color:#286de0}.reset-custom{margin-top:12px;background:#fff;border:1px solid #dce2e9;border-radius:7px;padding:8px 12px;color:#40546a;cursor:pointer;font-size:14px}.reset-custom:hover{background:#f1f4f8}.recommendation{margin-top:16px;border-radius:11px;background:#f0f2f5;padding:12px 16px;display:flex;gap:12px;color:#425164;font-size:14px}.info{color:#286de0;font-size:20px;font-weight:600}.recommendation strong{color:#25384e}.matrix{padding:2px 28px 28px}.matrix summary{font-size:16px;font-weight:600;cursor:pointer;color:#28445f}.matrix table{border-collapse:collapse;width:100%;margin-top:12px;font-size:14px}.matrix th,.matrix td{border:1px solid var(--line);padding:12px;text-align:left;vertical-align:top}.matrix th{background:#f3f6f9;color:#334b64}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){body{padding:12px}.topline{gap:12px;padding:16px}.legend{gap:8px 16px}.wheel-layout{grid-template-columns:1fr;padding:0 16px 20px;gap:12px}.wheel-wrap{min-height:320px}.sidecard{min-height:auto}.metrics{padding:12px 12px}.metric-value{font-size:16px}.metric-label{font-size:12px}header{padding:20px 20px 4px}.filters{padding:12px 20px 16px}.controls{padding:20px}.matrix{padding:0 20px 20px}.matrix table{font-size:14px}.matrix th,.matrix td{padding:8px}}@media(max-width:430px){.wheel-wrap{min-height:280px}.wheel{width:100%}.phase-tabs{grid-template-columns:repeat(3,1fr)}.phase-tabs button{font-size:14px}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}}
 
 /* Coordinator strategy dashboard */
-.strategy-dashboard{margin:24px 0 26px;border:1px solid #cdd8e4;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #00285512;color:#263746}
-.strategy-header{background:#002855;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-.strategy-kicker{margin:0 0 2px;color:#b9d3e8;text-transform:uppercase;letter-spacing:.09em;font-weight:700;font-size:11px}
-.strategy-header h3{margin:0;font-size:18px;line-height:1.3;font-weight:650}
+.strategy-dashboard{margin:24px 0 28px;border:1px solid #cdd8e4;border-radius:9px;overflow:hidden;background:#fff;box-shadow:0 5px 18px #00285512;color:#263746}
+.strategy-header{background:#002855;color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.strategy-kicker{margin:0 0 2px;color:#b9d3e8;text-transform:uppercase;letter-spacing:.09em;font-weight:600;font-size:12px}
+.strategy-header h3{margin:0;font-size:20px;line-height:1.3;font-weight:600}
 .strategy-badges{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
-.strategy-badge{display:inline-flex;align-items:center;min-height:32px;padding:6px 10px;border-radius:5px;font-size:12px;line-height:1.25;font-weight:700;border:1px solid transparent}
+.strategy-badge{display:inline-flex;align-items:center;min-height:32px;padding:8px 12px;border-radius:5px;font-size:14px;line-height:1.25;font-weight:600;border:1px solid transparent}
 .strategy-badge.capacity-high{background:#003a70;border-color:#7fa9ae;color:#fff}
 .strategy-badge.capacity-medium{background:#ac8400;border-color:#ffcf70;color:#fff}
 .strategy-badge.capacity-low{background:#b71c1c;border-color:#ff8a80;color:#fff}
 .strategy-badge.blackout-clear{background:#2e7d32;color:#fff}
 .strategy-badge.blackout-active{background:#c62828;border-color:#ffb3ae;color:#fff}
-.turf-banner{display:flex;align-items:flex-start;gap:11px;padding:12px 18px;background:#e8f1f8;border-left:5px solid #003a70;color:#173b5c;font-size:13px;line-height:1.5}
+.turf-banner{display:flex;align-items:flex-start;gap:12px;padding:12px 20px;background:#e8f1f8;border-left:4px solid #7fa9ae;color:#173b5c;font-size:14px;line-height:1.5}
 .turf-banner strong{display:block;margin-bottom:2px;color:#002855}
-.turf-icon{font-size:18px;line-height:1.2}
+.turf-icon{font-size:20px;line-height:1.2}
 .turf-banner.is-critical{background:#fff1ef;border-left-color:#c62828;color:#6e2721}
 .turf-banner.is-critical strong{color:#8f1d18}
 .strategy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#d8e0e8;border-top:1px solid #d8e0e8}
-.strategy-card{padding:20px 22px;background:#fff;transition:background-color .25s ease}
-.strategy-card h4{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #7fa9ae;color:#003a70;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
-.strategy-card h4 .strategy-icon{font-size:17px}
-.strategy-card ul{margin:0;padding-left:20px;color:#344354;font-size:13px;line-height:1.55}
+.strategy-card{padding:20px 24px;background:#fff;transition:none}
+.strategy-card h4{margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid #7fa9ae;color:#003a70;font-size:16px;font-weight:600;display:flex;align-items:center;gap:8px}
+.strategy-card h4 .strategy-icon{font-size:20px}
+.strategy-card ul{margin:0;padding-left:20px;color:#344354;font-size:14px;line-height:1.55}
 .strategy-card li+li{margin-top:8px}
 .strategy-card.risks h4{color:#8a6500;border-bottom-color:#ff9e1b}
 .strategy-card.risks.is-alert{background:#fff8f7}
-.strategy-note{margin:0;padding:10px 16px;background:#f4f6f8;border-top:1px solid #d8e0e8;color:#5b6876;font-size:11px;line-height:1.45}
-@media(max-width:680px){.strategy-grid{grid-template-columns:1fr}.strategy-header{align-items:flex-start}.strategy-badges{justify-content:flex-start}.strategy-header h3{font-size:16px}.strategy-card{padding:17px}}
+.strategy-note{margin:0;padding:12px 16px;background:#f4f6f8;border-top:1px solid #d8e0e8;color:#5b6876;font-size:12px;line-height:1.45}
+@media(max-width:680px){.strategy-grid{grid-template-columns:1fr}.strategy-header{align-items:flex-start}.strategy-badges{justify-content:flex-start}.strategy-header h3{font-size:16px}.strategy-card{padding:16px}}
 
 
-.workload-banner{padding:13px 18px 14px;background:#fff7e8;border-left:5px solid #ac8400;color:#5a4818;font-size:13px;line-height:1.5}
+.workload-banner{padding:12px 20px 16px;background:#fff7e8;border-left:4px solid #ac8400;color:#5a4818;font-size:14px;line-height:1.5}
 .workload-heading{display:flex;align-items:center;gap:8px;color:#6c4e00}
-.workload-heading span{font-size:17px}
-.workload-caption{margin:3px 0 8px;color:#75664a;font-size:11px}
-.workload-banner ul{margin:0;padding-left:21px}
-.workload-banner li+li{margin-top:5px}
-.strategy-card h4.strategy-subhead{margin-top:23px;padding-top:2px}
+.workload-heading span{font-size:20px}
+.workload-caption{margin:4px 0 8px;color:#75664a;font-size:12px}
+.workload-banner ul{margin:0;padding-left:20px}
+.workload-banner li+li{margin-top:4px}
+.strategy-card h4.strategy-subhead{margin-top:24px;padding-top:2px}
 
 
-.strategy-filter-note{margin:4px 0 0;color:#c7dcee;font-size:11px;line-height:1.4}
+.strategy-filter-note{margin:4px 0 0;color:#c7dcee;font-size:12px;line-height:1.4}
 .strategy-empty{color:#687586;font-style:italic}
 
 
@@ -56,29 +56,29 @@
 .masthead .topline{border-bottom:1px solid #ffffff2e;color:#fff}
 .masthead .brand{color:#ffcf70}
 .masthead .legend{color:#e5f1fb}
-.masthead header{margin:18px 28px 22px;padding:0 0 0 15px;border-left:4px solid #7fa9ae}
+.masthead header{margin:20px 28px 24px;padding:0 0 0 16px;border-left:4px solid #7fa9ae}
 .masthead h1{color:#fff}
 .masthead header p{color:#c7dced}
-.phase-filter-block{margin:0 0 23px;padding:16px 18px 14px;background:#f5f8fb;border:1px solid #d8e0e8;border-left:4px solid #7fa9ae;border-radius:10px}
+.phase-filter-block{margin:0 0 24px;padding:16px 20px 16px;background:#f5f8fb;border:1px solid #d8e0e8;border-left:4px solid #7fa9ae;border-radius:10px}
 .phase-filter-block h2{margin:0 0 12px;color:#002855}
-.phase-filter-block .recommendation{margin-top:14px;background:#e8f1f8;border-left:4px solid #7fa9ae}
-@media(max-width:760px){.masthead header{margin:14px 18px 18px}.masthead .topline{padding:14px}.phase-filter-block{padding:14px 12px}}
+.phase-filter-block .recommendation{margin-top:16px;background:#e8f1f8;border-left:4px solid #7fa9ae}
+@media(max-width:760px){.masthead header{margin:16px 20px 20px}.masthead .topline{padding:16px}.phase-filter-block{padding:16px 12px}}
 
 
 /* Top phase legend summaries: hover on desktop, keyboard focus on all devices */
 .legend span[data-tooltip]{position:relative;display:inline-flex;align-items:center;cursor:help}
-.legend span[data-tooltip]::after{content:attr(data-tooltip);position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);z-index:30;width:min(260px,calc(100vw - 32px));padding:10px 12px;border:1px solid #7fa9ae;border-radius:8px;background:#fff;color:#24384d;box-shadow:0 8px 22px #001e4050;font-size:12px;font-weight:400;line-height:1.45;white-space:normal;text-align:left;opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease;pointer-events:none}
+.legend span[data-tooltip]::after{content:attr(data-tooltip);position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);z-index:30;width:min(260px,calc(100vw - 32px));padding:12px 12px;border:1px solid #7fa9ae;border-radius:8px;background:#fff;color:#24384d;box-shadow:0 8px 22px #001e4014;font-size:14px;font-weight:400;line-height:1.45;white-space:normal;text-align:left;opacity:0;visibility:hidden;transition:opacity 150ms ease-out,visibility 150ms ease-out;pointer-events:none}
 .legend span[data-tooltip]:hover::after,.legend span[data-tooltip]:focus-visible::after{opacity:1;visibility:visible}
 .legend span[data-tooltip]:focus-visible{outline:2px solid #ffcf70;outline-offset:4px;border-radius:4px}
 
 @media(min-width:1100px){.legend span[data-tooltip]::after{position:fixed;left:calc(50% + 220px);top:40px;transform:none}}
 
-.funding-banner{padding:14px 18px 16px;background:#edf4f8;border-left:5px solid #003a70;color:#263746}
+.funding-banner{padding:16px 20px 16px;background:#e8f1f8;border-left:4px solid #7fa9ae;color:#263746}
 .funding-heading{display:flex;align-items:center;gap:8px;color:#002855;font-size:14px}
-.funding-heading span{font-size:17px}
-.funding-caption{margin:4px 0 9px;color:#5b6876;font-size:11px;line-height:1.45}
-.funding-banner ul{margin:0;padding-left:21px;font-size:13px;line-height:1.5}
-.funding-banner li+li{margin-top:5px}
+.funding-heading span{font-size:20px}
+.funding-caption{margin:4px 0 8px;color:#5b6876;font-size:12px;line-height:1.45}
+.funding-banner ul{margin:0;padding-left:20px;font-size:14px;line-height:1.5}
+.funding-banner li+li{margin-top:4px}
 
 
 .month-arm-hit{fill:transparent;stroke:transparent;cursor:grab;touch-action:none;pointer-events:all}
@@ -89,122 +89,122 @@
 
 .campaign-calendar-panel{margin:0 0 16px;border:1px solid #cdd8e4;border-radius:8px;overflow:hidden;background:#fff;color:#263746}
 .campaign-calendar-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#e8f1f8;border-bottom:1px solid #d8e0e8}
-.campaign-calendar-kicker{margin:0 0 2px;color:#526b82;text-transform:uppercase;letter-spacing:.08em;font-size:10px;font-weight:700}
-.campaign-calendar-header h4{margin:0;color:#002855;font-size:17px}
-.campaign-calendar-lens{flex:0 0 auto;padding:5px 9px;border-radius:5px;background:#003a70;color:#fff;font-size:11px;font-weight:700}
-.campaign-calendar-note{margin:0;padding:9px 15px;background:#fff8e8;border-bottom:1px solid #eadcb9;border-left:4px solid #ac8400;color:#5e512f;font-size:11px;line-height:1.45}
-.campaign-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
-.campaign-event{min-width:0;padding:11px 12px;background:#fff;border:1px solid #d8e0e8;border-left:3px solid #7fa9ae;border-radius:7px}
+.campaign-calendar-kicker{margin:0 0 2px;color:#526b82;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:600}
+.campaign-calendar-header h4{margin:0;color:#002855;font-size:20px}
+.campaign-calendar-lens{flex:0 0 auto;padding:4px 8px;border-radius:5px;background:#003a70;color:#fff;font-size:12px;font-weight:600}
+.campaign-calendar-note{margin:0;padding:8px 16px;background:#fff8e8;border-bottom:1px solid #eadcb9;border-left:4px solid #ac8400;color:#5e512f;font-size:12px;line-height:1.45}
+.campaign-events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.campaign-event{min-width:0;padding:12px 12px;background:#fff;border:1px solid #d8e0e8;border-left:3px solid #7fa9ae;border-radius:7px}
 .campaign-event-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-.campaign-date{color:#003a70;font-size:11px;font-weight:750}
-.campaign-status{max-width:65%;padding:3px 7px;border-radius:10px;text-align:right;font-size:10px;line-height:1.25;font-weight:700}
+.campaign-date{color:#003a70;font-size:12px;font-weight:600}
+.campaign-status{max-width:65%;padding:4px 8px;border-radius:10px;text-align:right;font-size:12px;line-height:1.25;font-weight:600}
 .campaign-status.confirmed{background:#e5f3e9;color:#27613a}
 .campaign-status.provisional{background:#fff0cf;color:#775700}
 .campaign-status.seasonal{background:#e8eff5;color:#3b5369}
-.campaign-event h5{margin:6px 0 4px;color:#002855;font-size:14px;line-height:1.35}
-.campaign-activation{display:inline-block;margin:0 0 6px;padding:3px 7px;border-radius:4px;background:#edf4f8;color:#31516b;font-size:10px;font-weight:700}
-.campaign-detail,.campaign-action{margin:4px 0 0;color:#3e4c5b;font-size:12px;line-height:1.45}
+.campaign-event h5{margin:8px 0 4px;color:#002855;font-size:14px;line-height:1.35}
+.campaign-activation{display:inline-block;margin:0 0 8px;padding:4px 8px;border-radius:4px;background:#edf4f8;color:#31516b;font-size:12px;font-weight:600}
+.campaign-detail,.campaign-action{margin:4px 0 0;color:#3e4c5b;font-size:14px;line-height:1.45}
 .campaign-connection{color:#5b6876}
-.campaign-action{padding-top:5px;border-top:1px solid #edf0f3}
-.campaign-footer{display:flex;flex-direction:column;gap:2px;margin:7px 0 0;color:#6a7785;font-size:10px;line-height:1.4}
-.campaign-empty{grid-column:1/-1;margin:4px;color:#687586;font-size:13px;font-style:italic}
-@media(max-width:680px){.campaign-events{grid-template-columns:1fr;padding:9px}.campaign-calendar-header{align-items:flex-start}.campaign-calendar-lens{max-width:45%;text-align:center}.campaign-status{max-width:58%}}
+.campaign-action{padding-top:4px;border-top:1px solid #edf0f3}
+.campaign-footer{display:flex;flex-direction:column;gap:2px;margin:8px 0 0;color:#6a7785;font-size:12px;line-height:1.4}
+.campaign-empty{grid-column:1/-1;margin:4px;color:#687586;font-size:14px;font-style:italic}
+@media(max-width:680px){.campaign-events{grid-template-columns:1fr;padding:8px}.campaign-calendar-header{align-items:flex-start}.campaign-calendar-lens{max-width:45%;text-align:center}.campaign-status{max-width:58%}}
 
 
-.campaign-links{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 7px}
-.campaign-link{display:inline-flex;align-items:center;max-width:100%;padding:4px 7px;border:1px solid #c7dced;border-radius:5px;background:#f4f8fb;color:#004778;font-size:10px;font-weight:700;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
+.campaign-links{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 8px}
+.campaign-link{display:inline-flex;align-items:center;max-width:100%;padding:4px 8px;border:1px solid #c7dced;border-radius:5px;background:#f4f8fb;color:#004778;font-size:12px;font-weight:600;line-height:1.35;text-decoration:none;overflow-wrap:anywhere}
 .campaign-link:hover,.campaign-link:focus-visible{background:#003a70;color:#fff;border-color:#003a70;outline:2px solid #ffcf70;outline-offset:2px}
 
 
-.campaign-card-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px 12px 0}
-.campaign-filter{display:grid;gap:4px;color:#435466;font-size:11px;font-weight:700}
-.campaign-filter select{width:100%;min-width:0;min-height:34px;padding:6px 26px 6px 8px;border:1px solid #c9d5df;border-radius:5px;background:#fff;color:#24384d;font:inherit;font-size:12px}
+.campaign-card-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 12px 0}
+.campaign-filter{display:grid;gap:4px;color:#435466;font-size:12px;font-weight:600}
+.campaign-filter select{width:100%;min-width:0;min-height:34px;padding:8px 28px 8px 8px;border:1px solid #c9d5df;border-radius:5px;background:#fff;color:#24384d;font:inherit;font-size:14px}
 .campaign-filter select:focus-visible{outline:2px solid #003a70;outline-offset:2px}
-.campaign-filter-summary{margin:7px 12px 0;color:#667586;font-size:11px}
+.campaign-filter-summary{margin:8px 12px 0;color:#667586;font-size:12px}
 .external-link-icon{flex:0 0 13px;width:13px;height:13px;fill:currentColor}
-.campaign-link{gap:5px}
-.campaign-type-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.campaign-link{gap:4px}
+.campaign-type-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
 .campaign-type-row .campaign-activation{margin:0}
-.campaign-type-badge{display:inline-block;padding:3px 7px;border-radius:4px;background:#e8eff5;color:#38546b;font-size:10px;font-weight:700;line-height:1.35}
-@media(max-width:680px){.campaign-card-tools{grid-template-columns:1fr;gap:8px;padding:10px 9px 0}.campaign-filter-summary{margin:7px 9px 0}}
+.campaign-type-badge{display:inline-block;padding:4px 8px;border-radius:4px;background:#e8eff5;color:#38546b;font-size:12px;font-weight:600;line-height:1.35}
+@media(max-width:680px){.campaign-card-tools{grid-template-columns:1fr;gap:8px;padding:12px 8px 0}.campaign-filter-summary{margin:8px 8px 0}}
 
 
 /* Good Sports intelligence additions */
-.intelligence-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 28px 18px;padding:14px 16px;background:#f5f8fb;border:1px solid #d8e0e8;border-radius:10px}
-.intelligence-tools label{display:grid;gap:5px;color:#28445f;font-size:12px;font-weight:700}
-.intelligence-tools select{width:100%;min-height:38px;padding:7px 9px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d;font:inherit}
-.region-guidance{grid-column:1/-1;margin:0;padding:9px 11px;background:#e8f1f8;border-left:4px solid #7fa9ae;color:#29445c;font-size:12px;line-height:1.5}
-.engagement-layer{margin:0 28px 22px;border:1px solid #cdd8e4;border-radius:10px;overflow:hidden;background:#fff}
-.engagement-layer header{padding:13px 16px;background:#003a70;color:#fff}
+.intelligence-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 28px 20px;padding:16px 16px;background:#f5f8fb;border:1px solid #d8e0e8;border-radius:10px}
+.intelligence-tools label{display:grid;gap:4px;color:#28445f;font-size:14px;font-weight:600}
+.intelligence-tools select{width:100%;min-height:38px;padding:8px 8px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d;font:inherit}
+.region-guidance{grid-column:1/-1;margin:0;padding:8px 12px;background:#e8f1f8;border-left:4px solid #7fa9ae;color:#29445c;font-size:14px;line-height:1.5}
+.engagement-layer{margin:0 28px 24px;border:1px solid #cdd8e4;border-radius:10px;overflow:hidden;background:#fff}
+.engagement-layer header{padding:12px 16px;background:#003a70;color:#fff}
 .engagement-layer header h3{margin:0;font-size:16px}
-.engagement-layer header p{margin:3px 0 0;color:#d7e8f5;font-size:11px}
+.engagement-layer header p{margin:4px 0 0;color:#d7e8f5;font-size:12px}
 .engagement-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#d8e0e8}
-.engagement-cell{padding:13px 15px;background:#fff}
-.engagement-cell h4{margin:0 0 5px;color:#003a70;font-size:12px}
-.engagement-cell p{margin:0;color:#344354;font-size:12px;line-height:1.5}
-.engagement-caveat{margin:0;padding:9px 14px;background:#fff8e8;color:#65552d;font-size:11px;line-height:1.45}
-.compare-panel{margin:0 28px 22px;border:1px solid #d8e0e8;border-radius:9px;padding:13px 15px}
-.compare-panel h3{margin:0 0 7px;color:#002855;font-size:15px}
-.compare-panel p{margin:0 0 10px;color:#687586;font-size:11px}
-.compare-select{width:100%;min-height:90px;padding:7px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d}
-.compare-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+.engagement-cell{padding:12px 16px;background:#fff}
+.engagement-cell h4{margin:0 0 4px;color:#003a70;font-size:14px}
+.engagement-cell p{margin:0;color:#344354;font-size:14px;line-height:1.5}
+.engagement-caveat{margin:0;padding:8px 16px;background:#fff8e8;color:#65552d;font-size:12px;line-height:1.45}
+.compare-panel{margin:0 28px 24px;border:1px solid #d8e0e8;border-radius:9px;padding:12px 16px}
+.compare-panel h3{margin:0 0 8px;color:#002855;font-size:16px}
+.compare-panel p{margin:0 0 12px;color:#687586;font-size:12px}
+.compare-select{width:100%;min-height:90px;padding:8px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d}
+.compare-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
 .compare-table th,.compare-table td{padding:8px;border:1px solid #d8e0e8;text-align:left}
 .compare-table th{background:#f3f6f9;color:#334b64}
-.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 28px 18px}
-.report-actions button{padding:8px 12px;border:1px solid #003a70;border-radius:6px;background:#fff;color:#003a70;font-weight:700;cursor:pointer}
+.report-actions{display:flex;gap:8px;flex-wrap:wrap;margin:0 28px 20px}
+.report-actions button{padding:8px 12px;border:1px solid #003a70;border-radius:6px;background:#fff;color:#003a70;font-weight:600;cursor:pointer}
 .report-actions button:hover,.report-actions button:focus-visible{background:#003a70;color:#fff;outline:2px solid #ffcf70;outline-offset:2px}
-.data-quality-note{margin:0 28px 18px;padding:10px 13px;border-left:4px solid #ac8400;background:#fff8e8;color:#5e512f;font-size:11px;line-height:1.5}
-@media(max-width:680px){.intelligence-tools{grid-template-columns:1fr;margin:0 16px 16px}.engagement-layer{margin:0 16px 18px}.engagement-grid{grid-template-columns:1fr}.compare-panel{margin:0 16px 18px}.report-actions{margin:0 16px 16px}.data-quality-note{margin:0 16px 16px}}
+.data-quality-note{margin:0 28px 20px;padding:12px 12px;border-left:4px solid #ac8400;background:#fff8e8;color:#5e512f;font-size:12px;line-height:1.5}
+@media(max-width:680px){.intelligence-tools{grid-template-columns:1fr;margin:0 16px 16px}.engagement-layer{margin:0 16px 20px}.engagement-grid{grid-template-columns:1fr}.compare-panel{margin:0 16px 20px}.report-actions{margin:0 16px 16px}.data-quality-note{margin:0 16px 16px}}
 
 
 /* Values-aligned partnership conversation framework */
-.partnership-framework .partnership-message{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0;padding:12px;background:#f2f6f9;border-left:4px solid #7fa9ae}
-.partnership-framework .partnership-message p{margin:0;font-size:12px;line-height:1.5}
-.partnership-framework h4{margin:14px 0 7px;color:#003a70;font-size:13px}
-.partnership-framework details{margin-top:10px;padding:10px 12px;border:1px solid #d8e0e8;border-radius:7px}
-.partnership-framework summary{font-weight:700;color:#28445f;cursor:pointer}
-.partnership-framework ol,.partnership-framework ul{padding-left:22px;font-size:12px;line-height:1.55}
-.partnership-framework li+li{margin-top:6px}
+.partnership-framework .partnership-message{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0;padding:12px;background:#f2f6f9;border-left:4px solid #7fa9ae}
+.partnership-framework .partnership-message p{margin:0;font-size:14px;line-height:1.5}
+.partnership-framework h4{margin:16px 0 8px;color:#003a70;font-size:14px}
+.partnership-framework details{margin-top:12px;padding:12px 12px;border:1px solid #d8e0e8;border-radius:7px}
+.partnership-framework summary{font-weight:600;color:#28445f;cursor:pointer}
+.partnership-framework ol,.partnership-framework ul{padding-left:24px;font-size:14px;line-height:1.55}
+.partnership-framework li+li{margin-top:8px}
 .partnership-topic-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.partnership-topic{padding:9px;border:1px solid #d8e0e8;border-radius:6px;background:#fbfcfd;font-size:12px}
+.partnership-topic{padding:8px;border:1px solid #d8e0e8;border-radius:6px;background:#fbfcfd;font-size:14px}
 .partnership-topic strong{display:block;margin-bottom:4px;color:#003a70}
 @media(max-width:680px){.partnership-framework .partnership-message,.partnership-topic-list{grid-template-columns:1fr}}
 
 /* Healthy Persuasions message builder */
-.persuasion-topic-label{display:block;margin:12px 0 5px;color:#28445f;font-size:12px;font-weight:700}
-.persuasion-topic-select{width:100%;max-width:420px;min-height:38px;padding:7px 9px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d;font:inherit}
-.persuasion-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0}
-.persuasion-story article{padding:11px;background:#f2f6f9;border-left:3px solid #7fa9ae;border-radius:5px}
-.persuasion-story h4{margin:0 0 5px;color:#003a70;font-size:12px}
-.persuasion-story p{margin:0;font-size:12px;line-height:1.5}
-.persuasion-phase-lens{padding:9px 11px;background:#fff8e8;border-left:4px solid #ac8400;font-size:12px;line-height:1.5}
-.persuasion-panel details{margin-top:9px;padding:9px 11px;border:1px solid #d8e0e8;border-radius:7px}
-.persuasion-panel summary{font-weight:700;color:#28445f;cursor:pointer}
-.persuasion-panel blockquote{margin:10px 0 2px;padding:12px 14px;background:#f5f8fb;border-left:4px solid #003a70;color:#263746;font-size:13px;line-height:1.6}
-.persuasion-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
-.persuasion-principles article{padding:9px;border:1px solid #e0e6eb;border-radius:6px;font-size:12px;line-height:1.45}
+.persuasion-topic-label{display:block;margin:12px 0 4px;color:#28445f;font-size:14px;font-weight:600}
+.persuasion-topic-select{width:100%;max-width:420px;min-height:38px;padding:8px 8px;border:1px solid #c9d5df;border-radius:6px;background:#fff;color:#24384d;font:inherit}
+.persuasion-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.persuasion-story article{padding:12px;background:#f2f6f9;border-left:3px solid #7fa9ae;border-radius:5px}
+.persuasion-story h4{margin:0 0 4px;color:#003a70;font-size:14px}
+.persuasion-story p{margin:0;font-size:14px;line-height:1.5}
+.persuasion-phase-lens{padding:8px 12px;background:#fff8e8;border-left:4px solid #ac8400;font-size:14px;line-height:1.5}
+.persuasion-panel details{margin-top:8px;padding:8px 12px;border:1px solid #d8e0e8;border-radius:7px}
+.persuasion-panel summary{font-weight:600;color:#28445f;cursor:pointer}
+.persuasion-panel blockquote{margin:12px 0 2px;padding:12px 16px;background:#f5f8fb;border-left:4px solid #003a70;color:#263746;font-size:14px;line-height:1.6}
+.persuasion-principles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
+.persuasion-principles article{padding:8px;border:1px solid #e0e6eb;border-radius:6px;font-size:14px;line-height:1.45}
 .persuasion-principles strong{display:block;margin-bottom:4px;color:#003a70}
 @media(max-width:680px){.persuasion-story,.persuasion-principles{grid-template-columns:1fr}}
 
 /* Contextual coordinator engagement plan */
-.engagement-action-plan{margin:12px 0 4px;padding:13px;border:1px solid #cbd8e3;border-radius:8px;background:#f8fafc}
-.engagement-action-plan h4{margin:0 0 10px;color:#003a70;font-size:14px}
-.engagement-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.engagement-action-grid article{padding:9px 10px;border:1px solid #e0e7ed;border-radius:6px;background:#fff}
-.engagement-action-grid strong{display:block;margin-bottom:4px;color:#31516b;font-size:11px}
-.engagement-action-grid p{margin:0;font-size:12px;line-height:1.5}
-.engagement-action-plan>p{font-size:12px;line-height:1.5}
+.engagement-action-plan{margin:12px 0 4px;padding:12px;border:1px solid #cbd8e3;border-radius:8px;background:#f8fafc}
+.engagement-action-plan h4{margin:0 0 12px;color:#003a70;font-size:14px}
+.engagement-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.engagement-action-grid article{padding:8px 12px;border:1px solid #e0e7ed;border-radius:6px;background:#fff}
+.engagement-action-grid strong{display:block;margin-bottom:4px;color:#31516b;font-size:12px}
+.engagement-action-grid p{margin:0;font-size:14px;line-height:1.5}
+.engagement-action-plan>p{font-size:14px;line-height:1.5}
 @media(max-width:680px){.engagement-action-grid{grid-template-columns:1fr}}
 
 /* Regional opportunity intelligence */
-.opportunity-panel{padding:22px 28px;border-top:1px solid var(--line);background:#fbfcfe}.opportunity-panel h3{margin:0 0 5px;font-size:19px}.opportunity-intro{color:var(--muted);font-size:13px;margin:0 0 14px}.opportunity-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.opportunity-toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}.opportunity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.opportunity-stat{background:white;border:1px solid var(--line);border-radius:10px;padding:10px}.opportunity-stat strong{display:block;font-size:19px}.opportunity-stat span{font-size:12px;color:var(--muted)}.directory-tools{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:6px 0 12px}.directory-tools .data-caveat{margin:0}
-.opportunity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opportunity-card{background:white;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.opportunity-card h4{margin:6px 0;font-size:15px}.opportunity-card p{font-size:13px;margin:6px 0;color:#435469}.opportunity-card .meta{font-size:12px;color:var(--muted)}.status-chip{display:inline-block;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:700;background:#edf1f5;color:#40546a}.status-chip.open{background:#e4f5eb;color:#17643b}.status-chip.closed{background:#fcebea;color:#983b35}.status-chip.watch{background:#fff3d8;color:#805b12}.opportunity-card a,.source-link{color:#1769aa;font-weight:650}.event-map{height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e8edf2;margin:12px 0}.event-list{display:grid;gap:9px}.event-item{display:grid;grid-template-columns:100px 1fr;gap:12px;background:white;border:1px solid var(--line);border-radius:10px;padding:11px}.event-date{font-size:12px;font-weight:700;color:#245f99}.event-item h4{margin:0 0 4px;font-size:14px}.event-item p{margin:3px 0;font-size:12px;color:#586779}.source-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.source-link{font-size:12px;background:white;border:1px solid var(--line);padding:7px 10px;border-radius:8px;text-decoration:none}.data-caveat{font-size:11px;color:var(--muted);margin-top:12px}.opportunity-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.opportunity-tabs button{border:1px solid var(--line);background:white;border-radius:20px;padding:7px 12px;cursor:pointer}.opportunity-tabs button.active{background:var(--mid);color:white;border-color:var(--mid)}@media(max-width:720px){.opportunity-grid{grid-template-columns:1fr}.opportunity-stats{grid-template-columns:repeat(3,1fr)}.event-item{grid-template-columns:82px 1fr}.opportunity-panel{padding:18px 16px}.event-map{height:260px}}
+.opportunity-panel{padding:24px 28px;border-top:1px solid var(--line);background:#fbfcfe}.opportunity-panel h3{margin:0 0 4px;font-size:20px}.opportunity-intro{color:var(--muted);font-size:14px;margin:0 0 16px}.opportunity-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}.opportunity-toolbar select{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}.opportunity-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.opportunity-stat{background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.opportunity-stat strong{display:block;font-size:20px}.opportunity-stat span{font-size:14px;color:var(--muted)}.directory-tools{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;margin:8px 0 12px}.directory-tools .data-caveat{margin:0}
+.opportunity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.opportunity-card{background:white;border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.opportunity-card h4{margin:8px 0;font-size:16px}.opportunity-card p{font-size:14px;margin:8px 0;color:#435469}.opportunity-card .meta{font-size:14px;color:var(--muted)}.status-chip{display:inline-block;font-size:12px;font-weight:500;color:var(--muted)}.status-chip.open,.status-chip.closed,.status-chip.watch{border-radius:20px;padding:4px 8px;font-weight:600}.status-chip.open{background:#e4f5eb;color:#17643b}.status-chip.closed{background:#fcebea;color:#983b35}.status-chip.watch{background:#fff3d8;color:#805b12}.opportunity-card a,.source-link{color:#1769aa;font-weight:600}.event-map{height:320px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#e8edf2;margin:12px 0}.event-list{display:grid;gap:8px}.event-item{display:grid;grid-template-columns:100px 1fr;gap:12px;background:white;border:1px solid var(--line);border-radius:10px;padding:12px}.event-date{font-size:14px;font-weight:600;color:#245f99}.event-item h4{margin:0 0 4px;font-size:14px}.event-item p{margin:4px 0;font-size:14px;color:#586779}.source-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.source-link{font-size:14px;background:white;border:1px solid var(--line);padding:8px 12px;border-radius:8px;text-decoration:none}.data-caveat{font-size:12px;color:var(--muted);margin-top:12px;max-width:75ch}.opportunity-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.opportunity-tabs button{border:1px solid var(--line);background:white;border-radius:20px;padding:8px 12px;cursor:pointer}.opportunity-tabs button.active{background:var(--mid);color:white;border-color:var(--mid)}@media(max-width:720px){.opportunity-grid{grid-template-columns:1fr}.opportunity-stats{grid-template-columns:repeat(3,1fr)}.event-item{grid-template-columns:82px 1fr}.opportunity-panel{padding:20px 16px}.event-map{height:260px}}
 
-.phase-indicator{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 28px 18px;padding:12px 15px;border:1px solid #d8e0e8;border-left:4px solid #7fa9ae;border-radius:8px;background:#f5f8fb;color:#28445f}
-.phase-indicator-title{font-size:12px;font-weight:750;color:#002855;white-space:nowrap}
-.phase-indicator .legend{display:flex;gap:16px;flex-wrap:wrap;color:#526172;font-size:12px}
+.phase-indicator{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:0 28px 20px;padding:12px 16px;border:1px solid #d8e0e8;border-left:4px solid #7fa9ae;border-radius:8px;background:#f5f8fb;color:#28445f}
+.phase-indicator-title{font-size:14px;font-weight:600;color:#002855;white-space:nowrap}
+.phase-indicator .legend{display:flex;gap:16px;flex-wrap:wrap;color:#526172;font-size:14px}
 .phase-indicator .legend span{white-space:nowrap}
-@media(max-width:760px){.phase-indicator{margin:0 16px 16px;padding:11px 12px;gap:8px}.phase-indicator .legend{gap:8px 13px}}
+@media(max-width:760px){.phase-indicator{margin:0 16px 16px;padding:12px 12px;gap:8px}.phase-indicator .legend{gap:8px 12px}}
 
 /* Season wheel remains the primary planning surface as the intelligence library grows */
 .app{max-width:1440px}
@@ -229,7 +229,7 @@
   align-self:start;
   scrollbar-gutter:stable;
 }
-.sidecard .code-list{padding-right:3px}
+.sidecard .code-list{padding-right:4px}
 @media(max-width:900px){
   .app{max-width:100%}
   .wheel-layout{grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);gap:16px;padding-left:20px;padding-right:20px}
@@ -238,24 +238,105 @@
   .sidecard{max-height:540px}
 }
 @media(max-width:680px){
-  .wheel-layout{grid-template-columns:1fr;padding:0 16px 18px;gap:12px}
+  .wheel-layout{grid-template-columns:1fr;padding:0 16px 20px;gap:12px}
   .wheel-wrap{min-height:0;padding:0}
   .wheel{width:min(100%,560px)}
   .sidecard{position:static;max-height:340px;min-height:0}
 }
 
+/* ---- UX audit additions ---- */
+.skip-link{position:absolute;left:16px;top:-48px;z-index:100;padding:12px 16px;background:#002855;color:#fff;border-radius:8px;font-weight:600}
+.skip-link:focus{top:8px;outline:2px solid #ffcf70;outline-offset:2px}
+:focus-visible{outline:2px solid #286de0;outline-offset:2px}
+.view-tabs{display:flex;gap:4px;padding:8px 28px 0;background:#002855;overflow-x:auto}
+.view-tabs [role=tab]{min-height:44px;padding:8px 16px;border:0;border-radius:8px 8px 0 0;background:transparent;color:#c7dced;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.view-tabs [role=tab]:hover{color:#fff;background:#ffffff14}
+.view-tabs [role=tab][aria-selected=true]{background:var(--paper);color:#002855}
+.view-tabs [role=tab]:focus-visible{outline:2px solid #ffcf70;outline-offset:-2px}
+.masthead{border-bottom:0}
+.masthead{padding:24px 28px 16px;background:#002855}.masthead header{margin:0}
+.view{padding-top:8px}.view:focus{outline:none}
+.view-context{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:16px 28px 0;padding:12px 16px;background:#e8f1f8;border-left:4px solid #7fa9ae;border-radius:8px;font-size:14px;color:#28445f}
+.link-button{min-height:44px;padding:0 4px;border:0;background:none;color:#1769aa;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+#view-playbook .strategy-dashboard{margin:16px 28px 24px}
+.pill,.phase-tabs button,.opportunity-tabs button,.report-actions button,.reset-custom,.code-row{min-height:44px}
+.intelligence-tools select,.campaign-filter select,.opportunity-toolbar select,.persuasion-topic-select{min-height:44px}
+.custom-grid input[type=color]{width:44px;height:44px}.custom-grid input[type=text]{min-height:44px}.custom-grid input[type=checkbox]{width:24px;height:24px}
+.slider-label{display:block;margin:0 0 4px;font-size:14px;font-weight:600}
+input[type=range]{min-height:44px}
+.phase-heading{font-size:14px;margin:0 0 8px}
+.directory-label{display:block;margin-top:8px;font-size:14px;font-weight:600}
+.directory-search{max-width:420px;width:100%;min-height:44px;padding:8px 12px;border:1px solid #ccd5df;border-radius:8px;font:inherit;margin:8px 0}
+.button-secondary{min-height:44px;padding:8px 16px;border:1px solid #c9d5df;border-radius:8px;background:#fff;color:#003a70;font:inherit;font-weight:600;cursor:pointer}
+.button-secondary:hover{background:#f1f4f8;border-color:#91b8e5}
+.button-danger{min-height:44px;padding:8px 16px;border:1px solid #b71c1c;border-radius:8px;background:#b71c1c;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.button-danger:hover{background:#8f1d18}
+.show-more-row{display:flex;justify-content:center;margin:16px 0 8px}
+.show-more-row:empty{display:none}
+.empty-state{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px;border:1px dashed #c9d5df;border-radius:12px;background:#fff}
+.empty-state p{margin:0;font-size:14px;color:#435469}
+.load-error{margin:0;padding:12px 16px;border-left:4px solid #ac8400;background:#fff8e8;color:#5e512f;font-size:14px}
+.event-map .load-error{height:100%;display:grid;place-items:center;text-align:center}
+.compare-fieldset{margin:0;padding:0;border:0}
+.compare-fieldset legend{margin-bottom:8px;font-size:14px;color:#435469}
+.compare-options{display:grid;grid-template-columns:repeat(auto-fill,minmax(176px,1fr));gap:4px 12px}
+.compare-option{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;cursor:pointer}
+.compare-option input{width:20px;height:20px;accent-color:#286de0}
+.confirm-dialog{max-width:440px;width:calc(100% - 32px);padding:24px;border:1px solid #d8e0e8;border-radius:12px;box-shadow:0 16px 48px #0a1e3214;color:var(--ink)}
+.confirm-dialog::backdrop{background:#0a1e3266}
+.confirm-dialog h2{margin:0 0 8px;font-size:20px}
+.confirm-dialog p{margin:0 0 24px;color:#435469}
+.confirm-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.matrix td,.matrix th{font-size:14px}
+summary{min-height:44px;display:flex;align-items:center}details>summary{list-style-position:inside}
+.phase-indicator .legend span{min-height:44px}
+.campaign-link{min-height:32px}
+/* Strip timeline: replaces the wheel on narrow screens */
+.season-strips{display:none;width:100%}
+.strip-head,.strip-row{display:grid;grid-template-columns:112px 1fr;align-items:center;gap:8px}
+.strip-head{padding:0 8px 4px;font-size:12px;color:var(--muted)}
+.strip-head span:not(:first-child){display:inline-block;text-align:center}
+.strip-head{grid-template-columns:112px repeat(12,1fr);gap:0 2px}
+.strip-head span.is-current{color:#002855;font-weight:600}
+.strip-row{width:100%;min-height:44px;padding:4px 8px;border:0;border-bottom:1px solid #edf0f3;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.strip-row[aria-pressed=true]{background:#eff6ff}
+.strip-row.is-dimmed{opacity:.45}
+.strip-name{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.strip-cells{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;height:16px}
+.strip-cell{border-radius:2px}
+.strip-cell.is-filtered{opacity:.15}
+.strip-cell.is-current{box-shadow:0 0 0 2px #002855}
+@media(max-width:560px){
+  .masthead{padding:16px 16px 12px}
+  .view-tabs{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+  .view-tabs [role=tab]{padding:8px;font-size:14px;white-space:normal;line-height:1.25}
+  .wheel{display:none}
+  .season-strips{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding-top:8px;background:#fff}
+  .view-tabs{padding:8px 12px 0}
+  .view-context,#view-playbook .strategy-dashboard{margin-left:16px;margin-right:16px}
+  .custom-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 44px 32px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
+@media print{
+  .view[hidden]{display:block!important}
+  .view-tabs,.skip-link,.view-context,.report-actions,.show-more-row{display:none!important}
+}
 </style>
 </head>
 <body>
-<main class="app">
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<main class="app" id="main-content">
   <div class="masthead">
   
   <header><h1>Grassroots Sporting Codes Season Wheel</h1><p>Explore the NSW / ACT annual calendar and spot coordination windows across community sport.</p></header>
 </div>
-  <nav class="filters" aria-label="Filter sport categories">
-    <button class="pill active" data-category="all" aria-pressed="true">All Categories</button><button class="pill" data-category="field-winter" aria-pressed="false">Winter Field</button><button class="pill" data-category="field-summer" aria-pressed="false">Summer Field</button><button class="pill" data-category="aquatic" aria-pressed="false">Aquatic &amp; Coastal</button><button class="pill" data-category="indoor-court" aria-pressed="false">Indoor Court</button><button class="pill" data-category="specialty" aria-pressed="false">Specialty / Target</button>
+  <nav class="view-tabs" role="tablist" aria-label="Planner sections"><button type="button" role="tab" id="tab-planner" aria-controls="view-planner" aria-selected="true" data-view="planner">Season planner</button><button type="button" role="tab" id="tab-directory" aria-controls="view-directory" aria-selected="false" tabindex="-1" data-view="directory">Grants &amp; directory</button><button type="button" role="tab" id="tab-playbook" aria-controls="view-playbook" aria-selected="false" tabindex="-1" data-view="playbook">Coordinator playbook</button></nav>
+  <div class="view" id="view-planner" role="tabpanel" aria-labelledby="tab-planner" tabindex="-1">
+    <nav class="filters" aria-label="Filter sport categories">
+    <button class="pill active" data-category="all" aria-pressed="true">All categories</button><button class="pill" data-category="field-winter" aria-pressed="false">Winter field</button><button class="pill" data-category="field-summer" aria-pressed="false">Summer field</button><button class="pill" data-category="aquatic" aria-pressed="false">Aquatic &amp; coastal</button><button class="pill" data-category="indoor-court" aria-pressed="false">Indoor court</button><button class="pill" data-category="specialty" aria-pressed="false">Specialty / target</button>
   </nav>
-
   <section class="intelligence-tools" aria-label="Regional planning settings">
     <label for="region-select">Planning region
       <select id="region-select">
@@ -265,19 +346,27 @@
     <label for="planning-year">CSV export year
       <select id="planning-year"><option>2027</option><option>2026</option><option>2028</option></select>
     </label>
-    <div class="region-guidance" role="status"><span id="region-guidance">NSW: Confirm association calendars, council ground allocations and local school-holiday impacts before setting club engagement dates.</span> <a id="region-source" hidden target="_blank" rel="noopener">Regional season source</a></div>
+    <div class="region-guidance" role="status"><span id="region-guidance">NSW: Confirm association calendars, council ground allocations and local school-holiday impacts before setting club engagement dates.</span> <a id="region-source" hidden target="_blank" rel="noopener">View regional season source</a></div>
   </section>
   <section class="wheel-layout" aria-label="Annual sport season wheel">
-    <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="0 0 500 500" role="img" aria-label="Circular calendar wheel showing season phases; drag the blue month arm to change months, or focus it and use arrow keys. Focus a segment for details or click to pin a sport."></svg><div class="wheel-tooltip" id="wheel-tooltip" role="tooltip" aria-live="polite"></div></div>
-    <aside class="sidecard"><h2>Calendar insight</h2><p class="hint">Drag the blue month arm around the wheel or scrub the month slider to track phases. Click a sport to isolate it on the wheel; click it again to show all.</p><h3 id="phase-heading" style="font-size:13px;margin:0 0 8px">Active phases this month</h3><div class="code-list" id="code-list"></div></aside>
+    <div class="wheel-wrap"><svg class="wheel" id="wheel" viewBox="0 0 500 500" role="img" aria-label="Circular calendar wheel showing season phases. Drag the blue month arm, or focus it and use arrow keys, to change months. Tab into the rings once, then use arrow keys to move between sports and phases; press Enter to focus a sport."></svg><div class="wheel-tooltip" id="wheel-tooltip" role="tooltip" aria-live="polite"></div><div class="season-strips" id="season-strips" aria-label="Season timeline by sport"></div></div>
+    <aside class="sidecard"><h2>Calendar insight</h2><p class="hint">Drag the blue month arm or use the month slider to change months. Select a sport to focus it on the wheel; select it again to show all.</p><h3 id="phase-heading" class="phase-heading">Active phases this month</h3><div class="code-list" id="code-list"></div></aside>
   </section>
   <section class="phase-indicator" aria-label="Season phase indicator">
-    <div class="phase-indicator-title">Season Phase Indicator</div>
+    <div class="phase-indicator-title">Season phases</div>
     <div class="legend" aria-label="Season phase legend"><span><i class="dot pre"></i>Pre-Season</span><span><i class="dot mid"></i>Mid-Season</span><span><i class="dot post"></i>Post-Season</span><span><i class="dot finals"></i>Finals</span><span><i class="dot off"></i>Off-Season Gap</span></div>
   </section>
-  <section class="metrics" aria-label="Current calendar summary"><div class="metric"><div class="metric-label">Current Focus</div><div class="metric-value" id="focus">Jan Planning</div></div><div class="metric"><div class="metric-label">Pre-Season Codes</div><div class="metric-value accent" id="pre-count">0 Codes</div></div><div class="metric"><div class="metric-label">Peak Cross-Over</div><div class="metric-value green" id="cross-over">—</div></div></section>
-  <section class="controls"><h2>Explore Calendar Timeline Matrix</h2><div class="slider-row"><label class="sr-only" for="month-slider">Select month</label><input id="month-slider" type="range" min="0" max="11" value="0"><output class="month-box" id="month-output" for="month-slider">Jan</output></div><div class="phase-filter-block"><h2>Filter Active Seasonal Phase</h2><div class="phase-tabs" role="group" aria-label="Filter by seasonal phase"><button class="active" data-phase="all">All Phases</button><button data-phase="pre">Pre-Season</button><button data-phase="mid">Mid-Season</button><button data-phase="post">Post-Season</button><button data-phase="finals">Finals</button><button data-phase="off">Off-Season</button></div><details class="phase-custom"><summary>Customise phase filters &amp; status badges</summary><div class="custom-grid" id="custom-grid"><span class="head">Phase</span><span class="head">Badge / filter label</span><span class="head">Colour</span><span class="head">Filter</span></div><button class="reset-custom" id="reset-custom" type="button">Reset to defaults</button></details><div class="recommendation"><span class="info" aria-hidden="true">●</span><div><strong>Coordinator Engagement Window Recommendation:</strong><br><span id="recommendation">Use the wheel and phase filters to identify quieter windows for club support.</span></div></div></div>
+    <section class="metrics" aria-label="Current calendar summary"><div class="metric"><div class="metric-label">Current focus</div><div class="metric-value" id="focus">Jan Planning</div></div><div class="metric"><div class="metric-label">Codes in pre-season</div><div class="metric-value accent" id="pre-count">0 Codes</div></div><div class="metric"><div class="metric-label">Peak pre-season overlap</div><div class="metric-value green" id="cross-over">—</div></div></section>
+    <section class="controls"><h2>Choose a month</h2><label class="slider-label" for="month-slider">Month</label><div class="slider-row"><input id="month-slider" type="range" min="0" max="11" value="0"><output class="month-box" id="month-output" for="month-slider">Jan</output></div><div class="phase-filter-block"><h2>Filter by season phase</h2><div class="phase-tabs" role="group" aria-label="Filter by seasonal phase"><button type="button" class="active" data-phase="all" aria-pressed="true">All phases</button><button type="button" data-phase="pre" aria-pressed="false">Pre-Season</button><button type="button" data-phase="mid" aria-pressed="false">Mid-Season</button><button type="button" data-phase="post" aria-pressed="false">Post-Season</button><button type="button" data-phase="finals" aria-pressed="false">Finals</button><button type="button" data-phase="off" aria-pressed="false">Off-Season</button></div><details class="phase-custom"><summary>Customise phase filters &amp; status badges</summary><div class="custom-grid" id="custom-grid"><span class="head">Phase</span><span class="head">Badge / filter label</span><span class="head">Colour</span><span class="head">Filter</span></div><button class="reset-custom" id="reset-custom" type="button">Reset phase settings</button></details><div class="recommendation"><div><strong>Recommended engagement window</strong><br><span id="recommendation">Use the wheel and phase filters to identify quieter windows for club support.</span></div></div></div></section>
 
+  <section class="compare-panel" aria-labelledby="compare-title">
+    <h3 id="compare-title">Compare sporting codes</h3>
+    <fieldset class="compare-fieldset"><legend>Choose codes to compare in the selected month</legend><div class="compare-options" id="compare-sports"></div></fieldset>
+    <div id="compare-output" aria-live="polite"></div>
+  </section>
+    <div class="report-actions"><button type="button" id="export-csv">Export annual season data (CSV)</button><button type="button" id="print-report">Print coordinator report</button></div><p class="data-quality-note">Season phases are indicative planning patterns, not official competition calendars. Each code has different formats and local variations; read the sport-specific season note and confirm dates with the relevant state sporting organisation, local association or club. Dates vary by association, competition level, region and year; confirm with the relevant state sporting organisation, local association or club before scheduling outreach.</p><section class="matrix"><details><summary>Strategic engagement matrix</summary><table><thead><tr><th>Friction window / overlap zone</th><th>Peak vulnerability</th><th>Coordination directive</th></tr></thead><tbody><tr><td><strong>September winter finals logjam</strong></td><td>Winter finals campaigns overlap summer-field pre-season ramps.</td><td>Prioritise incoming Cricket and Touch committees; minimise non-essential contact with clubs in active finals.</td></tr><tr><td><strong>January &amp; July indoor transitions</strong></td><td>Grading, registration and court re-allocation periods.</td><td>Use self-paced digital resources and avoid major rollout events during transition weeks.</td></tr><tr><td><strong>August aquatic pre-season</strong></td><td>Safety certification, compliance audits and roster setup.</td><td>Share child-safe and administrative guidance before aquatic activities peak.</td></tr></tbody></table></details></section>
+  </div>
+  <div class="view" id="view-directory" role="tabpanel" aria-labelledby="tab-directory" tabindex="-1" hidden>
   <section class="opportunity-panel" aria-labelledby="opportunity-title">
     <h3 id="opportunity-title">ACT &amp; NSW grants and events intelligence</h3>
     <p class="opportunity-intro">Specific opportunities, published dates and official source links. Select a region to narrow the list. Last checked: <strong id="opportunity-checked">29 November 2026</strong>.</p>
@@ -286,26 +375,62 @@
       <label for="opportunity-window">Event window</label><select id="opportunity-window"><option value="all">All listed dates</option><option value="90">Next 90 days</option><option value="180">Next 180 days</option></select>
     </div>
     <div class="opportunity-stats" id="opportunity-stats"></div>
-    <div class="opportunity-tabs" role="tablist" aria-label="Intelligence category"><button type="button" class="active" data-op-tab="grants">Grants</button><button type="button" data-op-tab="events">Events map</button><button type="button" data-op-tab="sources">Live calendars</button></div>
-    <div id="opportunity-content" aria-live="polite"></div>
+    <div class="opportunity-tabs" role="tablist" aria-label="Intelligence category"><button type="button" role="tab" id="op-tab-grants" aria-controls="opportunity-content" aria-selected="true" class="active" data-op-tab="grants">Grants</button><button type="button" role="tab" id="op-tab-events" aria-controls="opportunity-content" aria-selected="false" tabindex="-1" data-op-tab="events">Events map</button><button type="button" role="tab" id="op-tab-sources" aria-controls="opportunity-content" aria-selected="false" tabindex="-1" data-op-tab="sources">Live calendars</button></div>
+    <div id="opportunity-content" role="tabpanel" aria-labelledby="op-tab-grants" aria-live="polite"></div>
     <p class="data-caveat" id="opportunity-caveat"></p>
   </section>
-\n
+
   <section class="opportunity-panel" aria-labelledby="nsw-coverage-title">
     <h3 id="nsw-coverage-title">NSW statewide coverage and source directory</h3>
     <p class="opportunity-intro">Coverage framework for all NSW, not just South West NSW. The 13 planning regions below help organise research; they are not statutory boundaries. Last checked: <strong>30 November 2026</strong>.</p>
     <div class="opportunity-toolbar"><label for="nsw-region-filter">Planning region</label><select id="nsw-region-filter"><option value="all">All NSW regions</option></select></div>
     <div id="nsw-region-summary" class="data-caveat" aria-live="polite"></div>
     <div class="opportunity-grid" id="nsw-region-grid"></div>
-    <h4>NSW local council directory — 128 councils</h4><p class="data-caveat">Search by council or filter by planning region. Council links are official websites. Sport-specific grants and events still require validation on each council site.</p><label for="nsw-council-search">Search councils and council pathways</label><div class="directory-tools"><input id="nsw-council-search" type="search" placeholder="Type a council name..." aria-label="Search councils and council pathways" style="max-width:360px;width:100%;padding:9px;border:1px solid #ccd5df;border-radius:8px;margin:8px 0 12px"><span id="nsw-council-count" class="data-caveat" aria-live="polite"></span><button type="button" id="export-nsw-councils" class="reset-custom">Export filtered council pathways (CSV)</button></div><div class="opportunity-grid" id="nsw-council-grid"></div><h4>Verified council sport and grant pathways</h4><p class="data-caveat">These records have a specific official council source checked. Round status is a snapshot and must be rechecked before acting.</p><div class="opportunity-grid" id="nsw-council-intel-grid"></div><h4>Verified competition calendar signals</h4><p class="data-caveat">These are source-verified season windows, not a substitute for association fixture draws. Match dates and venues must be checked on the linked competition page.</p><div class="opportunity-grid" id="nsw-calendar-grid"></div><h4>Inclusive club and programme directory</h4>
+    <h4>NSW local council directory — 128 councils</h4><p class="data-caveat">Search by council or filter by planning region. Council links are official websites. Sport-specific grants and events still require validation on each council site.</p><label class="directory-label" for="nsw-council-search">Search councils and council pathways</label><div class="directory-tools"><input id="nsw-council-search" type="search" class="directory-search" placeholder="e.g. Wagga Wagga"><span id="nsw-council-count" class="data-caveat" aria-live="polite"></span><button type="button" id="export-nsw-councils" class="reset-custom">Export filtered council pathways (CSV)</button></div><div class="opportunity-grid" id="nsw-council-grid"></div><div class="show-more-row" id="nsw-council-more"></div><h4>Verified council sport and grant pathways</h4><p class="data-caveat">These records have a specific official council source checked. Round status is a snapshot and must be rechecked before acting.</p><div class="opportunity-grid" id="nsw-council-intel-grid"></div><div class="show-more-row" id="nsw-intel-more"></div><h4>Verified competition calendar signals</h4><p class="data-caveat">These are source-verified season windows, not a substitute for association fixture draws. Match dates and venues must be checked on the linked competition page.</p><div class="opportunity-grid" id="nsw-calendar-grid"></div><h4>Inclusive club and programme directory</h4>
     <p class="data-caveat">A source-checked discovery sample of 68 inclusive clubs, hubs and programmes across NSW. Listings are not proof of current delivery or capacity; contact each organisation to confirm age groups, venue, accessibility and support arrangements.</p>
-    <label for="nsw-club-search">Search clubs, sports, suburbs or inclusion focus</label><div class="directory-tools"><input id="nsw-club-search" type="search" placeholder="Try football, cricket, Newcastle, all abilities..." aria-label="Search inclusive clubs, sports, suburbs or inclusion focus" style="max-width:420px;width:100%;padding:9px;border:1px solid #ccd5df;border-radius:8px;margin:8px 0 12px"><span id="nsw-club-count" class="data-caveat" aria-live="polite"></span><button type="button" id="export-nsw-clubs" class="reset-custom">Export filtered club pathways (CSV)</button></div>
-    <div class="opportunity-grid" id="nsw-club-grid"></div>
+    <label class="directory-label" for="nsw-club-search">Search clubs, sports, suburbs or inclusion focus</label><div class="directory-tools"><input id="nsw-club-search" type="search" class="directory-search" placeholder="e.g. football, Newcastle, all abilities"><span id="nsw-club-count" class="data-caveat" aria-live="polite"></span><button type="button" id="export-nsw-clubs" class="reset-custom">Export filtered club pathways (CSV)</button></div>
+    <div class="opportunity-grid" id="nsw-club-grid"></div><div class="show-more-row" id="nsw-club-more"></div>
     <h4>Statewide source and club directory</h4>
-    <div class="opportunity-grid" id="nsw-source-grid"></div>
+    <div class="opportunity-grid" id="nsw-source-grid"></div><div class="show-more-row" id="nsw-source-more"></div>
     <p class="data-caveat">Coverage integrity: the official NSW directory identifies 128 councils. This framework provides statewide discovery links; it does not yet claim that every council’s individual grants, event calendar or club database has been individually harvested. Local eligibility is always checked at LGA level.</p>
   </section>
-\n  <section class="engagement-layer" aria-labelledby="engagement-title">
+  </div>
+  <div class="view" id="view-playbook" role="tabpanel" aria-labelledby="tab-playbook" tabindex="-1" hidden>
+  <div class="view-context" role="status"><span id="playbook-context">Showing guidance for January · NSW · all codes.</span> <button type="button" class="link-button" data-goto-view="planner">Change month or sport</button></div>
+  <section class="strategy-dashboard" id="coordinator-dashboard" aria-labelledby="strategy-current-focus">
+  <div class="strategy-header">
+    <div><p class="strategy-kicker">Coordinator Strategy</p><h3 id="strategy-current-focus">Current Focus: January Planning</h3><p class="strategy-filter-note" id="strategy-filter-note" hidden>Sport-specific lists are filtered to this code; general month guidance and risks remain visible.</p></div>
+    <div class="strategy-badges" aria-live="polite"><span id="badge-capacity" class="strategy-badge capacity-high">Capacity: High · Off-season planning</span><span id="badge-blackout" class="strategy-badge blackout-clear">No blackout zones</span></div>
+  </div>
+  <div class="turf-banner" id="turf-turnover-banner" role="status" aria-live="polite"><div><strong>Council turf turnover</strong><span id="turf-turnover-text">Summer pitches are active; winter grounds may be in renovation or closed periods. Confirm reopening and booking dates with your local council.</span></div></div>
+  <div class="workload-banner" id="workload-crunch-banner">
+    <div class="workload-heading"><strong>Sport-specific portal &amp; submission watchlist</strong></div>
+    <p class="workload-caption">Indicative checks only — confirm current dates and requirements with each association.</p>
+    <ul id="workload-crunch-list" aria-live="polite"></ul>
+  </div>
+  <div class="funding-banner" id="commercial-funding-panel">
+    <div class="funding-heading"><strong>Funding &amp; grant watchlist</strong></div>
+    <p class="funding-caption">Monthly planning prompts from the supplied notes. Program names, eligibility, amounts and dates can change; confirm current details with the funder before advising clubs or applying.</p>
+    <ul id="commercial-funding-list" aria-live="polite"></ul>
+  </div>
+  <section class="campaign-calendar-panel" id="campaign-calendar-panel" aria-labelledby="campaign-calendar-title">
+    <div class="campaign-calendar-header"><div><p class="campaign-calendar-kicker">Good Sports · 2027 annual campaign calendar</p><h4 id="campaign-calendar-title">January 2027</h4></div><span class="campaign-calendar-lens" id="campaign-calendar-lens">All codes</span></div>
+    <p class="campaign-calendar-note">Month follows the wheel and timeline slider. Links open official campaign, organiser or authoritative resource pages in a new tab; some pages show the latest completed year rather than a 2027 listing. Dates and status labels are from the supplied brief, not independently verified—confirm details with organisers, especially items marked indicative, expected or TBC. Apply local cultural guidance and approved wellbeing resources.</p>
+    <div class="campaign-card-tools" role="group" aria-label="Filter and sort campaign cards">
+      <label class="campaign-filter"><span>Link availability</span><select id="campaign-link-filter"><option value="all">Any official link</option><option value="direct">Campaign or event website</option><option value="resource">Official guidance or resource</option><option value="none">No verified link</option></select></label>
+      <label class="campaign-filter"><span>Campaign type</span><select id="campaign-type-filter"><option value="all">All types</option><option value="core">Core opportunity</option><option value="targeted">Targeted</option><option value="partnership">Partnership-led</option><option value="local">Monitor / locally guided</option><option value="seasonal">Seasonal / operational</option></select></label>
+      <label class="campaign-filter"><span>Sort cards</span><select id="campaign-sort"><option value="calendar">Calendar order</option><option value="links">Direct links first</option><option value="type">Campaign type</option></select></label>
+    </div>
+    <p class="campaign-filter-summary" id="campaign-filter-summary" aria-live="polite">Showing 0 cards</p>
+    <div class="campaign-events" id="campaign-events" aria-live="polite"></div>
+  </section>
+  <div class="strategy-grid">
+    <article class="strategy-card"><h4>Good Sports engagement targets</h4><ul id="opportunities-list"></ul><h4 class="strategy-subhead">NSW / ACT tournament watchlist</h4><ul id="tournaments-list"></ul></article>
+    <article class="strategy-card risks" id="panel-risks"><h4>Strategic risks &amp; compliance</h4><ul id="risks-list"></ul></article>
+  </div>
+  <p class="strategy-note">Planning prompts only: portal windows are not official deadlines, and tournament entries are candidates from supplied notes—not a verified calendar. Funding entries are also supplied planning notes, not confirmed current opportunities; names, eligibility, amounts and dates can change. Verify all details with the relevant funders, associations or organisers, turf handovers with your local council, and current WWVP/WWCC and child-safety requirements with the relevant authority.</p>
+</section>
+  <section class="engagement-layer" aria-labelledby="engagement-title">
     <header><h3 id="engagement-title">Good Sports coordinator engagement guide</h3><p id="engagement-subtitle">Practical guidance for the selected month and sporting code</p></header>
     <div class="engagement-grid">
       <article class="engagement-cell"><h4>What clubs may be focused on</h4><p id="engagement-activity">Use the season wheel to identify the current sporting phase.</p></article>
@@ -381,52 +506,16 @@
     <p class="engagement-caveat" id="partnership-source-note"></p>
     <p><a href="https://www.vichealth.vic.gov.au/research-impact/research-at-vichealth/research-highlights/healthier-partnerships-in-sport" target="_blank" rel="noopener">VicHealth: Healthier Partnerships in Sport</a> · <a href="https://www.commoncause.com.au/healthier-partnerships-in-sport-message-guide" target="_blank" rel="noopener">Common Cause message guide access</a></p>
   </section>
-  <section class="strategy-dashboard" id="coordinator-dashboard" aria-labelledby="strategy-current-focus">
-  <div class="strategy-header">
-    <div><p class="strategy-kicker">Coordinator Strategy</p><h3 id="strategy-current-focus">Current Focus: January Planning</h3><p class="strategy-filter-note" id="strategy-filter-note" hidden>Sport-specific lists are filtered to this code; general month guidance and risks remain visible.</p></div>
-    <div class="strategy-badges" aria-live="polite"><span id="badge-capacity" class="strategy-badge capacity-high">Capacity: High · Off-season planning</span><span id="badge-blackout" class="strategy-badge blackout-clear">No blackout zones</span></div>
   </div>
-  <div class="turf-banner" id="turf-turnover-banner" role="status" aria-live="polite"><span class="turf-icon" aria-hidden="true">🌱</span><div><strong>Council turf turnover</strong><span id="turf-turnover-text">Summer pitches are active; winter grounds may be in renovation or closed periods. Confirm reopening and booking dates with your local council.</span></div></div>
-  <div class="workload-banner" id="workload-crunch-banner">
-    <div class="workload-heading"><span aria-hidden="true">📝</span><strong>Sport-specific portal &amp; submission watchlist</strong></div>
-    <p class="workload-caption">Indicative checks only — confirm current dates and requirements with each association.</p>
-    <ul id="workload-crunch-list" aria-live="polite"></ul>
-  </div>
-  <div class="funding-banner" id="commercial-funding-panel">
-    <div class="funding-heading"><span aria-hidden="true">💰</span><strong>Funding &amp; Grant Watchlist</strong></div>
-    <p class="funding-caption">Monthly planning prompts from the supplied notes. Program names, eligibility, amounts and dates can change; confirm current details with the funder before advising clubs or applying.</p>
-    <ul id="commercial-funding-list" aria-live="polite"></ul>
-  </div>
-  <section class="campaign-calendar-panel" id="campaign-calendar-panel" aria-labelledby="campaign-calendar-title">
-    <div class="campaign-calendar-header"><div><p class="campaign-calendar-kicker">Good Sports · 2027 annual campaign calendar</p><h4 id="campaign-calendar-title">January 2027</h4></div><span class="campaign-calendar-lens" id="campaign-calendar-lens">All codes</span></div>
-    <p class="campaign-calendar-note">Month follows the wheel and timeline slider. Links open official campaign, organiser or authoritative resource pages in a new tab; some pages show the latest completed year rather than a 2027 listing. Dates and status labels are from the supplied brief, not independently verified—confirm details with organisers, especially items marked indicative, expected or TBC. Apply local cultural guidance and approved wellbeing resources.</p>
-    <div class="campaign-card-tools" role="group" aria-label="Filter and sort campaign cards">
-      <label class="campaign-filter"><span>Link availability</span><select id="campaign-link-filter"><option value="all">Any official link</option><option value="direct">Campaign or event website</option><option value="resource">Official guidance or resource</option><option value="none">No verified link</option></select></label>
-      <label class="campaign-filter"><span>Campaign type</span><select id="campaign-type-filter"><option value="all">All types</option><option value="core">Core opportunity</option><option value="targeted">Targeted</option><option value="partnership">Partnership-led</option><option value="local">Monitor / locally guided</option><option value="seasonal">Seasonal / operational</option></select></label>
-      <label class="campaign-filter"><span>Sort cards</span><select id="campaign-sort"><option value="calendar">Calendar order</option><option value="links">Direct links first</option><option value="type">Campaign type</option></select></label>
-    </div>
-    <p class="campaign-filter-summary" id="campaign-filter-summary" aria-live="polite">Showing 0 cards</p>
-    <div class="campaign-events" id="campaign-events" aria-live="polite"></div>
-  </section>
-  <div class="strategy-grid">
-    <article class="strategy-card"><h4><span class="strategy-icon" aria-hidden="true">💡</span>Good Sports Engagement Targets</h4><ul id="opportunities-list"></ul><h4 class="strategy-subhead"><span class="strategy-icon" aria-hidden="true">🏆</span>NSW / ACT Tournament Watchlist</h4><ul id="tournaments-list"></ul></article>
-    <article class="strategy-card risks" id="panel-risks"><h4><span class="strategy-icon" aria-hidden="true">⚠</span>Strategic Risks &amp; Compliance</h4><ul id="risks-list"></ul></article>
-  </div>
-  <p class="strategy-note">Planning prompts only: portal windows are not official deadlines, and tournament entries are candidates from supplied notes—not a verified calendar. Funding entries are also supplied planning notes, not confirmed current opportunities; names, eligibility, amounts and dates can change. Verify all details with the relevant funders, associations or organisers, turf handovers with your local council, and current WWVP/WWCC and child-safety requirements with the relevant authority.</p>
-</section>
-</section>
-  
-  <section class="compare-panel" aria-labelledby="compare-title">
-    <h3 id="compare-title">Compare sporting codes</h3>
-    <p>Select multiple codes to compare their seasonal phases in the selected month. Use Ctrl (Windows) or Command (Mac) to select more than one.</p>
-    <label class="sr-only" for="compare-sports">Sporting codes to compare</label>
-    <select id="compare-sports" class="compare-select" multiple size="5"></select>
-    <div id="compare-output" aria-live="polite"></div>
-  </section>
-  <div class="report-actions"><button type="button" id="export-csv">Export annual season data (CSV)</button><button type="button" id="print-report">Print / save coordinator report</button></div><p class="data-quality-note">Season phases are indicative planning patterns, not official competition calendars. Each code has different formats and local variations; read the sport-specific season note and confirm dates with the relevant state sporting organisation, local association or club. Dates vary by association, competition level, region and year; confirm with the relevant state sporting organisation, local association or club before scheduling outreach.</p><section class="matrix"><details><summary>Strategic Engagement Matrix</summary><table><thead><tr><th>Friction window / overlap zone</th><th>Peak vulnerability</th><th>Coordination directive</th></tr></thead><tbody><tr><td><strong>September winter finals logjam</strong></td><td>Winter finals campaigns overlap summer-field pre-season ramps.</td><td>Prioritise incoming Cricket and Touch committees; minimise non-essential contact with clubs in active finals.</td></tr><tr><td><strong>January &amp; July indoor transitions</strong></td><td>Grading, registration and court re-allocation periods.</td><td>Use self-paced digital resources and avoid major rollout events during transition weeks.</td></tr><tr><td><strong>August aquatic pre-season</strong></td><td>Safety certification, compliance audits and roster setup.</td><td>Share child-safe and administrative guidance before aquatic activities peak.</td></tr></tbody></table></details></section>
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-body">
+    <h2 id="reset-dialog-title">Reset phase settings?</h2>
+    <p id="reset-dialog-body">Your custom labels, colours and filter choices for all five phases will return to the defaults. This can't be undone.</p>
+    <div class="confirm-actions"><button type="button" class="button-secondary" id="reset-cancel" autofocus>Cancel</button><button type="button" class="button-danger" id="reset-confirm">Reset phase settings</button></div>
+  </dialog>
 </main>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/coordinator-intelligence.js"></script>\n<script src="data/nsw-statewide-intelligence.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="data/coordinator-intelligence.js"></script>
+<script src="data/nsw-statewide-intelligence.js"></script>
 <script>
 const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const defaultPhaseSettings={pre:{label:'Pre-Season',color:'#f2a047',enabled:true},mid:{label:'Mid-Season',color:'#3188e5',enabled:true},post:{label:'Post-Season',color:'#2ea66a',enabled:true},finals:{label:'Finals',color:'#dc2626',enabled:true},off:{label:'Off-Season',color:'#8b57d1',enabled:true}};
@@ -438,7 +527,7 @@ function phaseColor(key){return phaseSettings[key]?.color||defaultPhaseSettings[
 const phaseSummaries={pre:'Preparation and recruitment before play begins. A useful time for onboarding, registrations, safety refreshers, and club planning.',mid:'Competition is underway. Keep support practical and timely while clubs focus on fixtures, operations, and volunteer capacity.',post:'After competition wraps, support debriefs, recognition, policy reviews, and committee handovers.',finals:'Peak competition and event delivery. Prioritise urgent safety needs and keep non-essential outreach light.',off:'Between active phases. A useful window for planning and committee handovers; confirm local sport dates.'};
 function savePhaseSettings(){localStorage.setItem('seasonWheelPhaseSettings',JSON.stringify(phaseSettings))}
 function renderPhaseCustomization(){const grid=document.getElementById('custom-grid');grid.querySelectorAll('.custom-row').forEach(n=>n.remove());Object.keys(defaultPhaseSettings).forEach(key=>{const setting=phaseSettings[key];const phase=document.createElement('span');phase.className='custom-row';phase.textContent=defaultPhaseSettings[key].label;const label=document.createElement('input');label.className='custom-row';label.type='text';label.maxLength=22;label.value=setting.label;label.setAttribute('aria-label',`${key} badge and filter label`);label.addEventListener('change',()=>{setting.label=label.value.trim()||defaultPhaseSettings[key].label;phaseSettings[key]=setting;savePhaseSettings();applyPhaseSettings()});const color=document.createElement('input');color.className='custom-row';color.type='color';color.value=setting.color;color.setAttribute('aria-label',`${key} phase colour`);color.addEventListener('input',()=>{setting.color=color.value;phaseSettings[key]=setting;savePhaseSettings();applyPhaseSettings()});const enabled=document.createElement('input');enabled.className='custom-row';enabled.type='checkbox';enabled.checked=setting.enabled!==false;enabled.setAttribute('aria-label',`Show ${phaseLabel(key)} filter`);enabled.addEventListener('change',()=>{setting.enabled=enabled.checked;phaseSettings[key]=setting;savePhaseSettings();applyPhaseSettings()});[phase,label,color,enabled].forEach(el=>grid.appendChild(el))})}
-function applyPhaseSettings(){document.querySelectorAll('.legend span').forEach((item,i)=>{const key=['pre','mid','post','finals','off'][i];const dot=item.querySelector('.dot');if(dot)dot.style.backgroundColor=phaseColor(key);const summary=phaseSummaries[key];item.dataset.tooltip=summary;item.tabIndex=0;item.setAttribute('role','note');item.setAttribute('aria-label',`${phaseLabel(key)}. ${summary}`);item.lastChild.textContent=phaseLabel(key)});document.querySelectorAll('.phase-tabs [data-phase]').forEach(button=>{const key=button.dataset.phase;if(key==='all')return;button.textContent=phaseLabel(key);button.hidden=phaseSettings[key]?.enabled===false});if(phaseSettings[selectedPhase]?.enabled===false){selectedPhase='all';document.querySelectorAll('.phase-tabs button').forEach(b=>b.classList.toggle('active',b.dataset.phase==='all'))}update()}
+function applyPhaseSettings(){document.querySelectorAll('.legend span').forEach((item,i)=>{const key=['pre','mid','post','finals','off'][i];const dot=item.querySelector('.dot');if(dot)dot.style.backgroundColor=phaseColor(key);const summary=phaseSummaries[key];item.dataset.tooltip=summary;item.tabIndex=0;item.setAttribute('role','note');item.setAttribute('aria-label',`${phaseLabel(key)}. ${summary}`);item.lastChild.textContent=phaseLabel(key)});document.querySelectorAll('.phase-tabs [data-phase]').forEach(button=>{const key=button.dataset.phase;if(key==='all')return;button.textContent=phaseLabel(key);button.hidden=phaseSettings[key]?.enabled===false});if(phaseSettings[selectedPhase]?.enabled===false){selectedPhase='all';setPhaseButtons('all')}update()}
 renderPhaseCustomization();
 const sports=[
  {code:'AFL',category:'field-winter',spans:[['off',0,1],['pre',1,3],['mid',3,8],['finals',8,9],['post',9,12]]},
@@ -1304,7 +1393,36 @@ const coordinatorCampaignCalendar2027={
     }
   ]
 };
-let selectedMonth=0,selectedCategory='all',selectedPhase='all',selectedSport=null;
+const savedView=loadViewState();
+let selectedMonth=new Date().getMonth(),selectedCategory=savedView.category||'all',selectedPhase=savedView.phase||'all',selectedSport=savedView.sport||null;
+let wheelFocus={sport:null,seg:0};
+/* ---- UX audit helpers ---- */
+const monthLong=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DIRECTORY_PAGE=12;const directoryLimits={council:DIRECTORY_PAGE,club:DIRECTORY_PAGE,intel:DIRECTORY_PAGE,source:DIRECTORY_PAGE};const directoryNouns={council:'councils',club:'clubs',intel:'council pathways',source:'sources'};
+function loadViewState(){try{return JSON.parse(localStorage.getItem('seasonWheelViewState')||'{}')}catch{return {}}}
+function saveViewState(){try{localStorage.setItem('seasonWheelViewState',JSON.stringify({category:selectedCategory,phase:selectedPhase,sport:selectedSport,region:document.getElementById('region-select')?.value}))}catch{}}
+function restoreFilterControls(){document.querySelectorAll('.filters .pill').forEach(b=>{const on=b.dataset.category===selectedCategory;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});if(!document.querySelector('.filters .pill.active')){selectedCategory='all';restoreFilterControls();return}setPhaseButtons(selectedPhase);if(selectedSport&&!sports.some(s=>s.code===selectedSport))selectedSport=null;const region=savedView.region,select=document.getElementById('region-select');if(region&&[...select.options].some(o=>o.value===region)){select.value=region;renderRegionGuidance()}document.getElementById('region-select').addEventListener('change',saveViewState)}
+function setPhaseButtons(phase){document.querySelectorAll('.phase-tabs button').forEach(x=>{const on=x.dataset.phase===phase;x.classList.toggle('active',on);x.setAttribute('aria-pressed',String(on))})}
+function updatePlaybookContext(){const el=document.getElementById('playbook-context');if(!el)return;const region=document.getElementById('region-select')?.value||'NSW';el.textContent=`Showing guidance for ${monthLong[selectedMonth]} · ${region} · ${selectedSport||'all codes'}.`}
+function setupTablist(list,selector,onSelect){const tabs=[...list.querySelectorAll(selector)];const select=(b,focus)=>{tabs.forEach(x=>{const on=x===b;x.classList.toggle('active',on);x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1});if(focus)b.focus();onSelect(b)};tabs.forEach((b,i)=>{b.addEventListener('click',()=>select(b,false));b.addEventListener('keydown',e=>{let n=null;if(e.key==='ArrowRight')n=tabs[(i+1)%tabs.length];else if(e.key==='ArrowLeft')n=tabs[(i-1+tabs.length)%tabs.length];else if(e.key==='Home')n=tabs[0];else if(e.key==='End')n=tabs[tabs.length-1];if(n){e.preventDefault();select(n,true)}})});return select}
+let selectView=null;
+function setupViews(){const list=document.querySelector('.view-tabs');const show=b=>{const view=b.dataset.view;document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+view);if(location.hash!=='#'+view)history.replaceState(null,'','#'+view);if(view==='planner')drawWheel();if(view==='directory'&&window._gsOpportunityMap)setTimeout(()=>window._gsOpportunityMap.invalidateSize(),0)};selectView=setupTablist(list,'[data-view]',show);const fromHash=()=>{const b=list.querySelector(`[data-view="${location.hash.slice(1)}"]`)||list.querySelector('[data-view="planner"]');selectView(b,false)};window.addEventListener('hashchange',fromHash);fromHash();document.querySelectorAll('[data-goto-view]').forEach(b=>b.addEventListener('click',()=>{const t=list.querySelector(`[data-view="${b.dataset.gotoView}"]`);selectView(t,true);window.scrollTo({top:0})}))}
+function setupResetDialog(){const dialog=document.getElementById('reset-dialog'),trigger=document.getElementById('reset-custom');trigger.addEventListener('click',()=>{if(typeof dialog.showModal==='function')dialog.showModal();else if(window.confirm('Reset phase settings? Custom labels, colours and filter choices will return to the defaults.'))resetPhaseSettings()});document.getElementById('reset-cancel').addEventListener('click',()=>dialog.close());document.getElementById('reset-confirm').addEventListener('click',()=>{resetPhaseSettings();dialog.close()});dialog.addEventListener('close',()=>trigger.focus())}
+function resetPhaseSettings(){phaseSettings=JSON.parse(JSON.stringify(defaultPhaseSettings));savePhaseSettings();renderPhaseCustomization();applyPhaseSettings()}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function emptySearch(noun,query,inputId){if(!query)return `<p class="empty">No ${noun} listed for this region yet.</p>`;return `<div class="empty-state"><p><strong>No ${noun} match “${escapeHtml(query)}”.</strong> Try a broader term or a different region.</p><button type="button" class="button-secondary" data-clear-search="${inputId}">Clear search</button></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-clear-search]');if(!b)return;const input=document.getElementById(b.dataset.clearSearch);input.value='';input.dispatchEvent(new Event('input'));input.focus()});
+function renderShowMore(kind,total){const box=document.getElementById(`nsw-${kind}-more`);if(!box)return;const shown=Math.min(directoryLimits[kind],total),left=total-shown;if(left<=0){box.replaceChildren();return}const b=document.createElement('button');b.type='button';b.className='button-secondary';const noun=directoryNouns[kind];b.textContent=`Show ${Math.min(DIRECTORY_PAGE,left)} more ${noun} (${left} not shown)`;b.addEventListener('click',()=>{directoryLimits[kind]+=DIRECTORY_PAGE;renderNSWStatewide();const grid=document.getElementById(kind==='intel'?'nsw-council-intel-grid':`nsw-${kind}-grid`);grid.children[shown]?.querySelector('a')?.focus()});box.replaceChildren(b)}
+/* Wheel: one tab stop, arrows move between rings (up/down) and phases (left/right) */
+function wheelTracks(){return [...svg.querySelectorAll('.track')]}
+function activateWheelRovingFocus(refocus){const tracks=wheelTracks();if(!tracks.length)return;const target=tracks.find(t=>t.dataset.sport===wheelFocus.sport&&Number(t.dataset.seg)===wheelFocus.seg)||tracks.find(t=>t.dataset.sport===wheelFocus.sport)||tracks.find(t=>t.dataset.sport===selectedSport)||tracks[0];target.setAttribute('tabindex','0');if(refocus)target.focus()}
+function moveWheelFocus(e,path){const keys=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'];if(!keys.includes(e.key))return;e.preventDefault();const tracks=wheelTracks();const ringOrder=[...new Set(tracks.map(t=>t.dataset.sport))];const ring=ringOrder.indexOf(path.dataset.sport);const inRing=s=>tracks.filter(t=>t.dataset.sport===s);let next=null;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const segs=inRing(path.dataset.sport),i=segs.indexOf(path);next=segs[(i+(e.key==='ArrowRight'?1:-1)+segs.length)%segs.length]}else{let r=ring;if(e.key==='ArrowDown')r=Math.min(ringOrder.length-1,ring+1);else if(e.key==='ArrowUp')r=Math.max(0,ring-1);else if(e.key==='Home')r=0;else r=ringOrder.length-1;const segs=inRing(ringOrder[r]);next=segs.find(t=>getPhaseAtSeg(t)===selectedMonth)||segs[0]}if(next&&next!==path){path.setAttribute('tabindex','-1');next.setAttribute('tabindex','0');next.focus()}}
+function getPhaseAtSeg(t){const sport=sports.find(s=>s.code===t.dataset.sport);const span=sport?.spans.filter(s=>selectedPhase==='all'||s[0]===selectedPhase)[Number(t.dataset.seg)];return span&&selectedMonth>=span[1]&&selectedMonth<span[2]?selectedMonth:-1}
+function showFocusRing(path){hideFocusRing();const ring=path.cloneNode(false);ring.removeAttribute('tabindex');ring.removeAttribute('role');ring.removeAttribute('aria-label');ring.removeAttribute('aria-pressed');ring.removeAttribute('aria-describedby');ring.setAttribute('class','track-focus-ring');ring.setAttribute('aria-hidden','true');ring.style.setProperty('--ring-width',`${parseFloat(path.style.getPropertyValue('--track-width'))+5}px`);path.parentNode.insertBefore(ring,path)}
+function hideFocusRing(){svg.querySelectorAll('.track-focus-ring').forEach(n=>n.remove())}
+/* Narrow screens: a strip timeline per sport replaces the wheel */
+function drawStrips(){const box=document.getElementById('season-strips');if(!box)return;const visible=sports.filter(s=>selectedCategory==='all'||s.category===selectedCategory);const head=document.createElement('div');head.className='strip-head';head.setAttribute('aria-hidden','true');head.innerHTML='<span></span>'+months.map((m,i)=>`<span class="${i===selectedMonth?'is-current':''}">${m[0]}</span>`).join('');const rows=visible.map(s=>{const b=document.createElement('button');b.type='button';b.className='strip-row';const focused=selectedSport===s.code;b.setAttribute('aria-pressed',String(focused));if(selectedSport&&!focused)b.classList.add('is-dimmed');const phase=getPhase(s,selectedMonth);b.setAttribute('aria-label',`${s.code}: ${phaseLabel(phase)} in ${monthLong[selectedMonth]}. ${focused?'Show all sports':'Focus this sport'}`);const name=document.createElement('span');name.className='strip-name';name.textContent=s.code;const cells=document.createElement('span');cells.className='strip-cells';months.forEach((m,i)=>{const p=getPhase(s,i);const c=document.createElement('span');c.className='strip-cell'+(i===selectedMonth?' is-current':'')+(selectedPhase!=='all'&&p!==selectedPhase?' is-filtered':'');c.style.backgroundColor=phaseColor(p);cells.appendChild(c)});b.append(name,cells);b.addEventListener('click',()=>{selectedSport=focused?null:s.code;update();document.querySelectorAll('.strip-row')[visible.indexOf(s)]?.focus()});return b});box.replaceChildren(head,...rows)}
+
 const svg=document.getElementById('wheel');
 let monthArmDragging=false,monthArmPointerId=null;
 function setMonthFromArmPointer(event){const box=svg.getBoundingClientRect();if(!box.width||!box.height)return;const x=(event.clientX-box.left)*500/box.width,y=(event.clientY-box.top)*500/box.height;const angle=(Math.atan2(x-250,250-y)*180/Math.PI+360)%360;const month=Math.floor(angle/30)%12;if(month!==selectedMonth){selectedMonth=month;update()}}
@@ -1320,12 +1438,14 @@ function phasePeriod(start,end){const finish=(end+11)%12;return `${months[start]
 function tooltipMarkup(sport,phase,start,end){const groupName=sport.category.replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase());return `<strong>${sport.code}</strong><div class="tip-phase">${phaseLabel(phase)}</div><div class="tip-period">${phasePeriod(start,end)} · ${groupName}</div><div>${phaseDetails[phase]}</div><div class="tip-focus">Season variation: ${sport.seasonContext}</div><div class="tip-focus">Click the arc to ${selectedSport===sport.code?'clear this sport focus':'focus this sport'}.</div>`}
 function showWheelTooltip(html,event){const tip=document.getElementById('wheel-tooltip');tip.innerHTML=html;tip.style.display='block';const box=document.querySelector('.wheel-wrap').getBoundingClientRect();if(event&&Number.isFinite(event.clientX)){tip.style.left=`${Math.max(8,Math.min(box.width-300,event.clientX-box.left+14))}px`;tip.style.top=`${Math.max(8,Math.min(box.height-105,event.clientY-box.top+14))}px`}else{tip.style.left='50%';tip.style.top='12px';tip.style.transform='translateX(-50%)'}}
 function hideWheelTooltip(){const tip=document.getElementById('wheel-tooltip');tip.style.display='none';tip.style.transform='none'}
-function drawWheel(){hideWheelTooltip();svg.innerHTML='';const ns='http://www.w3.org/2000/svg',cx=250,cy=250;const visible=sports.filter(s=>selectedCategory==='all'||s.category===selectedCategory);const ringStep=Math.min(15,155/Math.max(visible.length,1));const visualScale=(svg.getBoundingClientRect().width||500)/500;const trackSeparationGap=2/visualScale;const trackStrokeWidth=Math.max(1,ringStep-trackSeparationGap);const outer=Math.min(205,78+ringStep*visible.length);const labelRadius=outer+23;
+function drawWheel(){const hadTrackFocus=document.activeElement?.classList?.contains('track');const hadArmFocus=document.activeElement?.classList?.contains('month-arm-hit');hideWheelTooltip();svg.innerHTML='';const ns='http://www.w3.org/2000/svg',cx=250,cy=250;const visible=sports.filter(s=>selectedCategory==='all'||s.category===selectedCategory);const ringStep=Math.min(15,155/Math.max(visible.length,1));const visualScale=(svg.getBoundingClientRect().width||500)/500;const trackSeparationGap=2/visualScale;const trackStrokeWidth=Math.max(1,ringStep-trackSeparationGap);const outer=Math.min(205,78+ringStep*visible.length);const labelRadius=outer+23;const hubRadius=Math.max(30,Math.min(48,outer-(visible.length-1)*ringStep-ringStep/2-4));
  const bg=document.createElementNS(ns,'circle');bg.setAttribute('cx',cx);bg.setAttribute('cy',cy);bg.setAttribute('r',outer+5);bg.setAttribute('fill','#fafbfd');bg.setAttribute('stroke','#e7ebf0');svg.appendChild(bg);
- visible.forEach((sport,i)=>{const r=outer-i*ringStep;sport.spans.forEach(([phase,start,end])=>{if(selectedPhase!=='all'&&phase!==selectedPhase)return;const path=document.createElementNS(ns,'path');path.setAttribute('d',arcPath(cx,cy,r,start+.05,end-.05));path.setAttribute('class',`track${selectedSport&&selectedSport!==sport.code?' dimmed':''}${selectedSport===sport.code?' focused':''}`);path.setAttribute('stroke',phaseColor(phase));path.style.setProperty('--track-width',`${trackStrokeWidth}px`);path.setAttribute('tabindex','0');path.setAttribute('role','button');path.setAttribute('aria-label',`${sport.code}, ${phaseLabel(phase)}, ${phasePeriod(start,end)}. Focus for phase details; click to pin sport.`);path.setAttribute('aria-pressed',selectedSport===sport.code?'true':'false');path.setAttribute('aria-describedby','wheel-tooltip');const title=document.createElementNS(ns,'title');title.textContent=`${sport.code} · ${phaseLabel(phase)} · ${phasePeriod(start,end)}`;path.appendChild(title);const detail=tooltipMarkup(sport,phase,start,end);path.addEventListener('pointerenter',e=>showWheelTooltip(detail,e));path.addEventListener('pointermove',e=>showWheelTooltip(detail,e));path.addEventListener('pointerleave',hideWheelTooltip);path.addEventListener('focus',()=>showWheelTooltip(detail));path.addEventListener('blur',hideWheelTooltip);path.addEventListener('click',()=>{selectedSport=selectedSport===sport.code?null:sport.code;update()});path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectedSport=selectedSport===sport.code?null:sport.code;update()}if(e.key==='Escape')hideWheelTooltip()});svg.appendChild(path)});});
+ visible.forEach((sport,i)=>{const r=outer-i*ringStep;let segIndex=0;sport.spans.forEach(([phase,start,end])=>{if(selectedPhase!=='all'&&phase!==selectedPhase)return;const path=document.createElementNS(ns,'path');path.setAttribute('d',arcPath(cx,cy,r,start+.05,end-.05));path.setAttribute('class',`track${selectedSport&&selectedSport!==sport.code?' dimmed':''}${selectedSport===sport.code?' focused':''}`);path.setAttribute('stroke',phaseColor(phase));path.style.setProperty('--track-width',`${trackStrokeWidth}px`);path.setAttribute('tabindex','-1');path.dataset.sport=sport.code;path.dataset.seg=String(segIndex++);path.setAttribute('role','button');path.setAttribute('aria-label',`${sport.code}, ${phaseLabel(phase)}, ${phasePeriod(start,end)}. Enter to ${selectedSport===sport.code?'show all sports':'focus this sport'}; arrow keys move between rings.`);path.setAttribute('aria-pressed',selectedSport===sport.code?'true':'false');path.setAttribute('aria-describedby','wheel-tooltip');const title=document.createElementNS(ns,'title');title.textContent=`${sport.code} · ${phaseLabel(phase)} · ${phasePeriod(start,end)}`;path.appendChild(title);const detail=tooltipMarkup(sport,phase,start,end);path.addEventListener('pointerenter',e=>showWheelTooltip(detail,e));path.addEventListener('pointermove',e=>showWheelTooltip(detail,e));path.addEventListener('pointerleave',hideWheelTooltip);path.addEventListener('focus',()=>{wheelFocus={sport:sport.code,seg:Number(path.dataset.seg)};showFocusRing(path);showWheelTooltip(detail)});path.addEventListener('blur',()=>{hideFocusRing();hideWheelTooltip()});path.addEventListener('click',()=>{selectedSport=selectedSport===sport.code?null:sport.code;update()});path.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectedSport=selectedSport===sport.code?null:sport.code;update()}if(e.key==='Escape')hideWheelTooltip();moveWheelFocus(e,path)});svg.appendChild(path)});});
+ activateWheelRovingFocus(hadTrackFocus);
  months.forEach((m,i)=>{const [x,y]=polar(cx,cy,labelRadius,i*30+15);const t=document.createElementNS(ns,'text');t.setAttribute('x',x);t.setAttribute('y',y+4);t.setAttribute('text-anchor','middle');t.setAttribute('class','month-label');t.textContent=m;svg.appendChild(t)});
- const angle=selectedMonth*30+15,[x1,y1]=polar(cx,cy,22,angle),[x2,y2]=polar(cx,cy,outer+9,angle);const line=document.createElementNS(ns,'line');line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('class','month-line');svg.appendChild(line);const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x2);dot.setAttribute('cy',y2);dot.setAttribute('r',5);dot.setAttribute('class','month-dot');svg.appendChild(dot);const armHandle=document.createElementNS(ns,'circle');armHandle.setAttribute('cx',x2);armHandle.setAttribute('cy',y2);armHandle.setAttribute('r',16);armHandle.setAttribute('class','month-arm-hit');armHandle.setAttribute('role','slider');armHandle.setAttribute('tabindex','0');armHandle.setAttribute('aria-label','Selected month arm. Drag to change month; use arrow keys.');armHandle.setAttribute('aria-valuemin','1');armHandle.setAttribute('aria-valuemax','12');armHandle.setAttribute('aria-valuenow',String(selectedMonth+1));armHandle.setAttribute('aria-valuetext',months[selectedMonth]);const armTitle=document.createElementNS(ns,'title');armTitle.textContent='Drag the blue arm to choose a month; use arrow keys when focused.';armHandle.appendChild(armTitle);armHandle.addEventListener('keydown',event=>{let next=selectedMonth;if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(selectedMonth+1)%12;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(selectedMonth+11)%12;else if(event.key==='Home')next=0;else if(event.key==='End')next=11;else return;event.preventDefault();if(next!==selectedMonth){selectedMonth=next;update();svg.querySelector('.month-arm-hit')?.focus()}});svg.appendChild(armHandle);
- const c1=document.createElementNS(ns,'text');c1.setAttribute('x',cx);c1.setAttribute('y',cy-13);c1.setAttribute('class','center-month');c1.textContent=selectedSport?'SPORT FOCUS':'SELECTED MONTH';svg.appendChild(c1);const c2=document.createElementNS(ns,'text');c2.setAttribute('x',cx);c2.setAttribute('y',cy+10);c2.setAttribute('class','center-value');c2.setAttribute('font-size',selectedSport?'16':'23');c2.textContent=selectedSport||months[selectedMonth];svg.appendChild(c2);if(selectedSport){const c3=document.createElementNS(ns,'text');c3.setAttribute('x',cx);c3.setAttribute('y',cy+29);c3.setAttribute('class','center-month');c3.textContent=months[selectedMonth];svg.appendChild(c3)}
+ const hub=document.createElementNS(ns,'circle');hub.setAttribute('cx',cx);hub.setAttribute('cy',cy);hub.setAttribute('r',hubRadius);hub.setAttribute('class','wheel-hub');
+ const angle=selectedMonth*30+15,[x1,y1]=polar(cx,cy,hubRadius+2,angle),[x2,y2]=polar(cx,cy,outer+9,angle);const line=document.createElementNS(ns,'line');line.setAttribute('x1',x1);line.setAttribute('y1',y1);line.setAttribute('x2',x2);line.setAttribute('y2',y2);line.setAttribute('class','month-line');svg.appendChild(line);const dot=document.createElementNS(ns,'circle');dot.setAttribute('cx',x2);dot.setAttribute('cy',y2);dot.setAttribute('r',5);dot.setAttribute('class','month-dot');svg.appendChild(dot);const armHandle=document.createElementNS(ns,'circle');armHandle.setAttribute('cx',x2);armHandle.setAttribute('cy',y2);armHandle.setAttribute('r',22);armHandle.setAttribute('class','month-arm-hit');armHandle.setAttribute('role','slider');armHandle.setAttribute('tabindex','0');armHandle.setAttribute('aria-label','Selected month arm. Drag to change month; use arrow keys.');armHandle.setAttribute('aria-valuemin','1');armHandle.setAttribute('aria-valuemax','12');armHandle.setAttribute('aria-valuenow',String(selectedMonth+1));armHandle.setAttribute('aria-valuetext',months[selectedMonth]);const armTitle=document.createElementNS(ns,'title');armTitle.textContent='Drag the blue arm to choose a month; use arrow keys when focused.';armHandle.appendChild(armTitle);armHandle.addEventListener('keydown',event=>{let next=selectedMonth;if(event.key==='ArrowRight'||event.key==='ArrowDown')next=(selectedMonth+1)%12;else if(event.key==='ArrowLeft'||event.key==='ArrowUp')next=(selectedMonth+11)%12;else if(event.key==='Home')next=0;else if(event.key==='End')next=11;else return;event.preventDefault();if(next!==selectedMonth){selectedMonth=next;update();svg.querySelector('.month-arm-hit')?.focus()}});svg.appendChild(armHandle);svg.appendChild(hub);if(hadArmFocus)armHandle.focus();
+ const c1=document.createElementNS(ns,'text');c1.setAttribute('x',cx);c1.setAttribute('y',cy-13);c1.setAttribute('class','center-month');c1.textContent=selectedSport?'Sport focus':'Month';svg.appendChild(c1);const c2=document.createElementNS(ns,'text');c2.setAttribute('x',cx);c2.setAttribute('y',cy+10);c2.setAttribute('class','center-value');c2.setAttribute('font-size',selectedSport?String(Math.max(10,Math.min(16,(hubRadius*2-8)/Math.max(selectedSport.length,1)*1.7))):'24');c2.textContent=selectedSport||months[selectedMonth];svg.appendChild(c2);if(selectedSport){const c3=document.createElementNS(ns,'text');c3.setAttribute('x',cx);c3.setAttribute('y',cy+29);c3.setAttribute('class','center-month');c3.textContent=months[selectedMonth];svg.appendChild(c3)}
 }
 const dashboardSportAliases={'AFL':['afl','afl canberra'],'Rugby League':['rugby league','crrl','nswrl'],'Rugby Union':['rugby union'],'Soccer':['soccer','capital football','dribl','kanga cup','federation cup'],'Cricket':['cricket'],'Touch Football':['touch football','touch'],'Softball':['softball'],'Swimming':['swimming'],'Surf Life Saving':['surf life saving','lifesaving','surf lifesaving'],'Basketball':['basketball'],'Netball':['netball'],'Volleyball':['volleyball'],'Hockey':['hockey'],'Golf':['golf'],'Tennis':['tennis']};
 function shouldDisplayStrategyItem(item,activeSport){if(!activeSport)return true;const sport=sports.find(s=>s.code===activeSport);if(!sport)return true;const text=item.toLowerCase().replace(/[-_/]+/g,' ');const aliases=dashboardSportAliases[activeSport]||[activeSport.toLowerCase()];if(aliases.some(alias=>text.includes(alias)))return true;if(/\bkoori knockout\b|\bmulti code\b|\bcross code\b/.test(text))return true;let group=null;if(/\bwinter\b/.test(text)&&/\b(sport|sports|code|codes|club|clubs|committee|committees|field|fields|season)\b/.test(text))group='field-winter';if(/\bsummer\b/.test(text)&&/\b(sport|sports|code|codes|club|clubs|committee|committees|field|fields|season)\b/.test(text))group='field-summer';if(/\bindoor\b/.test(text)&&/\b(court|courts|sport|sports|competition|competitions)\b/.test(text))group='indoor-court';if(/\b(aquatic|coastal)\b/.test(text))group='aquatic';if(group)return sport.category===group;const taggedForOtherSport=sports.some(other=>other.code!==activeSport&&(dashboardSportAliases[other.code]||[other.code.toLowerCase()]).some(alias=>text.includes(alias)));return !taggedForOtherSport}
@@ -1394,7 +1514,7 @@ const phaseEngagement={
  post:{activity:'Clubs may be wrapping up competitions, returning equipment, holding presentations, reviewing the season and preparing committee handovers.',opportunity:'Support reflection, volunteer recognition, policy review and planning for the next season while experience is fresh.',approach:'Arrange a short debrief and ask what the club wants to improve next season. Confirm the best time to reconnect.'},
  off:{activity:'There may be more room for committee planning, governance, facility work and volunteer renewal, although some clubs remain active year-round.',opportunity:'Progress accreditation actions, committee induction, policy updates and longer-term wellbeing planning at a pace the club can manage.',approach:'Agree a realistic next step and timeline with the club. Do not assume off-season means volunteers are available.'}
 };
-function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');const link=document.getElementById('region-source');if(extra?.source){link.href=extra.source;link.hidden=false;link.textContent='Source'}else{link.hidden=true;link.removeAttribute('href')}renderCampaignCalendar(months[selectedMonth])}
+function renderRegionGuidance(){const region=document.getElementById('region-select').value;const note=regionGuidance[region]||regionGuidance.NSW;const extra=window.GS_REGIONAL_GUIDANCE?.[region];document.getElementById('region-guidance').textContent=typeof note==='string'?note:(note.summary||'Check local competition calendars and conditions.');const link=document.getElementById('region-source');if(extra?.source){link.href=extra.source;link.hidden=false;link.textContent='View regional season source'}else{link.hidden=true;link.removeAttribute('href')}renderCampaignCalendar(months[selectedMonth])}
 function renderEngagementLayer(){
  const activeSport=sports.find(s=>s.code===selectedSport);const phaseCounts={pre:0,mid:0,finals:0,post:0,off:0};(activeSport?[activeSport]:sports.filter(s=>selectedCategory==='all'||s.category===selectedCategory)).forEach(s=>phaseCounts[getPhase(s,selectedMonth)]++);const phase=activeSport?getPhase(activeSport,selectedMonth):(selectedPhase!=='all'?selectedPhase:Object.entries(phaseCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||'pre');const guide=phaseEngagement[phase]||null;const monthName=months[selectedMonth];
  document.getElementById('engagement-subtitle').textContent=selectedSport?monthName+' · '+selectedSport+' · '+phaseLabel(phase):monthName+' · cross-code coordinator view';
@@ -1407,7 +1527,7 @@ function renderEngagementLayer(){
 }
 
 function renderOpportunityIntelligence(){
- const db=window.GS_OPPORTUNITY_INTELLIGENCE;if(!db)return;
+ const db=window.GS_OPPORTUNITY_INTELLIGENCE;if(!db){document.getElementById('opportunity-content').innerHTML='<p class="load-error">Grants and events couldn’t load, so this list is empty. Refresh the page to try again.</p>';return}
  const region=document.getElementById('opportunity-region').value;
  const tab=document.querySelector('[data-op-tab].active')?.dataset.opTab||'grants';
  const grants=db.grants.filter(x=>x.region===region);
@@ -1422,7 +1542,7 @@ function renderOpportunityIntelligence(){
   out.innerHTML='<div class="opportunity-grid">'+grants.map(g=>'<article class="opportunity-card"><span class="status-chip '+g.statusType+'">'+g.status+'</span><div class="meta">'+g.level+' · '+g.locality+'</div><h4>'+g.name+'</h4><p><strong>Funding:</strong> '+g.amount+'</p><p><strong>Closing date:</strong> '+g.deadline+'</p><p><strong>Who may be eligible:</strong> '+g.eligibility+'</p><p><strong>Good Sports relevance:</strong> '+g.fit+'</p><p><strong>Coordinator next step:</strong> '+g.next+'</p><p><a href="'+g.url+'" target="_blank" rel="noopener">'+g.source+' – official details ↗</a></p></article>').join('')+'</div>';
  }else if(tab==='events'){
   out.innerHTML='<div class="event-map" id="opportunity-map" role="img" aria-label="Map of listed events in '+region+'"></div><div class="event-list">'+visibleEvents.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>'<article class="event-item"><div class="event-date">'+e.dateLabel+'</div><div><h4>'+e.name+'</h4><p>'+e.sport+' · '+e.kind+' · '+e.venue+'</p><p>'+e.why+'</p><p><a href="'+e.url+'" target="_blank" rel="noopener">Event/source details ↗</a> · <a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(e.address)+'" target="_blank" rel="noopener">Map / directions ↗</a></p></div></article>').join('')+'</div>';
-  if(window.L){const map=L.map('opportunity-map').setView(region==='ACT'?[-35.28,149.13]:[-32.5,147.5],region==='ACT'?10:6);window._gsOpportunityMap=map;L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);visibleEvents.forEach(e=>{if(Number.isFinite(e.lat)&&Number.isFinite(e.lng)){L.marker([e.lat,e.lng]).addTo(map).bindPopup('<strong>'+e.name+'</strong><br>'+e.dateLabel+'<br>'+e.venue)}});setTimeout(()=>map.invalidateSize(),100)}
+  if(window.L){const map=L.map('opportunity-map').setView(region==='ACT'?[-35.28,149.13]:[-32.5,147.5],region==='ACT'?10:6);window._gsOpportunityMap=map;L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);visibleEvents.forEach(e=>{if(Number.isFinite(e.lat)&&Number.isFinite(e.lng)){L.marker([e.lat,e.lng]).addTo(map).bindPopup('<strong>'+e.name+'</strong><br>'+e.dateLabel+'<br>'+e.venue)}});setTimeout(()=>map.invalidateSize(),100)}else{document.getElementById('opportunity-map').innerHTML='<p class="load-error">The map couldn’t load. Every event below still has a directions link.</p>'}
  }else{
   const links=db.liveSources.filter(x=>x.region===region);
   out.innerHTML='<div class="opportunity-grid">'+links.map(x=>'<article class="opportunity-card"><h4>'+x.name+'</h4><p>'+x.detail+'</p><p><a href="'+x.url+'" target="_blank" rel="noopener">Open official calendar ↗</a></p></article>').join('')+'</div>';
@@ -1431,11 +1551,11 @@ function renderOpportunityIntelligence(){
 }
 document.getElementById('opportunity-region').addEventListener('change',renderOpportunityIntelligence);
 document.getElementById('opportunity-window').addEventListener('change',renderOpportunityIntelligence);
-document.querySelectorAll('[data-op-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-op-tab]').forEach(x=>x.classList.toggle('active',x===b));renderOpportunityIntelligence()}));
+setupTablist(document.querySelector('.opportunity-tabs'),'[data-op-tab]',b=>{document.getElementById('opportunity-content').setAttribute('aria-labelledby',b.id);renderOpportunityIntelligence()});
 
 
 function renderNSWStatewide(){
- const data=window.GS_NSW_STATEWIDE;if(!data)return;
+ const data=window.GS_NSW_STATEWIDE;if(!data){document.getElementById('nsw-region-summary').innerHTML='<span class="load-error">The NSW directory couldn’t load. Refresh the page to try again.</span>';return}
  const regionSelect=document.getElementById('nsw-region-filter');
  if(!regionSelect)return;
  if(regionSelect.options.length===1)data.regions.forEach((r,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=r.name;regionSelect.appendChild(o)});
@@ -1444,23 +1564,23 @@ function renderNSWStatewide(){
  document.getElementById('nsw-region-summary').textContent=selected==='all'?'All '+data.regions.length+' NSW planning regions are represented. The directory below lists '+data.councilCount+' councils.':regions[0].name+': '+regions[0].description;
  document.getElementById('nsw-region-grid').innerHTML=regions.map(r=>'<article class="opportunity-card"><h4>'+r.name+'</h4><p>'+r.description+'</p><p><a href="https://www.olg.nsw.gov.au/public/find-your-local-council" target="_blank" rel="noopener">Find the relevant council ↗</a></p></article>').join('');
  const councils=data.councils.filter(c=>(selected==='all'||c.region===regions[0].name)&&(!query||c.name.toLowerCase().includes(query)));
- document.getElementById('nsw-council-grid').innerHTML=councils.map(c=>'<article class="opportunity-card"><span class="status-chip">'+c.region+'</span><h4>'+c.name+'</h4><p>'+c.recordStatus+'</p><p><a href="'+c.url+'" target="_blank" rel="noopener">Official council website ↗</a></p></article>').join('')||'<p class="empty">No councils match this search.</p>';
+ document.getElementById('nsw-council-grid').innerHTML=councils.slice(0,directoryLimits.council).map(c=>'<article class="opportunity-card"><span class="status-chip">'+c.region+'</span><h4>'+c.name+'</h4><p>'+c.recordStatus+'</p><p><a href="'+c.url+'" target="_blank" rel="noopener">Official council website ↗</a></p></article>').join('')||emptySearch('councils',query,'nsw-council-search');renderShowMore('council',councils.length);
  const intel=(data.councilIntelligence||[]).filter(x=>(selected==='all'||x.region===regions[0].name)&&(!query||[x.council,x.type,x.detail,x.status,x.level||''].join(' ').toLowerCase().includes(query)));
  document.getElementById('nsw-council-count').textContent='Showing '+councils.length+' of '+data.councils.filter(c=>selected==='all'||c.region===regions[0].name).length+' councils · '+intel.length+' matching council pathways';
- document.getElementById('nsw-council-intel-grid').innerHTML=intel.map(x=>'<article class="opportunity-card"><span class="status-chip">'+x.region+' · '+x.status+'</span><h4>'+x.council+' — '+x.type+'</h4><p>'+x.detail+'</p><p><strong>Last checked:</strong> '+x.lastChecked+'</p><p><a href="'+x.url+'" target="_blank" rel="noopener">Open verified council source ↗</a></p></article>').join('')||'<p class="empty">No council pathways verified yet.</p>';
+ document.getElementById('nsw-council-intel-grid').innerHTML=intel.slice(0,directoryLimits.intel).map(x=>'<article class="opportunity-card"><span class="status-chip">'+x.region+' · '+x.status+'</span><h4>'+x.council+' — '+x.type+'</h4><p>'+x.detail+'</p><p><strong>Last checked:</strong> '+x.lastChecked+'</p><p><a href="'+x.url+'" target="_blank" rel="noopener">Open verified council source ↗</a></p></article>').join('')||emptySearch('council pathways',query,'nsw-council-search');renderShowMore('intel',intel.length);
  const clubQuery=(document.getElementById('nsw-club-search')?.value||'').trim().toLowerCase();
  const clubs=(data.clubDirectory||[]).filter(x=>(selected==='all'||x.region===regions[0].name)&&(!clubQuery||[x.name,x.sport,x.area,x.program,x.focus,x.participants,x.contactName||'',x.venue||''].join(' ').toLowerCase().includes(clubQuery)));
  document.getElementById('nsw-club-count').textContent='Showing '+clubs.length+' of '+(data.clubDirectory||[]).filter(x=>selected==='all'||x.region===regions[0].name).length+' listed pathways';
- document.getElementById('nsw-club-grid').innerHTML=clubs.map(x=>'<article class="opportunity-card"><span class="status-chip">'+x.sport+' · '+x.region+'</span><h4>'+x.name+'</h4><p><strong>Programme:</strong> '+x.program+'</p><p><strong>Location:</strong> '+x.area+'</p>'+(x.venue?'<p><strong>Venue:</strong> '+x.venue+'</p>':'')+(x.session?'<p><strong>Session:</strong> '+x.session+'</p>':'')+(x.cost?'<p><strong>Cost:</strong> '+x.cost+'</p>':'')+(x.contactName||x.contactEmail||x.contactPhone?'<p><strong>Contact:</strong> '+[x.contactName,x.contactEmail,x.contactPhone].filter(Boolean).join(' · ')+'</p>':'')+(x.seasonNote?'<p><strong>Season note:</strong> '+x.seasonNote+'</p>':'')+'<p><strong>Participants:</strong> '+x.participants+'</p><p><strong>Inclusion focus:</strong> '+x.focus+'</p><p><strong>Verification:</strong> '+(x.verification||'Directory-listed; confirm current delivery')+'</p><p><strong>Last reviewed:</strong> '+(x.lastChecked||'Not recorded')+'</p><p><strong>Source:</strong> '+x.source+'</p>'+(x.contactSourceUrl?'<p><a href="'+x.contactSourceUrl+'" target="_blank" rel="noopener">Verify published contact details at Football NSW ↗</a></p>':'')+'<p><a href="'+x.url+'" target="_blank" rel="noopener">Organisation / programme ↗</a></p></article>').join('')||'<p class="empty">No clubs match this search and region.</p>';
+ document.getElementById('nsw-club-grid').innerHTML=clubs.slice(0,directoryLimits.club).map(x=>'<article class="opportunity-card"><span class="status-chip">'+x.sport+' · '+x.region+'</span><h4>'+x.name+'</h4><p><strong>Programme:</strong> '+x.program+'</p><p><strong>Location:</strong> '+x.area+'</p>'+(x.venue?'<p><strong>Venue:</strong> '+x.venue+'</p>':'')+(x.session?'<p><strong>Session:</strong> '+x.session+'</p>':'')+(x.cost?'<p><strong>Cost:</strong> '+x.cost+'</p>':'')+(x.contactName||x.contactEmail||x.contactPhone?'<p><strong>Contact:</strong> '+[x.contactName,x.contactEmail,x.contactPhone].filter(Boolean).join(' · ')+'</p>':'')+(x.seasonNote?'<p><strong>Season note:</strong> '+x.seasonNote+'</p>':'')+'<p><strong>Participants:</strong> '+x.participants+'</p><p><strong>Inclusion focus:</strong> '+x.focus+'</p><p><strong>Verification:</strong> '+(x.verification||'Directory-listed; confirm current delivery')+'</p><p><strong>Last reviewed:</strong> '+(x.lastChecked||'Not recorded')+'</p><p><strong>Source:</strong> '+x.source+'</p>'+(x.contactSourceUrl?'<p><a href="'+x.contactSourceUrl+'" target="_blank" rel="noopener">Verify published contact details at Football NSW ↗</a></p>':'')+'<p><a href="'+x.url+'" target="_blank" rel="noopener">Organisation / programme ↗</a></p></article>').join('')||emptySearch('clubs or programmes',clubQuery,'nsw-club-search');renderShowMore('club',clubs.length);
  const competitions=data.competitionCalendar||[];
  document.getElementById('nsw-calendar-grid').innerHTML=competitions.map(x=>'<article class="opportunity-card"><span class="status-chip">'+x.area+' · '+x.status+'</span><h4>'+x.sport+' — '+x.competition+'</h4><p><strong>Season window:</strong> '+x.start+' to '+x.end+'</p><p>'+x.detail+'</p><p><a href="'+x.url+'" target="_blank" rel="noopener">Open competition source ↗</a></p></article>').join('')||'<p class="empty">No competition calendar records verified yet.</p>';
- document.getElementById('nsw-source-grid').innerHTML=data.sources.map(s=>'<article class="opportunity-card"><span class="status-chip">'+s.type+' · '+s.status+'</span><h4>'+s.name+'</h4><p><strong>Coverage:</strong> '+s.scope+'</p><p>'+s.detail+'</p><p><a href="'+s.url+'" target="_blank" rel="noopener">Open official source ↗</a></p></article>').join('');
+ document.getElementById('nsw-source-grid').innerHTML=data.sources.slice(0,directoryLimits.source).map(s=>'<article class="opportunity-card"><span class="status-chip">'+s.type+' · '+s.status+'</span><h4>'+s.name+'</h4><p><strong>Coverage:</strong> '+s.scope+'</p><p>'+s.detail+'</p><p><a href="'+s.url+'" target="_blank" rel="noopener">Open official source ↗</a></p></article>').join('');renderShowMore('source',data.sources.length);
 }
-document.getElementById('nsw-region-filter')?.addEventListener('change',renderNSWStatewide);
+document.getElementById('nsw-region-filter')?.addEventListener('change',()=>{directoryLimits.council=directoryLimits.club=directoryLimits.intel=DIRECTORY_PAGE;renderNSWStatewide()});
 document.getElementById('export-nsw-councils')?.addEventListener('click',exportNSWCouncils);
 document.getElementById('export-nsw-clubs')?.addEventListener('click',exportNSWClubs);
-document.getElementById('nsw-council-search')?.addEventListener('input',renderNSWStatewide);
-document.getElementById('nsw-club-search')?.addEventListener('input',renderNSWStatewide);
+document.getElementById('nsw-council-search')?.addEventListener('input',()=>{directoryLimits.council=directoryLimits.intel=DIRECTORY_PAGE;renderNSWStatewide()});
+document.getElementById('nsw-club-search')?.addEventListener('input',()=>{directoryLimits.club=DIRECTORY_PAGE;renderNSWStatewide()});
 
 function downloadFilteredCsv(filename,headers,records){
  const escape=value=>'"'+String(value??'').replaceAll('"','""')+'"';
@@ -1485,17 +1605,19 @@ function exportNSWClubs(){
  downloadFilteredCsv('nsw-inclusive-club-pathways.csv',['Organisation','Sport','Region','Location','Programme','Participants','Inclusion focus','Venue','Session','Cost','Contact name','Contact email','Contact phone','Verification','Last reviewed','Source','Organisation URL'],clubs.map(x=>[x.name,x.sport,x.region,x.area,x.program,x.participants,x.focus,x.venue,x.session,x.cost,x.contactName,x.contactEmail,x.contactPhone,x.verification,x.lastChecked,x.source,x.url]));
 }
 
-function renderCompare(){const selected=[...document.getElementById('compare-sports').selectedOptions].map(o=>o.value);const out=document.getElementById('compare-output');if(!selected.length){out.replaceChildren();return}const table=document.createElement('table');table.className='compare-table';const head=document.createElement('tr');['Sport','Category','Indicative phase','Season variation / local check','Coordinator lens'].forEach(t=>{const th=document.createElement('th');th.textContent=t;head.appendChild(th)});const thead=document.createElement('thead');thead.appendChild(head);table.appendChild(thead);const body=document.createElement('tbody');selected.forEach(code=>{const sport=sports.find(x=>x.code===code);if(!sport)return;const phase=getPhase(sport,selectedMonth);const row=document.createElement('tr');[sport.code,sport.category.replaceAll('-',' '),phaseLabel(phase),sport.seasonContext,phaseEngagement[phase].approach].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.appendChild(td)});body.appendChild(row)});table.appendChild(body);out.replaceChildren(table)}
+function renderCompare(){const selected=[...document.querySelectorAll('#compare-sports input:checked')].map(o=>o.value);const out=document.getElementById('compare-output');if(!selected.length){const p=document.createElement('p');p.className='empty';p.textContent=`Choose two or more codes above to see their phases side by side for ${monthLong[selectedMonth]}.`;out.replaceChildren(p);return}const table=document.createElement('table');table.className='compare-table';const head=document.createElement('tr');['Sport','Category','Indicative phase','Season variation / local check','Coordinator lens'].forEach(t=>{const th=document.createElement('th');th.textContent=t;head.appendChild(th)});const thead=document.createElement('thead');thead.appendChild(head);table.appendChild(thead);const body=document.createElement('tbody');selected.forEach(code=>{const sport=sports.find(x=>x.code===code);if(!sport)return;const phase=getPhase(sport,selectedMonth);const row=document.createElement('tr');[sport.code,sport.category.replaceAll('-',' '),phaseLabel(phase),sport.seasonContext,phaseEngagement[phase].approach].forEach(value=>{const td=document.createElement('td');td.textContent=value;row.appendChild(td)});body.appendChild(row)});table.appendChild(body);out.replaceChildren(table)}
 function exportSeasonCsv(){const region=document.getElementById('region-select').value;const year=document.getElementById('planning-year').value;const rows=[['Planning year','Region','Sport','Category','Month','Indicative phase','Season variation / local check','Coordinator guidance']];sports.forEach(sport=>months.forEach((month,index)=>{const phase=getPhase(sport,index);rows.push([year,region,sport.code,sport.category,month,phase,sport.seasonContext,phaseEngagement[phase].approach])}));const csv=rows.map(row=>row.map(value=>'"'+String(value).replaceAll('"','""')+'"').join(',')).join('\r\n');const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='good-sports-season-intelligence-'+region+'-'+year+'.csv';document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(url)}
-function populateCompare(){const select=document.getElementById('compare-sports');sports.forEach(sport=>{const option=document.createElement('option');option.value=sport.code;option.textContent=sport.code;select.appendChild(option)})}
+function populateCompare(){const box=document.getElementById('compare-sports');sports.forEach(sport=>{const label=document.createElement('label');label.className='compare-option';const input=document.createElement('input');input.type='checkbox';input.value=sport.code;input.addEventListener('change',renderCompare);label.append(input,document.createTextNode(sport.code));box.appendChild(label)})}
 
-function update(){const active=activeSports();drawWheel();document.getElementById('month-slider').value=String(selectedMonth);document.getElementById('month-output').textContent=months[selectedMonth];document.getElementById('focus').textContent=selectedSport?`${selectedSport} · ${months[selectedMonth]}`:`${months[selectedMonth]} Planning`;document.getElementById('pre-count').textContent=`${sports.filter(s=>(selectedCategory==='all'||s.category===selectedCategory)&&getPhase(s,selectedMonth)==='pre').length} Codes`;
+function update(){const active=activeSports();drawWheel();drawStrips();saveViewState();updatePlaybookContext();document.getElementById('month-slider').value=String(selectedMonth);document.getElementById('month-output').textContent=months[selectedMonth];document.getElementById('focus').textContent=selectedSport?`${selectedSport} · ${months[selectedMonth]}`:`${months[selectedMonth]} Planning`;document.getElementById('pre-count').textContent=`${sports.filter(s=>(selectedCategory==='all'||s.category===selectedCategory)&&getPhase(s,selectedMonth)==='pre').length} Codes`;
  const overlaps=months.map((m,i)=>({m,n:sports.filter(s=>(selectedCategory==='all'||s.category===selectedCategory)&&getPhase(s,i)==='pre').length})).sort((a,b)=>b.n-a.n);const peak=overlaps[0]?.n||0;document.getElementById('cross-over').textContent=peak?overlaps.filter(x=>x.n===peak).map(x=>x.m).join(' & '):'—';
  const list=document.getElementById('code-list');list.innerHTML='';active.forEach(s=>{const phase=getPhase(s,selectedMonth),item=document.createElement('button');item.type='button';item.className='code-row';item.setAttribute('aria-pressed',String(selectedSport===s.code));item.setAttribute('aria-label',selectedSport===s.code?`Show all sports; ${s.code} is focused`:`Focus ${s.code} on the season wheel`);item.title=selectedSport===s.code?'Click to show all sports':'Click to isolate this sport on the wheel';item.addEventListener('click',()=>{selectedSport=selectedSport===s.code?null:s.code;update()});const name=document.createElement('span');name.textContent=s.code;const badge=document.createElement('span');badge.className=`badge ${phase}`;badge.style.backgroundColor=phaseColor(phase);badge.textContent=phaseShort(phase);item.append(name,badge);list.appendChild(item)});if(!active.length)list.innerHTML='<div class="empty">No codes match this month and phase. Try another phase filter.</div>';
  const rec=selectedMonth===8?'Winter finals are active as summer-field pre-season ramps up. Prioritise incoming committees and avoid overloading clubs in finals.':selectedMonth===7?'Aquatic pre-season is a key compliance window. Share safety and roster guidance early.':selectedMonth===0||selectedMonth===6?'Indoor codes may be navigating grading or mid-year transitions. Prefer concise, self-paced resources.':selectedPhase==='off'?'This is a quieter off-season window for club planning, governance support and targeted capacity building.':'Focus coordinator outreach in lower-pressure windows and target face-to-face support when club calendars are less congested.';document.getElementById('recommendation').textContent=rec;updateCoordinatorDashboard(months[selectedMonth]);renderEngagementLayer();renderCompare();
 }
-window.addEventListener('resize',drawWheel);document.getElementById('month-slider').addEventListener('input',e=>{selectedMonth=Number(e.target.value);update()});document.querySelectorAll('.filters .pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters .pill').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');selectedCategory=b.dataset.category;if(selectedSport&&!sports.some(s=>s.code===selectedSport&&(selectedCategory==='all'||s.category===selectedCategory)))selectedSport=null;update()}));document.querySelectorAll('.phase-tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.hidden)return;document.querySelectorAll('.phase-tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');selectedPhase=b.dataset.phase;update()}));document.getElementById('reset-custom').addEventListener('click',()=>{phaseSettings=JSON.parse(JSON.stringify(defaultPhaseSettings));savePhaseSettings();renderPhaseCustomization();applyPhaseSettings()});['campaign-link-filter','campaign-type-filter','campaign-sort'].forEach(id=>document.getElementById(id).addEventListener('change',()=>renderCampaignCalendar(months[selectedMonth])));
-document.getElementById('persuasion-topic').addEventListener('change',renderEngagementLayer);populateCompare();renderRegionGuidance();renderOpportunityIntelligence();renderNSWStatewide();document.getElementById('region-select').addEventListener('change',()=>{renderRegionGuidance();renderEngagementLayer()});document.getElementById('compare-sports').addEventListener('change',renderCompare);document.getElementById('export-csv').addEventListener('click',exportSeasonCsv);document.getElementById('print-report').addEventListener('click',()=>window.print());
+window.addEventListener('resize',drawWheel);document.getElementById('month-slider').addEventListener('input',e=>{selectedMonth=Number(e.target.value);update()});document.querySelectorAll('.filters .pill').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filters .pill').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false')});b.classList.add('active');b.setAttribute('aria-pressed','true');selectedCategory=b.dataset.category;if(selectedSport&&!sports.some(s=>s.code===selectedSport&&(selectedCategory==='all'||s.category===selectedCategory)))selectedSport=null;update()}));document.querySelectorAll('.phase-tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.hidden)return;setPhaseButtons(b.dataset.phase);selectedPhase=b.dataset.phase;update()}));setupResetDialog();['campaign-link-filter','campaign-type-filter','campaign-sort'].forEach(id=>document.getElementById(id).addEventListener('change',()=>renderCampaignCalendar(months[selectedMonth])));
+document.getElementById('persuasion-topic').addEventListener('change',renderEngagementLayer);populateCompare();renderRegionGuidance();renderOpportunityIntelligence();renderNSWStatewide();document.getElementById('region-select').addEventListener('change',()=>{renderRegionGuidance();renderEngagementLayer()});document.getElementById('export-csv').addEventListener('click',exportSeasonCsv);document.getElementById('print-report').addEventListener('click',()=>window.print());
+restoreFilterControls();
+setupViews();
 applyPhaseSettings();
 </script>
 </body>
