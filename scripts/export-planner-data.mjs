@@ -179,6 +179,8 @@ const organisations = councils.map(c => ({
   source_id:c.source_id, verification_status:'partially_verified',
   checked_at:nsw.checked || null, notes:c.notes
 }));
+const sportOrganisationRows = [];
+const organisationRelationshipRows = [];
 const clubDirectorySourceId = sourceIdForUrl(clubSeedSources[0]?.url);
 for (const club of clubSeed) {
   const orgId = stableId('organisation', `NSW:${club.name}`);
@@ -192,7 +194,7 @@ for (const club of clubSeed) {
   });
   sportOrganisationRows.push({
     sport_id:stableId('sport',slug(club.sport)),organisation_id:orgId,
-    relationship_type:'participates'
+    relationship_type:'delivers'
   });
   organisationRelationshipRows.push({
     parent_organisation_id:stableId('organisation',`NSW:${club.parent}`),
@@ -202,8 +204,6 @@ for (const club of clubSeed) {
   });
 }
 const programmes = [];
-const sportOrganisationRows = [];
-const organisationRelationshipRows = [];
 const stateBodySourceId = sourceIdForUrl(stateBodiesSource?.url);
 for (const body of stateBodies) {
   const orgId = stableId('organisation', `NSW:${body.name}`);
